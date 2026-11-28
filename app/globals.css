@@ -257,6 +257,12 @@ html.lenis body {
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
 .lenis.lenis-stopped {
   overflow: hidden;
 }
@@ -276,10 +282,10 @@ html.lenis body {
   animation: none;
 }
 ::view-transition-old(.page) {
-  animation: 180ms var(--ease-precise) both vt-fade-out;
+  animation: 90ms ease-out both vt-fade-out;
 }
 ::view-transition-new(.page) {
-  animation: 420ms var(--ease-precise) 120ms both vt-rise-in;
+  animation: 260ms var(--ease-precise) 40ms both vt-rise-in;
 }
 @keyframes hero-progress {
   from { transform: scaleX(0); }
@@ -289,7 +295,7 @@ html.lenis body {
   to { opacity: 0; }
 }
 @keyframes vt-rise-in {
-  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
   to { opacity: 1; transform: none; }
 }
 

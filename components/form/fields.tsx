@@ -67,30 +67,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({ i
   return <input ref={ref} aria-invalid={invalid || undefined} className={`${controlClasses(invalid, tone)} ${className}`} {...rest} />;
 });
 
-type SelectProps = React.SelectHTMLAttributes<HTMLSelectElement> & { invalid?: boolean; tone?: Tone };
-
-export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
-  { invalid = false, tone = "light", className = "", children, ...rest },
-  ref,
-) {
-  return (
-    <div className="relative">
-      <select
-        ref={ref}
-        aria-invalid={invalid || undefined}
-        className={`${controlClasses(invalid, tone)} appearance-none pr-12 ${className}`}
-        {...rest}
-      >
-        {children}
-      </select>
-      <Icon
-        name="chevron-down"
-        className="pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2 text-charcoal/70"
-        strokeWidth={1.8}
-      />
-    </div>
-  );
-});
+/** The dropdown lives in ./Select (custom listbox with a hidden native select). */
 
 type TextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement> & { invalid?: boolean };
 

@@ -15,7 +15,7 @@ export default function NotFound() {
         colorClass="text-scarlet"
         style={{ opacity: 0.85 }}
       />
-      <div className="container-x flex min-h-[70svh] flex-col justify-center py-24">
+      <div className="container-x flex min-h-[70svh] flex-col justify-center pt-40 pb-24">
         <p className="eyebrow text-white/75">Error 404</p>
         <h1 className="mt-6 max-w-[14ch] text-display font-bold">This page is not on our order list.</h1>
         <p className="mt-6 max-w-[48ch] text-lead text-white/75">

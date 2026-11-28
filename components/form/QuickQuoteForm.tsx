@@ -7,7 +7,8 @@ import { Icon } from "@/components/ui/Icon";
 import { buttonClasses } from "@/components/ui/Button";
 import { productOptions } from "@/data/products";
 import { HONEYPOT_FIELD, quickQuoteSchema, type QuickQuoteData, type QuickQuoteInput, type QuoteResponse } from "@/lib/quote-schema";
-import { describedBy, Honeypot, Input, Select } from "./fields";
+import { describedBy, Honeypot, Input } from "./fields";
+import { Select } from "./Select";
 
 const DEFAULTS: QuickQuoteInput = { variant: "quick", name: "", email: "", product: "femo", message: "", [HONEYPOT_FIELD]: "" };
 
@@ -44,11 +45,9 @@ export function QuickQuoteForm() {
     }
   };
 
-  const fieldError = errors.name?.message ?? errors.email?.message ?? errors.product?.message;
-
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="relative" aria-label="Quick quote request">
-      <div className="grid gap-3 md:grid-cols-[1fr_1.2fr_1fr_auto]">
+      <div className="grid gap-3 md:grid-cols-[1fr_1.2fr_1fr_auto] md:items-start">
         <div>
           <label htmlFor={`${uid}-name`} className="sr-only">
             Full name
@@ -62,6 +61,11 @@ export function QuickQuoteForm() {
             aria-describedby={describedBy(`${uid}-name`, undefined, errors.name?.message)}
             {...register("name")}
           />
+          {errors.name ? (
+            <p id={`${uid}-name-error`} className="mt-2 text-[14px] leading-snug font-semibold text-white">
+              {errors.name.message}
+            </p>
+          ) : null}
         </div>
         <div>
           <label htmlFor={`${uid}-email`} className="sr-only">
@@ -77,6 +81,11 @@ export function QuickQuoteForm() {
             aria-describedby={describedBy(`${uid}-email`, undefined, errors.email?.message)}
             {...register("email")}
           />
+          {errors.email ? (
+            <p id={`${uid}-email-error`} className="mt-2 text-[14px] leading-snug font-semibold text-white">
+              {errors.email.message}
+            </p>
+          ) : null}
         </div>
         <div>
           <label htmlFor={`${uid}-product`} className="sr-only">
@@ -89,6 +98,9 @@ export function QuickQuoteForm() {
               </option>
             ))}
           </Select>
+          {errors.product ? (
+            <p className="mt-2 text-[14px] leading-snug font-semibold text-white">{errors.product.message}</p>
+          ) : null}
         </div>
         <button type="submit" disabled={isSubmitting} className={buttonClasses("white", "lg", "w-full md:w-auto")}>
           <span>{isSubmitting ? "Sending…" : "Request a Quote"}</span>
@@ -98,9 +110,6 @@ export function QuickQuoteForm() {
       <Honeypot {...register(HONEYPOT_FIELD)} />
       <input type="hidden" {...register("variant")} />
       <div aria-live="polite" className="mt-4 min-h-6 text-[15px] font-semibold text-white">
-        {errors.name ? <p id={`${uid}-name-error`}>{errors.name.message}</p> : null}
-        {errors.email ? <p id={`${uid}-email-error`}>{errors.email.message}</p> : null}
-        {!errors.name && !errors.email && fieldError ? <p>{fieldError}</p> : null}
         {result ? (
           <p className="flex items-center gap-2">
             <Icon name={result.ok ? "check" : "close"} className="size-5" strokeWidth={2} />

@@ -23,12 +23,11 @@ const SOLID_AFTER = 40;
 
 /**
  * Site header (80px). Logo is 40/44px tall (below the 60px guideline minimum; see docs/content-todo.md).
- * Home page: the top bar and header sit on top of the hero, transparent with the white logo. After 40px of scroll the
- * header turns solid white with the charcoal logo and the top bar collapses. Other pages: a solid white sticky header.
+ * Every page: the top bar and header sit on top of the hero, transparent with the white logo. After 40px of scroll the
+ * header turns solid white with the charcoal logo and the top bar collapses.
  */
 export function Header() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
   const lenis = useLenis();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -38,6 +37,7 @@ export function Header() {
   const menuRef = useRef<HTMLDivElement>(null);
   const megaButtonRef = useRef<HTMLButtonElement>(null);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const openedByHover = useRef(false);
   const megaId = useId();
   const headerRef = useRef<HTMLElement>(null);
   const [menuTop, setMenuTop] = useState(88);
@@ -111,15 +111,30 @@ export function Header() {
 
   const openMegaSoon = () => {
     if (hoverTimer.current) clearTimeout(hoverTimer.current);
-    hoverTimer.current = setTimeout(() => setMegaOpen(true), 90);
+    hoverTimer.current = setTimeout(() => {
+      openedByHover.current = true;
+      setMegaOpen(true);
+    }, 90);
   };
   const closeMegaSoon = () => {
     if (hoverTimer.current) clearTimeout(hoverTimer.current);
-    hoverTimer.current = setTimeout(() => setMegaOpen(false), 160);
+    hoverTimer.current = setTimeout(() => {
+      openedByHover.current = false;
+      setMegaOpen(false);
+    }, 160);
+  };
+  /** A click right after the hover opened the menu must keep it open (toggling would close it again: a flicker). */
+  const toggleMega = () => {
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    if (megaOpen && openedByHover.current) {
+      openedByHover.current = false;
+      return;
+    }
+    setMegaOpen((value) => !value);
   };
 
-  const solid = !isHome || scrolled || menuOpen || megaOpen;
-  const collapsed = isHome && scrolled;
+  const solid = scrolled || menuOpen;
+  const collapsed = scrolled;
 
   /** 15-16px SemiBold, 2px scarlet underline that grows from the left. White 90% over the hero, charcoal on white. */
   const navLink =
@@ -130,12 +145,12 @@ export function Header() {
   const chrome = (
     <header
       className={`${solid ? "on-light" : "on-dark"} z-50 transition-[background-color,box-shadow] duration-300 ${
-        isHome ? "relative" : "sticky top-0"
+        "relative"
       } ${
         menuOpen
           ? "bg-white shadow-[0_1px_0_rgb(20_20_20/0.08)]"
-          : solid && (scrolled || megaOpen)
-            ? "bg-white/95 shadow-[0_1px_0_rgb(20_20_20/0.08),0_12px_28px_-20px_rgb(20_20_20/0.3)] backdrop-blur-xl backdrop-saturate-150"
+          : solid && scrolled
+            ? "bg-white shadow-[0_1px_0_rgb(20_20_20/0.08),0_12px_28px_-20px_rgb(20_20_20/0.3)]"
             : solid
               ? "bg-white"
               : "bg-transparent"
@@ -146,10 +161,10 @@ export function Header() {
       <div className="container-x flex items-center justify-between">
         <Link href="/" aria-label="NORTECH Ferro Alloys, home" className="py-5 pr-5 xl:pr-6">
           <span className="flex xl:hidden">
-            <HeaderLogo height={40} overHero={!solid} withDark={isHome} />
+            <HeaderLogo height={40} overHero={!solid} withDark />
           </span>
           <span className="hidden xl:flex">
-            <HeaderLogo height={44} overHero={!solid} withDark={isHome} />
+            <HeaderLogo height={44} overHero={!solid} withDark />
           </span>
         </Link>
 
@@ -163,7 +178,7 @@ export function Header() {
                     type="button"
                     aria-expanded={megaOpen}
                     aria-controls={megaId}
-                    onClick={() => setMegaOpen((value) => !value)}
+                    onClick={toggleMega}
                     className={`${navLink} inline-flex items-center gap-1.5 ${
                       megaOpen || isActive(pathname, item.href) ? "after:scale-x-100" : "after:scale-x-0"
                     } ${navTone(isActive(pathname, item.href))}`}
@@ -281,18 +296,9 @@ export function Header() {
     </header>
   );
 
-  if (!isHome) {
-    return (
-      <>
-        <TopBar />
-        {chrome}
-      </>
-    );
-  }
-
-  // Home: top bar + header float over the hero (out of flow, so nothing shifts when they change state).
+  // Every page opens with a dark hero, so the top bar + header float over it (out of flow, so nothing shifts when they change state).
   return (
-    <div className="fixed inset-x-0 top-0 z-50">
+    <div className="fixed inset-x-0 top-0 z-50 transform-gpu">
       <div
         aria-hidden={collapsed}
         inert={collapsed}
@@ -321,64 +327,45 @@ function HeaderLogo({ height, overHero, withDark }: { height: number; overHero: 
   );
 }
 
+/**
+ * Products dropdown: a floating charcoal card under the header (not a full-width white bar), so hovering Products
+ * never flashes the header white over the hero. A transparent top padding bridges the gap so the hover never drops.
+ */
 function MegaMenu({ id, open, onNavigate }: { id: string; open: boolean; onNavigate: () => void }) {
   return (
     <div
       id={id}
       inert={!open}
-      className={`absolute inset-x-0 top-full border-t border-charcoal/10 bg-white shadow-[0_24px_48px_-24px_rgb(20_20_20/0.25)] transition-[opacity,transform] duration-300 ease-precise ${
+      className={`absolute top-full left-1/2 w-[min(920px,calc(100%-3rem))] -translate-x-1/2 pt-3 transition-[opacity,transform] duration-300 ease-precise ${
         open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
       }`}
     >
-      <div className="container-x grid grid-cols-[1fr_1fr_1fr_0.9fr] gap-6 py-10">
+      <div className="grid grid-cols-3 gap-2 rounded-card bg-charcoal p-2.5 shadow-[0_28px_60px_-20px_rgb(20_20_20/0.55)] ring-1 ring-white/10">
         {products.map((product) => (
           <Link
             key={product.key}
             href={productHref(product)}
             onClick={onNavigate}
-            className="group/mega relative isolate flex flex-col overflow-hidden rounded-card bg-charcoal p-6 text-white"
+            className="group/mega flex items-center gap-4 rounded-tile bg-white/[0.05] p-4 text-white transition-colors duration-300 hover:bg-white/[0.12] focus-visible:bg-white/[0.12] focus-visible:outline-white"
           >
-            <span className="eyebrow text-white/75">{product.audience}</span>
-            <span className="relative mt-4 flex h-40 items-end justify-center">
+            <span className="grid h-20 w-16 shrink-0 place-items-center">
               <Image
                 src={product.image.bag}
                 alt=""
                 width={120}
                 height={174}
-                className="h-40 w-auto drop-shadow-[0_18px_24px_rgb(0_0_0/0.5)] transition-transform duration-500 ease-precise group-hover/mega:-translate-y-1.5 group-hover/mega:scale-[1.04]"
+                className="h-20 w-auto drop-shadow-[0_10px_14px_rgb(0_0_0/0.5)] transition-transform duration-500 ease-precise group-hover/mega:scale-[1.08]"
               />
             </span>
-            <span className="mt-6 flex items-center justify-between gap-3">
-              <span className="font-display text-xl font-medium">{product.name}</span>
+            <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
+              <span className="font-display text-[17px] leading-snug font-medium">{product.name}</span>
               <Icon
                 name="arrow-right"
-                className="size-5 shrink-0 transition-transform duration-300 group-hover/mega:translate-x-1"
+                className="size-5 shrink-0 text-white/60 transition-[transform,color] duration-300 group-hover/mega:translate-x-1 group-hover/mega:text-white"
               />
             </span>
           </Link>
         ))}
-        <div className="flex flex-col justify-between border-l border-charcoal/10 pl-6">
-          <div>
-            <p className="eyebrow text-charcoal/75">Two buyer paths</p>
-            <p className="mt-4 text-charcoal/80">
-              Ferro molybdenum for steelmakers. FeSiMg and NORMESH inoculants for foundries.
-            </p>
-            <Link
-              href="/products"
-              onClick={onNavigate}
-              className="mt-5 inline-flex items-center gap-2 font-semibold underline decoration-scarlet underline-offset-[6px]"
-            >
-              All products <Icon name="arrow-right" className="size-4 text-scarlet" />
-            </Link>
-          </div>
-          <div className="mt-8 border-t border-charcoal/10 pt-6">
-            <p className="text-sm text-charcoal/75">Not sure which grade fits?</p>
-            <a href={site.contact.phoneHref} className="mt-1 inline-flex items-center gap-2 font-semibold">
-              <Icon name="phone" className="size-4 text-scarlet" />
-              {site.contact.phone}
-            </a>
-          </div>
-        </div>
       </div>
     </div>
   );

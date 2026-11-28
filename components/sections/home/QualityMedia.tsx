@@ -123,7 +123,7 @@ export function QualityMedia({ activeStep }: MediaProps) {
               </span>
               <span
                 className={`rounded-full px-3 py-1.5 text-[13px] leading-none font-semibold text-white transition-colors duration-300 ${
-                  active ? "bg-scarlet" : "bg-charcoal/70 backdrop-blur-[8px]"
+                  active ? "bg-scarlet" : "bg-charcoal/85"
                 }`}
               >
                 {tag.label}

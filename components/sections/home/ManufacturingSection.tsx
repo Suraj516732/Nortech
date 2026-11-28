@@ -1,5 +1,5 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ButtonLink } from "@/components/ui/Button";
+import { TextLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProcessStory } from "@/components/sections/ProcessStory";
 
@@ -15,12 +15,10 @@ export function ManufacturingSection() {
             lead="Four controlled stages in Kanpur, from reduction to dispatch."
           />
           <Reveal className="shrink-0 lg:pb-3">
-            <ButtonLink href="/manufacturing" variant="outlineDark" className="h-[52px]! px-7">
-              Our manufacturing
-            </ButtonLink>
+            <TextLink href="/manufacturing">Our manufacturing</TextLink>
           </Reveal>
         </div>
-        <div className="mt-16 lg:mt-20">
+        <div className="mt-14 lg:mt-8">
           <ProcessStory />
         </div>
       </div>

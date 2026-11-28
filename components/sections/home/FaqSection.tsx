@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { BrandElement } from "@/components/brand/BrandElement";
-import { Parallax } from "@/components/brand/Parallax";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
@@ -37,16 +35,7 @@ export function FaqSection() {
           <div className="lg:col-span-5">
             <div className="lg:h-full">
               <Reveal className="lg:h-full">
-                <article className="on-dark relative isolate overflow-hidden rounded-card bg-charcoal p-6 text-white sm:p-8 lg:h-full lg:p-9 lg:pb-[150px]">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-28 -right-20 -z-10 hidden w-[300px] sm:block lg:top-auto lg:-right-[100px] lg:-bottom-[215px] lg:w-[340px]"
-                  >
-                    <Parallax distance={14}>
-                      <BrandElement className="w-full" colorClass="text-scarlet" style={{ opacity: 0.9 }} />
-                    </Parallax>
-                  </div>
-
+                <article className="on-dark relative isolate overflow-hidden rounded-card bg-charcoal p-6 text-white sm:p-8 lg:h-full lg:p-9">
                   <p className="eyebrow text-white/70">FAQ</p>
                   <h2
                     id="faq-title"

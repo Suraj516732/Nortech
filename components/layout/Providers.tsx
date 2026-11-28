@@ -3,12 +3,26 @@
 import { MotionConfig } from "framer-motion";
 import { ReactLenis } from "lenis/react";
 
-/** Smooth scroll (Lenis honours prefers-reduced-motion) and global motion settings. */
+/**
+ * Smooth scroll (Lenis) and global motion settings.
+ * - Wheel and trackpad are smoothed; touch stays native (the browser's own momentum is smoother than any JS emulation).
+ * - `lerp` 0.09: soft glide that still settles quickly. Lenis drives one requestAnimationFrame loop for the whole site.
+ * - Respects prefers-reduced-motion (Lenis turns itself off).
+ */
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ReactLenis
       root
-      options={{ lerp: 0.11, autoRaf: true, anchors: { offset: -100 }, stopInertiaOnNavigate: true }}
+      options={{
+        lerp: 0.09,
+        wheelMultiplier: 1,
+        smoothWheel: true,
+        syncTouch: false,
+        autoRaf: true,
+        anchors: { offset: -100 },
+        stopInertiaOnNavigate: true,
+        respectReducedMotion: true,
+      }}
     >
       <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ReactLenis>

@@ -2,6 +2,11 @@ export type Certification = {
   standard: string;
   year: string;
   scope: string;
+  /**
+   * Photo or scan of the real certificate, shown on the About page. Drop the file in /public/images/certifications/
+   * and set the path here, e.g. "/images/certifications/iso-9001.jpg". Until then a document placeholder is shown.
+   */
+  image?: string;
 };
 
 /** Listed on the current nofal.in header and in the brand guidelines website mockup. */

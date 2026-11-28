@@ -8,7 +8,8 @@ import { Icon } from "@/components/ui/Icon";
 import { getProductByKey, packingOptions, productOptions } from "@/data/products";
 import { site } from "@/data/site";
 import { HONEYPOT_FIELD, MOQ_KG, quoteSchema, type QuoteData, type QuoteInput, type QuoteResponse } from "@/lib/quote-schema";
-import { describedBy, FieldShell, Honeypot, Input, Select, Textarea } from "./fields";
+import { describedBy, FieldShell, Honeypot, Input, Textarea } from "./fields";
+import { Select } from "./Select";
 
 type QuoteFormProps = {
   initialProduct?: QuoteInput["product"];

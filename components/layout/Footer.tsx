@@ -98,12 +98,13 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-4 py-6 text-sm text-white/65 md:flex-row md:items-center md:justify-between">
+      {/* Legal bar: its own tinted strip so it reads as a separate band, with room on the right for the floating buttons. */}
+      <div className="border-t border-white/15 bg-white/[0.05]">
+        <div className="container-x flex flex-col gap-4 py-7 text-sm text-white/70 md:flex-row md:items-center md:justify-between">
           <p>
             © <CopyrightYear /> {site.legalName}
           </p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 md:mr-16 min-[1360px]:mr-0">
             <li>
               <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                 LinkedIn

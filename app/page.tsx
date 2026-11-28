@@ -5,6 +5,7 @@ import { AboutIntro } from "@/components/sections/home/AboutIntro";
 import { ProductsBento } from "@/components/sections/home/ProductsBento";
 import { ManufacturingSection } from "@/components/sections/home/ManufacturingSection";
 import { QualitySection } from "@/components/sections/home/QualitySection";
+import { GlobalReachSection } from "@/components/sections/home/GlobalReachSection";
 import { StatsSection } from "@/components/sections/home/StatsSection";
 import { IndustriesSection } from "@/components/sections/home/IndustriesSection";
 import { FaqSection } from "@/components/sections/home/FaqSection";
@@ -19,6 +20,7 @@ export default function HomePage() {
       <ProductsBento />
       <ManufacturingSection />
       <QualitySection />
+      <GlobalReachSection />
       <StatsSection />
       <IndustriesSection />
       <FaqSection />

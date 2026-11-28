@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { BrandPattern } from "@/components/brand/BrandPattern";
 import { ButtonLink } from "@/components/ui/Button";
 import { heroSlides } from "@/data/hero";
-import { HeroControls } from "./HeroControls";
+import { HeroArrows, HeroPause, SLIDE_MS } from "./HeroControls";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -55,6 +55,13 @@ export function HeroSlider() {
   const running = animated && !userPaused && !hovered && !tabHidden;
   const go = useCallback((next: number) => setIndex(((next % count) + count) % count), [count]);
   const slide = slides[index];
+
+  // Autoplay: advance after SLIDE_MS. Restarts on every slide change and whenever it resumes from a pause.
+  useEffect(() => {
+    if (!running) return;
+    const timer = window.setTimeout(() => setIndex((current) => (current + 1) % count), SLIDE_MS);
+    return () => window.clearTimeout(timer);
+  }, [running, index, count]);
 
   // Autoplay stops while the browser tab is hidden.
   useEffect(() => {
@@ -176,15 +183,7 @@ export function HeroSlider() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25, ease: EASE }}
             >
-              <motion.p
-                className="eyebrow justify-center text-white/80 before:hidden"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.5, ease: EASE }}
-              >
-                {slide.eyebrow}
-              </motion.p>
-              <h2 className="mt-5 font-display text-[clamp(34px,9.6vw,42px)] leading-[1.04] font-bold tracking-[-0.02em] text-white md:mt-6 md:text-[clamp(40px,5.2vw,76px)]">
+              <h2 className="font-display text-[clamp(34px,9.6vw,42px)] leading-[1.04] font-bold tracking-[-0.02em] text-white md:text-[clamp(40px,5.2vw,76px)]">
                 <RevealWords text={slide.headline} />
               </h2>
               <motion.p
@@ -208,21 +207,12 @@ export function HeroSlider() {
         </div>
       </div>
 
-      {/* Bottom row: slide controls, centred */}
-      <div className="container-x relative pb-6 md:pb-10">
-        <div className="flex flex-col items-center">
-          <HeroControls
-            slides={slides}
-            index={index}
-            animated={animated}
-            running={running}
-            userPaused={userPaused}
-            onSelect={go}
-            onPrev={() => go(index - 1)}
-            onNext={() => go(index + 1)}
-            onTogglePause={() => setUserPaused((value) => !value)}
-          />
-        </div>
+      {/* Previous / next on the left and right edges (md and up) */}
+      <HeroArrows onPrev={() => go(index - 1)} onNext={() => go(index + 1)} />
+
+      {/* Bottom: just the pause control, centred */}
+      <div className="container-x relative flex justify-center pb-4 md:pb-8">
+        <HeroPause animated={animated} userPaused={userPaused} onToggle={() => setUserPaused((value) => !value)} />
       </div>
     </section>
   );

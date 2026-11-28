@@ -7,6 +7,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { BrandElement } from "@/components/brand/BrandElement";
 import { Parallax } from "@/components/brand/Parallax";
 import { TrustStrip } from "@/components/sections/home/TrustStrip";
+import { CertificationsSection } from "@/components/sections/CertificationsSection";
 import { StatsSection } from "@/components/sections/home/StatsSection";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { leadership, quoteHref, site } from "@/data/site";
@@ -121,8 +122,9 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <CertificationsSection />
       <StatsSection />
-      <TrustStrip />
+      <TrustStrip showCertifications={false} />
 
       {showTeam ? (
         <section aria-labelledby="team-title" className="on-light section-y bg-tint">

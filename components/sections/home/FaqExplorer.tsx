@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
+import { useLenis } from "lenis/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Icon } from "@/components/ui/Icon";
@@ -50,14 +51,15 @@ function FaqRow({ item, number, index, open, baseId, onToggle }: RowProps) {
       const i = Math.min(index, 4);
       gsap.fromTo(
         el,
-        { scale: 0.96 - i * 0.01, opacity: 0.15, y: 24 + i * 6, filter: "blur(6px)" },
+        // Transform and opacity only (no blur filter): they stay on the GPU, so the scrub never drops a frame.
+        // `scrub: true` because Lenis already smooths the scroll; extra scrub easing would add lag.
+        { scale: 0.96 - i * 0.01, opacity: 0.15, y: 24 + i * 6 },
         {
           scale: 1,
           opacity: 1,
           y: 0,
-          filter: "blur(0px)",
           ease: "none",
-          scrollTrigger: { trigger: el, start: "top 108%", end: "top 90%", scrub: 0.6 },
+          scrollTrigger: { trigger: el, start: "top 108%", end: "top 90%", scrub: true },
         },
       );
     });
@@ -93,20 +95,13 @@ function FaqRow({ item, number, index, open, baseId, onToggle }: RowProps) {
             <span className="font-display text-[20px] leading-snug font-medium text-charcoal transition-transform duration-150 ease-precise group-hover/q:translate-x-1 md:text-[22px]">
               {item.question}
             </span>
-            <span
-              aria-hidden="true"
-              className={`grid size-9 place-items-center rounded-full border transition-colors duration-200 md:size-10 ${
-                open
-                  ? "border-scarlet bg-scarlet text-white"
-                  : "border-charcoal/25 text-charcoal group-hover/q:border-charcoal/70"
+            <Icon
+              name="chevron-down"
+              className={`size-6 shrink-0 transition-[transform,color] duration-300 ease-precise ${
+                open ? "rotate-180 text-scarlet" : "text-charcoal/60 group-hover/q:text-charcoal"
               }`}
-            >
-              <Icon
-                name="plus"
-                className={`size-5 transition-transform duration-200 ease-precise ${open ? "rotate-45" : ""}`}
-                strokeWidth={1.8}
-              />
-            </span>
+              strokeWidth={1.8}
+            />
           </button>
         </h3>
         <AnimatePresence initial={false}>
@@ -152,6 +147,8 @@ function FaqRow({ item, number, index, open, baseId, onToggle }: RowProps) {
 
 export function FaqExplorer({ items }: { items: FaqItem[] }) {
   const uid = useId();
+  // Update ScrollTrigger on every Lenis frame so GSAP and the smooth scroll share one clock (no one-frame lag).
+  useLenis(() => ScrollTrigger.update());
   const [category, setCategory] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);

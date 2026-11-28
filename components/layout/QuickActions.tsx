@@ -14,7 +14,7 @@ export function QuickActions() {
   return (
     <>
       <div
-        className={`fixed right-4 z-40 flex flex-col items-center gap-3 md:right-6 md:bottom-6 ${
+        className={`fixed right-4 z-40 flex transform-gpu flex-col items-center gap-3 md:right-6 md:bottom-6 ${
           onContact ? "bottom-6" : "bottom-24"
         }`}
       >
@@ -31,7 +31,7 @@ export function QuickActions() {
       </div>
 
       {!onContact ? (
-        <div className="on-dark fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-charcoal/95 backdrop-blur-md md:hidden">
+        <div className="on-dark fixed inset-x-0 bottom-0 z-40 transform-gpu border-t border-white/10 bg-charcoal md:hidden">
           <div className="grid grid-cols-[auto_1fr] gap-3 px-4 py-3">
             <a
               href={site.contact.phoneHref}

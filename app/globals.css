@@ -1,0 +1,313 @@
+@import "tailwindcss";
+
+/*
+ * NORTECH design tokens (brand guidelines v2.0).
+ * Only three brand colours exist: charcoal, white, scarlet. Helpers are tints/opacities of these.
+ * Use opacity modifiers for neutrals, e.g. text-charcoal/70, border-charcoal/10, bg-white/10.
+ */
+@theme {
+  --color-*: initial;
+  --color-charcoal: #141414;
+  --color-white: #ffffff;
+  --color-scarlet: #a21a1a;
+  /* 8% darker scarlet, hover only */
+  --color-scarlet-hover: #951818;
+  /* very light tint of white for alternate sections */
+  --color-tint: #f4f4f4;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-*: initial;
+  --font-display: var(--font-gabarito), "Arial", sans-serif;
+  --font-sans: var(--font-manrope), "Arial", sans-serif;
+
+  /* Type scale from the guideline hierarchy (Display 96 / H2 60 / H3 37.5 / Lead 23.5 / Body 14.5pt). */
+  --text-display: clamp(44px, 7vw, 96px);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.02em;
+  --text-h2: clamp(34px, 4.5vw, 60px);
+  --text-h2--line-height: 1.06;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h3: clamp(26px, 3vw, 37.5px);
+  --text-h3--line-height: 1.15;
+  --text-h4: clamp(20px, 1.6vw, 24px);
+  --text-h4--line-height: 1.25;
+  --text-lead: clamp(20px, 1.7vw, 23.5px);
+  --text-lead--line-height: 1.5;
+  --text-body: clamp(16px, 1.15vw, 18px);
+  --text-body--line-height: 1.65;
+  --text-label: 13px;
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.14em;
+  --text-sm: 15px;
+  --text-sm--line-height: 1.5;
+
+  /* Corner radii: controls (buttons, inputs, chips), tiles (icon boxes), cards (cards, photos, panels). */
+  --radius-control: 0.625rem;
+  --radius-tile: 0.75rem;
+  --radius-card: 1.25rem;
+
+  --ease-precise: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --breakpoint-3xl: 120rem;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-ember: ember 9s linear infinite;
+  --animate-fade-in: fade-in 0.4s var(--ease-precise) both;
+
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes ember {
+    0% { transform: translate3d(0, 0, 0); opacity: 0; }
+    10% { opacity: 0.9; }
+    80% { opacity: 0.5; }
+    100% { transform: translate3d(var(--drift, 20px), -70vh, 0); opacity: 0; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translate3d(0, 8px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 104px;
+    background: var(--color-white);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    color: var(--color-charcoal);
+    background: var(--color-white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-scarlet);
+    color: var(--color-white);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-scarlet);
+    outline-offset: 3px;
+  }
+  /* Scarlet fails non-text contrast on charcoal and scarlet, so focus turns white there. */
+  .on-dark :focus-visible,
+  .on-scarlet :focus-visible {
+    outline-color: var(--color-white);
+  }
+  .on-light :focus-visible {
+    outline-color: var(--color-scarlet);
+  }
+  body.is-locked {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 48px);
+  }
+  @media (min-width: 120rem) {
+    .container-x {
+      max-width: 1600px;
+    }
+  }
+
+  .section-y {
+    padding-block: clamp(80px, 10vw, 152px);
+  }
+
+  /* Brand pattern (page 28): masked so it can take any brand colour via background-color. */
+  .brand-pattern {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-color: currentColor;
+    -webkit-mask-image: url("/brand/pattern.svg");
+    mask-image: url("/brand/pattern.svg");
+    -webkit-mask-size: 56px 112px;
+    mask-size: 56px 112px;
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+  }
+
+  /* Film grain for cinematic photography; static texture, no motion. */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Consistent photo treatment: slight charcoal overlay. */
+  .photo-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgb(20 20 20 / 0.15), rgb(20 20 20 / 0.45));
+  }
+
+  /* Secondary images: scarlet duotone. */
+  .duotone {
+    position: relative;
+    isolation: isolate;
+  }
+  .duotone img {
+    filter: grayscale(1) contrast(1.1);
+  }
+  .duotone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--color-scarlet);
+    mix-blend-mode: multiply;
+    opacity: 0.85;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    background: var(--color-scarlet);
+    flex: none;
+  }
+  .on-scarlet .eyebrow::before {
+    background: var(--color-white);
+  }
+
+  .prose-nortech > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-nortech h2 {
+    font-weight: 700;
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    margin-top: 1.6em;
+  }
+  .prose-nortech ul {
+    list-style: none;
+    padding: 0;
+  }
+  .prose-nortech ul li {
+    position: relative;
+    padding-left: 24px;
+  }
+  .prose-nortech ul li + li {
+    margin-top: 0.5em;
+  }
+  .prose-nortech ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 10px;
+    height: 2px;
+    background: var(--color-scarlet);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .pause-on-hover:hover .animate-marquee,
+  .pause-on-hover:focus-within .animate-marquee {
+    animation-play-state: paused;
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Page transitions (React ViewTransition). Header stays anchored. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+::view-transition-old(.page) {
+  animation: 180ms var(--ease-precise) both vt-fade-out;
+}
+::view-transition-new(.page) {
+  animation: 420ms var(--ease-precise) 120ms both vt-rise-in;
+}
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes vt-fade-out {
+  to { opacity: 0; }
+}
+@keyframes vt-rise-in {
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee {
+    animation: none !important;
+    transform: none !important;
+  }
+  ::view-transition-old(.page),
+  ::view-transition-new(.page) {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,229 @@
+"use client";
+
+import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { BrandPattern } from "@/components/brand/BrandPattern";
+import { ButtonLink } from "@/components/ui/Button";
+import { heroSlides } from "@/data/hero";
+import { HeroControls } from "./HeroControls";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+/** Reads prefers-reduced-motion without causing a hydration mismatch (the server snapshot is always "no"). */
+function usePrefersReducedMotion() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+      query.addEventListener("change", onChange);
+      return () => query.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => false,
+  );
+}
+
+/** Masked word reveal: each word rises out of its own clip box, 70ms apart. */
+function RevealWords({ text }: { text: string }) {
+  return text.split(" ").map((word, i) => (
+    <span key={`${word}-${i}`}>
+      <span className="inline-block overflow-hidden pb-[0.14em] align-top">
+        <motion.span
+          className="inline-block"
+          initial={{ y: "105%" }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.7, ease: EASE, delay: 0.08 + i * 0.07 }}
+        >
+          {word}
+        </motion.span>
+      </span>{" "}
+    </span>
+  ));
+}
+
+export function HeroSlider() {
+  const slides = heroSlides;
+  const count = slides.length;
+  const [index, setIndex] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
+  const [tabHidden, setTabHidden] = useState(false);
+  const reduce = usePrefersReducedMotion();
+  const touchX = useRef<number | null>(null);
+
+  const animated = !reduce;
+  const running = animated && !userPaused && !hovered && !tabHidden;
+  const go = useCallback((next: number) => setIndex(((next % count) + count) % count), [count]);
+  const slide = slides[index];
+
+  // Autoplay stops while the browser tab is hidden.
+  useEffect(() => {
+    const onVisibility = () => setTabHidden(document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  return (
+    <section
+      aria-roledescription="carousel"
+      aria-label="NORTECH products"
+      className="on-dark relative isolate flex min-h-[max(640px,min(100svh,880px))] flex-col overflow-hidden bg-charcoal text-white"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocusCapture={() => setHovered(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node)) setHovered(false);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowRight") go(index + 1);
+        if (event.key === "ArrowLeft") go(index - 1);
+      }}
+      onTouchStart={(event) => {
+        touchX.current = event.touches[0].clientX;
+      }}
+      onTouchEnd={(event) => {
+        if (touchX.current === null) return;
+        const delta = event.changedTouches[0].clientX - touchX.current;
+        touchX.current = null;
+        if (Math.abs(delta) > 50) go(index + (delta < 0 ? 1 : -1));
+      }}
+    >
+      <h1 className="sr-only">
+        NORTECH Ferro Alloys: ferro molybdenum, ferro silicon magnesium and NORMESH inoculants, manufactured in Kanpur since
+        1990
+      </h1>
+
+      {/* Photography: crossfade 800ms, slow push-in 1.08 → 1.0 over 8s. Only the first image is eager. */}
+      <div className="absolute inset-0 -z-30" aria-hidden="true">
+        {slides.map((item, i) => {
+          const active = i === index;
+          return (
+            <div key={item.key} className={`absolute inset-0 transition-opacity duration-[800ms] ease-precise ${active ? "opacity-100" : "opacity-0"}`}>
+              <motion.div
+                className="absolute inset-0"
+                initial={reduce ? false : { scale: 1.08 }}
+                animate={{ scale: reduce || active ? 1 : 1.08 }}
+                transition={active ? { duration: 8, ease: "easeOut" } : { duration: 0, delay: 0.9 }}
+              >
+                <Image
+                  src={item.image}
+                  alt=""
+                  fill
+                  priority={i === 0}
+                  placeholder="blur"
+                  sizes="100vw"
+                  className="object-cover"
+                  style={{ objectPosition: item.position }}
+                />
+              </motion.div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Overlays: even centre scrim, bottom fade into the page, soft top fade for the header, stronger vertical scrim on mobile */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-20 hidden md:block"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 60% at 50% 48%, rgb(20 20 20 / 0.78) 0%, rgb(20 20 20 / 0.55) 60%, rgb(20 20 20 / 0.45) 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-20 md:hidden"
+        style={{ background: "linear-gradient(180deg, rgb(20 20 20 / 0.6) 0%, rgb(20 20 20 / 0.78) 40%, rgb(20 20 20 / 0.94) 100%)" }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-20 hidden md:block lg:hidden"
+        style={{ background: "linear-gradient(180deg, rgb(20 20 20 / 0.4) 0%, rgb(20 20 20 / 0.58) 45%, rgb(20 20 20 / 0.9) 100%)" }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 -z-20 h-1/4"
+        style={{ background: "linear-gradient(to top, #141414 0%, rgb(20 20 20 / 0) 100%)" }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 -z-20 h-[220px]"
+        style={{ background: "linear-gradient(to bottom, rgb(20 20 20 / 0.7) 0%, rgb(20 20 20 / 0) 100%)" }}
+      />
+
+      {/* Brand pattern: 5% white, left half only, fading out toward the photo */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-y-0 left-0 -z-10 w-1/2 [mask-image:linear-gradient(90deg,#000_20%,transparent_100%)]"
+      >
+        <BrandPattern tone="light" opacity={0.05} />
+      </div>
+
+      {/* Text */}
+      <div className="container-x relative flex flex-1 items-center justify-center pt-[104px] pb-10 md:pt-[150px] md:pb-14">
+        <div
+          className="mx-auto w-full max-w-[960px] text-center"
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${index + 1} of ${count}`}
+          aria-live={running ? "off" : "polite"}
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={slide.key}
+              initial={{ opacity: 1 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25, ease: EASE }}
+            >
+              <motion.p
+                className="eyebrow justify-center text-white/80 before:hidden"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5, ease: EASE }}
+              >
+                {slide.eyebrow}
+              </motion.p>
+              <h2 className="mt-5 font-display text-[clamp(34px,9.6vw,42px)] leading-[1.04] font-bold tracking-[-0.02em] text-white md:mt-6 md:text-[clamp(40px,5.2vw,76px)]">
+                <RevealWords text={slide.headline} />
+              </h2>
+              <motion.p
+                className="mx-auto mt-5 max-w-[52ch] text-[clamp(17px,1.4vw,20px)] leading-[1.6] text-white/80 md:mt-6"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: EASE, delay: 0.35 }}
+              >
+                {slide.support}
+              </motion.p>
+            </motion.div>
+          </AnimatePresence>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center sm:gap-4 md:mt-10">
+            <ButtonLink href={slide.quoteHref} className="h-[52px]! w-full px-7 sm:w-auto">
+              Request a Quote
+            </ButtonLink>
+            <ButtonLink href="/products" variant="outlineLight" icon={null} className="h-[52px]! w-full border-white/40 px-7 sm:w-auto">
+              Explore Products
+            </ButtonLink>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom row: slide controls, centred */}
+      <div className="container-x relative pb-6 md:pb-10">
+        <div className="flex flex-col items-center">
+          <HeroControls
+            slides={slides}
+            index={index}
+            animated={animated}
+            running={running}
+            userPaused={userPaused}
+            onSelect={go}
+            onPrev={() => go(index - 1)}
+            onNext={() => go(index + 1)}
+            onTogglePause={() => setUserPaused((value) => !value)}
+          />
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,86 @@
+import type { StaticImageData } from "next/image";
+import steelImage from "@/public/images/industries/steel.jpg";
+import ironImage from "@/public/images/hero/fesimg.jpg";
+import foundriesImage from "@/public/images/about/foundry.jpg";
+import automotiveImage from "@/public/images/industries/automotive.jpg";
+import engineeringImage from "@/public/images/industries/engineering.jpg";
+
+export type IndustryProduct = { label: string; href: string };
+
+export type Industry = {
+  id: "steel" | "iron" | "foundries" | "automotive" | "engineering";
+  number: string;
+  title: string;
+  description: string;
+  products: IndustryProduct[];
+  /** Static import, so next/image gets the size and a blur placeholder for free. Omit to use the brand fallback. */
+  image?: StaticImageData;
+  imageAlt: string;
+  /** CSS object-position for the panel crop. */
+  imagePosition?: string;
+  href: string;
+};
+
+const femo: IndustryProduct = { label: "Ferro Molybdenum", href: "/products/ferro-molybdenum" };
+const fesimg: IndustryProduct = { label: "Ferro Silicon Magnesium", href: "/products/ferro-silicon-magnesium" };
+const normesh: IndustryProduct = { label: "NORMESH inoculants", href: "/products/inoculants-normesh" };
+const allProducts: IndustryProduct = { label: "View all products", href: "/products" };
+
+export const industries: Industry[] = [
+  {
+    id: "steel",
+    number: "01",
+    title: "Steel",
+    description:
+      "Ferro molybdenum for alloy and heat-resistant steels that need strength, hardenability and corrosion resistance.",
+    products: [femo],
+    image: steelImage,
+    imageAlt: "Coils of rolled steel in a steel plant warehouse",
+    imagePosition: "30% 50%",
+    href: "/industries#steel",
+  },
+  {
+    id: "iron",
+    number: "02",
+    title: "Iron",
+    description: "Nodularisers and inoculants for ductile and grey iron with consistent graphite structure.",
+    products: [fesimg, normesh],
+    image: ironImage,
+    imageAlt: "Molten iron pouring from a ladle",
+    imagePosition: "62% 50%",
+    href: "/industries#iron",
+  },
+  {
+    id: "foundries",
+    number: "03",
+    title: "Foundries",
+    description: "FeSiMg and NORMESH inoculants for reliable nodularity, lower chill and fewer casting defects.",
+    products: [fesimg, normesh],
+    image: foundriesImage,
+    imageAlt: "Foundry worker pouring molten metal into a mould",
+    imagePosition: "50% 40%",
+    href: "/industries#foundries",
+  },
+  {
+    id: "automotive",
+    number: "04",
+    title: "Automotive",
+    description: "Alloys behind cast and steel components that must stay tough, machinable and durable.",
+    products: [allProducts],
+    image: automotiveImage,
+    imageAlt: "Automotive engine components",
+    imagePosition: "50% 50%",
+    href: "/industries#automotive",
+  },
+  {
+    id: "engineering",
+    number: "05",
+    title: "Engineering",
+    description: "Materials for heavy engineering parts built for load, heat and wear.",
+    products: [allProducts],
+    image: engineeringImage,
+    imageAlt: "Engineers working in a large manufacturing hall",
+    imagePosition: "62% 50%",
+    href: "/industries#engineering",
+  },
+];

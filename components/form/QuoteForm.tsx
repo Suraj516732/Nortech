@@ -1,0 +1,284 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useId, useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
+import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
+import { getProductByKey, packingOptions, productOptions } from "@/data/products";
+import { site } from "@/data/site";
+import { HONEYPOT_FIELD, MOQ_KG, quoteSchema, type QuoteData, type QuoteInput, type QuoteResponse } from "@/lib/quote-schema";
+import { describedBy, FieldShell, Honeypot, Input, Select, Textarea } from "./fields";
+
+type QuoteFormProps = {
+  initialProduct?: QuoteInput["product"];
+  initialIntent?: QuoteInput["intent"];
+};
+
+type Status = { kind: "idle" } | { kind: "success"; message: string; devMode?: boolean } | { kind: "error"; message: string };
+
+function defaults(product: QuoteInput["product"], intent: QuoteInput["intent"]): QuoteInput {
+  const name = getProductByKey(product)?.name;
+  return {
+    variant: "full",
+    intent,
+    name: "",
+    company: "",
+    email: "",
+    phone: "",
+    country: "",
+    product,
+    grade: "",
+    quantity: "",
+    unit: "kg",
+    packing: "No preference",
+    message: intent === "datasheet" && name ? `Please send the technical datasheet for ${name}.` : "",
+    [HONEYPOT_FIELD]: "",
+  };
+}
+
+export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: QuoteFormProps) {
+  const uid = useId();
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const {
+    register,
+    handleSubmit,
+    setError,
+    reset,
+    control,
+    formState: { errors, isSubmitting },
+  } = useForm<QuoteInput, unknown, QuoteData>({
+    resolver: zodResolver(quoteSchema),
+    defaultValues: defaults(initialProduct, initialIntent),
+    mode: "onTouched",
+  });
+
+  const product = useWatch({ control, name: "product" });
+  const intent = useWatch({ control, name: "intent" });
+  const selected = getProductByKey(product);
+  const grades = selected?.specs?.rows.map((row) => row.grade) ?? [];
+  const id = (name: string) => `${uid}-${name}`;
+
+  const onSubmit = async (data: QuoteData) => {
+    setStatus({ kind: "idle" });
+    try {
+      const response = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const result = (await response.json()) as QuoteResponse;
+      if (result.ok) {
+        setStatus({ kind: "success", message: result.message, devMode: result.devMode });
+        reset(defaults(data.product, data.intent));
+        return;
+      }
+      if (result.fieldErrors) {
+        const entries = Object.entries(result.fieldErrors);
+        entries.forEach(([field, message], index) =>
+          setError(field as keyof QuoteInput, { type: "server", message }, { shouldFocus: index === 0 }),
+        );
+      }
+      setStatus({ kind: "error", message: result.message });
+    } catch {
+      setStatus({
+        kind: "error",
+        message: `We could not reach the server. Check your connection, or email ${site.contact.email}.`,
+      });
+    }
+  };
+
+  if (status.kind === "success") {
+    return (
+      <div ref={(node) => node?.focus()} tabIndex={-1} role="status" className="rounded-card border-t-2 border-scarlet bg-tint p-8 outline-none md:p-12">
+        <span className="grid size-14 place-items-center rounded-full bg-scarlet text-white">
+          <Icon name="check" className="size-7" strokeWidth={2} />
+        </span>
+        <h3 className="mt-6 font-display text-h3 font-bold">{status.devMode ? "Request logged (dev mode)" : "Request sent"}</h3>
+        <p className="mt-3 max-w-[52ch] text-lead text-charcoal/75">{status.message}</p>
+        <Button variant="outlineDark" className="mt-8" icon={null} onClick={() => setStatus({ kind: "idle" })}>
+          Send another request
+        </Button>
+      </div>
+    );
+  }
+
+  const errorCount = Object.keys(errors).length;
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="relative" aria-describedby={`${uid}-required`}>
+      <fieldset className="mb-8">
+        <legend className="text-[15px] font-semibold">I would like</legend>
+        <div className="mt-3 inline-grid grid-cols-2 rounded-control border border-charcoal/20 p-1">
+          {[
+            { value: "quote", label: "A quote" },
+            { value: "datasheet", label: "A datasheet" },
+          ].map((option) => (
+            <label
+              key={option.value}
+              className={`cursor-pointer rounded-[7px] px-5 py-2.5 text-center text-[15px] font-semibold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-scarlet ${
+                intent === option.value ? "bg-charcoal text-white" : "text-charcoal hover:bg-tint"
+              }`}
+            >
+              <input type="radio" value={option.value} className="sr-only" {...register("intent")} />
+              {option.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <p id={`${uid}-required`} className="mb-6 text-sm text-charcoal/70">
+        Fields marked <span className="text-scarlet">*</span> are required.
+      </p>
+
+      {status.kind === "error" || errorCount > 0 ? (
+        <div role="alert" className="mb-8 flex gap-3 rounded-control border-l-2 border-scarlet bg-tint p-5 text-[15px]">
+          <Icon name="close" className="mt-0.5 size-5 shrink-0 text-scarlet" strokeWidth={2} />
+          <p>{status.kind === "error" ? status.message : "Please fix the highlighted fields and send again."}</p>
+        </div>
+      ) : null}
+
+      <div className="grid gap-6 md:grid-cols-2">
+        <FieldShell id={id("name")} label="Full name" required error={errors.name?.message}>
+          <Input
+            id={id("name")}
+            autoComplete="name"
+            invalid={!!errors.name}
+            aria-describedby={describedBy(id("name"), undefined, errors.name?.message)}
+            {...register("name")}
+          />
+        </FieldShell>
+        <FieldShell id={id("company")} label="Company" required error={errors.company?.message}>
+          <Input
+            id={id("company")}
+            autoComplete="organization"
+            invalid={!!errors.company}
+            aria-describedby={describedBy(id("company"), undefined, errors.company?.message)}
+            {...register("company")}
+          />
+        </FieldShell>
+        <FieldShell id={id("email")} label="Work email" required error={errors.email?.message}>
+          <Input
+            id={id("email")}
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            invalid={!!errors.email}
+            aria-describedby={describedBy(id("email"), undefined, errors.email?.message)}
+            {...register("email")}
+          />
+        </FieldShell>
+        <FieldShell id={id("phone")} label="Phone" error={errors.phone?.message}>
+          <Input
+            id={id("phone")}
+            type="tel"
+            autoComplete="tel"
+            invalid={!!errors.phone}
+            aria-describedby={describedBy(id("phone"), undefined, errors.phone?.message)}
+            {...register("phone")}
+          />
+        </FieldShell>
+        <FieldShell id={id("country")} label="Country" required error={errors.country?.message}>
+          <Input
+            id={id("country")}
+            autoComplete="country-name"
+            invalid={!!errors.country}
+            aria-describedby={describedBy(id("country"), undefined, errors.country?.message)}
+            {...register("country")}
+          />
+        </FieldShell>
+        <FieldShell id={id("product")} label="Product" required error={errors.product?.message}>
+          <Select
+            id={id("product")}
+            invalid={!!errors.product}
+            aria-describedby={describedBy(id("product"), undefined, errors.product?.message)}
+            {...register("product")}
+          >
+            {productOptions.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </Select>
+        </FieldShell>
+        <FieldShell
+          id={id("grade")}
+          label="Grade"
+          hint={grades.length ? `For example ${grades.slice(0, 2).join(" or ")}` : "Your target chemistry, if known"}
+          error={errors.grade?.message}
+        >
+          <Input
+            id={id("grade")}
+            list={grades.length ? id("grades") : undefined}
+            invalid={!!errors.grade}
+            aria-describedby={describedBy(id("grade"), "hint", errors.grade?.message)}
+            {...register("grade")}
+          />
+          {grades.length ? (
+            <datalist id={id("grades")}>
+              {grades.map((grade) => (
+                <option key={grade} value={grade} />
+              ))}
+            </datalist>
+          ) : null}
+        </FieldShell>
+        <FieldShell
+          id={id("quantity")}
+          label="Quantity"
+          required={intent === "quote"}
+          hint={`Minimum order ${MOQ_KG} kg`}
+          error={errors.quantity?.message}
+        >
+          <div className="grid grid-cols-[1fr_7.5rem] gap-2">
+            <Input
+              id={id("quantity")}
+              inputMode="decimal"
+              invalid={!!errors.quantity}
+              aria-describedby={describedBy(id("quantity"), "hint", errors.quantity?.message)}
+              {...register("quantity")}
+            />
+            <Select aria-label="Quantity unit" {...register("unit")}>
+              <option value="kg">kg</option>
+              <option value="MT">MT</option>
+            </Select>
+          </div>
+        </FieldShell>
+        <FieldShell id={id("packing")} label="Packing preference" className="md:col-span-2" error={errors.packing?.message}>
+          <Select id={id("packing")} invalid={!!errors.packing} {...register("packing")}>
+            {packingOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </Select>
+        </FieldShell>
+        <FieldShell id={id("message")} label="Message" className="md:col-span-2" error={errors.message?.message}>
+          <Textarea
+            id={id("message")}
+            rows={5}
+            placeholder="Size range, destination port, delivery schedule, or anything else we should know."
+            invalid={!!errors.message}
+            aria-describedby={describedBy(id("message"), undefined, errors.message?.message)}
+            {...register("message")}
+          />
+        </FieldShell>
+      </div>
+
+      <Honeypot {...register(HONEYPOT_FIELD)} />
+      <input type="hidden" {...register("variant")} />
+
+      <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <Button type="submit" size="lg" disabled={isSubmitting} aria-disabled={isSubmitting}>
+          {isSubmitting ? "Sending…" : intent === "datasheet" ? "Request datasheet" : "Send quote request"}
+        </Button>
+        <p className="max-w-[40ch] text-sm text-charcoal/70">
+          We use your details only to answer this request. See our{" "}
+          <a href="/privacy" className="underline underline-offset-4 hover:text-charcoal">
+            privacy policy
+          </a>
+          .
+        </p>
+      </div>
+    </form>
+  );
+}

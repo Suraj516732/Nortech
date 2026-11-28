@@ -1,0 +1,102 @@
+/**
+ * Company facts, contact details and navigation.
+ * Every fact here is sourced from the brand guidelines (v2.0) or the current public site (nofal.in).
+ * Open questions live in /docs/content-todo.md, never on the page.
+ */
+
+export const site = {
+  name: "NORTECH",
+  legalName: "NORTECH Ferro Alloys Pvt. Ltd.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nofal.in",
+  tagline: "We Manufacture, Not Just Supply.",
+  description:
+    "NORTECH Ferro Alloys manufactures ferro molybdenum for steelmakers and ferro silicon magnesium and NORMESH inoculants for foundries. Kanpur, India. Since 1990.",
+  foundedYear: 1990,
+  parentGroup: "S.P. Group",
+  summary:
+    "NORTECH Ferro Alloys Pvt. Ltd. was founded in 1990 under the S.P. Group. From our head office in Kanpur we manufacture noble ferro alloys for the steel, iron, automotive and engineering industries, in India and worldwide.",
+  mission:
+    "Deliver high-quality ferroalloy solutions that enhance industrial performance, ensuring reliability, innovation and long-term partnerships across global markets.",
+  vision:
+    "Become a globally recognised leader in ferroalloys, empowering industries with superior materials that improve durability, efficiency and process outcomes.",
+  contact: {
+    phone: "+91 96211 70133",
+    phoneHref: "tel:+919621170133",
+    whatsappHref: "https://wa.me/919621170133",
+    email: "contact@nofal.in",
+    emailHref: "mailto:contact@nofal.in",
+    address: {
+      label: "Head office",
+      lines: ["C-38, Site 1, Panki Industrial Area", "Kanpur, India – 208022"],
+      street: "C-38, Site 1, Panki Industrial Area",
+      locality: "Kanpur",
+      region: "Uttar Pradesh",
+      postalCode: "208022",
+      country: "IN",
+      mapHref:
+        "https://www.google.com/maps/search/?api=1&query=C-38%2C+Site+1%2C+Panki+Industrial+Area%2C+Kanpur+208022",
+    },
+    hours: [
+      { days: "Monday – Saturday", time: "10 am – 7 pm" },
+      { days: "Sunday", time: "Closed" },
+    ],
+    hoursSchema: "Mo-Sa 10:00-19:00",
+  },
+  social: {
+    linkedin: "https://www.linkedin.com/company/nortech-group/",
+  },
+  moq: { value: 100, unit: "kg", label: "100 kg" },
+  leadTime: "7–10 working days",
+} as const;
+
+export type NavItem = {
+  label: string;
+  href: string;
+  /** Renders the products mega-menu instead of a plain link. */
+  mega?: boolean;
+};
+
+export const mainNav: NavItem[] = [
+  { label: "About", href: "/about" },
+  { label: "Products", href: "/products", mega: true },
+  { label: "Manufacturing", href: "/manufacturing" },
+  { label: "Quality", href: "/quality" },
+  { label: "Industries", href: "/industries" },
+  { label: "Contact", href: "/contact" },
+];
+
+export const quoteHref = "/contact#quote";
+
+export type Stat = { value: number; suffix: string; label: string };
+
+/** Figures published on the current nofal.in home page. */
+export const stats: Stat[] = [
+  { value: 100, suffix: "%", label: "Quality assurance" },
+  { value: 30, suffix: "+", label: "Years of experience" },
+  { value: 150, suffix: "+", label: "On-time deliveries" },
+  { value: 50, suffix: "+", label: "Clients served" },
+];
+
+export type Leader = { name: string; role: string; photo?: string };
+
+/**
+ * Shown as a "Talk to our team" block only when every leader has a photo in /public/team.
+ * Add `photo: "/team/<file>.jpg"` once approved portraits exist.
+ */
+export const leadership: Leader[] = [
+  { name: "Puneet Gupta", role: "Director" },
+  { name: "Radhika Gupta", role: "Business Development Consultant" },
+];
+
+export const footerLinks = {
+  company: [
+    { label: "About", href: "/about" },
+    { label: "Manufacturing", href: "/manufacturing" },
+    { label: "Quality", href: "/quality" },
+    { label: "Industries", href: "/industries" },
+    ],
+  legal: [
+    { label: "Privacy policy", href: "/privacy" },
+    { label: "Disclaimer", href: "/disclaimer" },
+  ],
+};

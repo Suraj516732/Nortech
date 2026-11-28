@@ -1,0 +1,67 @@
+import type { StaticImageData } from "next/image";
+import femoImage from "@/public/images/hero/femo.jpg";
+import fesimgImage from "@/public/images/hero/fesimg.jpg";
+import normeshImage from "@/public/images/hero/normesh.jpg";
+import { getProductByKey, productHref, quoteHrefFor, type ProductKey } from "./products";
+
+export type HeroSlide = {
+  key: ProductKey;
+  /** Short label for the product tabs. */
+  tab: string;
+  eyebrow: string;
+  headline: string;
+  support: string;
+  /** Featured-product card. */
+  product: { name: string; audience: string; href: string };
+  quoteHref: string;
+  image: StaticImageData;
+  /** object-position: biased right so the molten pour stays the focal point. */
+  position: string;
+};
+
+function productFor(key: ProductKey) {
+  const product = getProductByKey(key);
+  if (!product) throw new Error(`Unknown product: ${key}`);
+  return product;
+}
+
+function slide(
+  key: ProductKey,
+  rest: Omit<HeroSlide, "key" | "product" | "quoteHref">,
+): HeroSlide {
+  const product = productFor(key);
+  return {
+    key,
+    ...rest,
+    product: { name: product.name, audience: product.audience, href: productHref(product) },
+    quoteHref: quoteHrefFor(product),
+  };
+}
+
+export const heroSlides: HeroSlide[] = [
+  slide("femo", {
+    tab: "Ferro Molybdenum",
+    eyebrow: "Ferro Molybdenum · For steelmakers",
+    headline: "Boost Your Steel’s Durability & Strength",
+    support: "Top-grade ferro molybdenum that gives your alloys superior hardness and reliability in extreme conditions.",
+    image: femoImage,
+    position: "72% 50%",
+  }),
+  slide("fesimg", {
+    tab: "Ferro Silicon Magnesium",
+    eyebrow: "Ferro Silicon Magnesium · For foundries",
+    headline: "Achieve Superior Toughness in Your Casting",
+    support:
+      "Ferro silicon magnesium that improves cast iron quality with enhanced durability, strength and stability for industrial use.",
+    image: fesimgImage,
+    position: "78% 50%",
+  }),
+  slide("normesh", {
+    tab: "NORMESH",
+    eyebrow: "Inoculants (NORMESH) · For foundries",
+    headline: "Finer graphite structure. Fewer white tendencies.",
+    support: "NORMESH inoculants refine the microstructure of cast iron for strength, ductility and machinability.",
+    image: normeshImage,
+    position: "82% 50%",
+  }),
+];

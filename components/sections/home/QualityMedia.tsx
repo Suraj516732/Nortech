@@ -1,0 +1,173 @@
+"use client";
+
+import Image from "next/image";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { BrandElement } from "@/components/brand/BrandElement";
+import { certifications } from "@/data/certifications";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+type IconProps = { className?: string };
+
+/** Local line icons (24px grid, 1.5 stroke) for the three management systems. */
+function CheckBadgeIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true" focusable="false">
+      <circle cx="12" cy="9" r="5.5" />
+      <path d="m9.7 9 1.7 1.7 3-3.2" />
+      <path d="M8.6 13.4 7.5 21l4.5-2.3 4.5 2.3-1.1-7.6" />
+    </svg>
+  );
+}
+function LeafIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true" focusable="false">
+      <path d="M5 19c0-8.5 4-13.5 14.5-14.5C19.5 14 15 19 7 19" />
+      <path d="M5 19 13 11" />
+    </svg>
+  );
+}
+function HardHatIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true" focusable="false">
+      <path d="M3.5 17.5h17" />
+      <path d="M5.5 17.5V16a6.5 6.5 0 0 1 13 0v1.5" />
+      <path d="M10 9.7V6.5h4v3.2" />
+    </svg>
+  );
+}
+
+const certIcons = [CheckBadgeIcon, LeafIcon, HardHatIcon];
+
+/** Pins on the photo, tied to steps 01 and 02 of the stepper. Percentages are of the 4:5 photo box. */
+const tags = [
+  { label: "Chemistry", step: 0, x: "60%", y: "64%" },
+  { label: "Size", step: 1, x: "26%", y: "66%" },
+];
+
+type MediaProps = { activeStep: number | null };
+
+export function QualityMedia({ activeStep }: MediaProps) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const reduce = Boolean(useReducedMotion());
+  const shown = useInView(boxRef, { once: true, margin: "0px 0px -12% 0px" });
+  const { scrollYProgress } = useScroll({ target: boxRef, offset: ["start end", "end start"] });
+  const photoY = useTransform(scrollYProgress, [0, 1], [8, -8]);
+
+  const hidden = "inset(0% 0% 100% 0% round 16px)";
+  const visible = "inset(0% 0% 0% 0% round 16px)";
+  const go = shown || reduce;
+
+  return (
+    <div ref={boxRef} className="relative w-full">
+      {/* Corner bracket peeking out from behind the photo's top-right (mirrored so the corner points up-right) */}
+      <BrandElement
+        outline
+        colorClass="text-scarlet"
+        className="pointer-events-none absolute -top-3 -right-3 z-0 w-[44%] -scale-x-100 [&>path]:fill-none [&>path]:[stroke-opacity:0.6] sm:-top-6 sm:-right-6"
+      />
+
+      <motion.div className="relative z-[1]" style={reduce ? undefined : { y: photoY }}>
+        <motion.div
+          initial={{ clipPath: reduce ? visible : hidden }}
+          animate={{ clipPath: go ? visible : hidden }}
+          transition={{ duration: reduce ? 0 : 0.7, ease: EASE }}
+        >
+          <div className="relative aspect-[4/5.6] w-full overflow-hidden rounded-[16px] bg-charcoal sm:aspect-[4/5]">
+            <Image
+              src="/images/about/quality-check.jpg"
+              alt="Quality inspector in a hard hat checking consignment records on a clipboard at the NORTECH plant"
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover [filter:saturate(0.92)_contrast(1.05)]"
+              style={{ objectPosition: "8% 50%" }}
+            />
+            {/* Bottom charcoal gradient, then a faint scarlet wash from the bottom-left corner */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{ background: "linear-gradient(to top, rgb(20 20 20 / 0.75) 0%, rgb(20 20 20 / 0) 40%)" }}
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{ background: "radial-gradient(ellipse 80% 50% at 0% 100%, rgb(162 26 26 / 0.18) 0%, rgb(162 26 26 / 0) 100%)" }}
+            />
+          </div>
+        </motion.div>
+
+        {/* Tags: decorative, linked to the stepper hover state, pulse once after the reveal */}
+        {tags.map((tag) => {
+          const active = activeStep === tag.step;
+          return (
+            <motion.span
+              key={tag.label}
+              aria-hidden="true"
+              className="pointer-events-none absolute z-[2] hidden items-center gap-2 sm:flex"
+              style={{ left: tag.x, top: tag.y }}
+              initial={{ opacity: reduce ? 1 : 0 }}
+              animate={{ opacity: go ? 1 : 0 }}
+              transition={{ duration: 0.4, delay: reduce ? 0 : 0.7 + tag.step * 0.12 }}
+            >
+              <span className="relative grid size-4 place-items-center">
+                {reduce ? null : (
+                  <motion.span
+                    className="absolute inset-0 rounded-full bg-scarlet"
+                    initial={{ scale: 1, opacity: 0 }}
+                    animate={go ? { scale: [1, 2.6], opacity: [0.7, 0] } : undefined}
+                    transition={{ duration: 1.1, ease: "easeOut", delay: 0.9 + tag.step * 0.12 }}
+                  />
+                )}
+                <span className={`relative size-3 rounded-full border-2 border-white transition-colors duration-300 ${active ? "bg-white" : "bg-scarlet"}`} />
+              </span>
+              <span
+                className={`rounded-full px-3 py-1.5 text-[13px] leading-none font-semibold text-white transition-colors duration-300 ${
+                  active ? "bg-scarlet" : "bg-charcoal/70 backdrop-blur-[8px]"
+                }`}
+              >
+                {tag.label}
+              </span>
+            </motion.span>
+          );
+        })}
+
+        {/* ISO panel: glass card, always inside the photo bounds */}
+        <motion.div
+          className="absolute inset-x-4 bottom-4 z-[3] rounded-[14px] border border-white/15 bg-charcoal/70 p-4 backdrop-blur-[14px] sm:inset-x-6 sm:bottom-6 sm:p-5"
+          initial={{ opacity: reduce ? 1 : 0, y: reduce ? 0 : 24 }}
+          animate={go ? { opacity: 1, y: 0 } : undefined}
+          transition={{ duration: 0.6, ease: EASE, delay: reduce ? 0 : 0.4 }}
+        >
+          <p className="text-[13px] leading-none font-semibold tracking-[0.14em] text-white/70 uppercase">
+            Certified management systems
+          </p>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-3 sm:gap-4">
+            {certifications.map((cert, i) => {
+              const CertIcon = certIcons[i];
+              return (
+                <motion.li
+                  key={cert.standard}
+                  className="flex items-center gap-3 sm:flex-col sm:items-start sm:gap-2.5"
+                  initial={{ opacity: reduce ? 1 : 0, y: reduce ? 0 : 8 }}
+                  animate={go ? { opacity: 1, y: 0 } : undefined}
+                  transition={{ duration: 0.45, ease: EASE, delay: reduce ? 0 : 0.55 + i * 0.08 }}
+                >
+                  <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-scarlet text-white">
+                    <CertIcon className="size-5" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-display text-[16px] leading-tight font-medium text-white">
+                      {cert.standard}:{cert.year}
+                    </span>
+                    <span className="mt-0.5 block text-[14px] leading-snug text-white/70 sm:text-[13px]">{cert.scope}</span>
+                  </span>
+                </motion.li>
+              );
+            })}
+          </ul>
+        </motion.div>
+      </motion.div>
+    </div>
+  );
+}

@@ -1,0 +1,306 @@
+"use client";
+
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Icon } from "@/components/ui/Icon";
+import { faqCategories, type FaqCategory, type FaqItem } from "@/data/faq";
+import { quoteHref } from "@/data/site";
+
+gsap.registerPlugin(ScrollTrigger);
+
+type Filter = "all" | FaqCategory;
+
+const TABS: { id: Filter; label: string }[] = [{ id: "all", label: "All" }, ...faqCategories];
+
+function filterFaqs(items: FaqItem[], category: Filter, query: string) {
+  const q = query.trim().toLowerCase();
+  return items.filter(
+    (item) =>
+      (category === "all" || item.category === category) &&
+      (!q || item.question.toLowerCase().includes(q) || item.answer.toLowerCase().includes(q)),
+  );
+}
+
+type RowProps = {
+  item: FaqItem;
+  number: string;
+  index: number;
+  open: boolean;
+  baseId: string;
+  onToggle: () => void;
+};
+
+function FaqRow({ item, number, index, open, baseId, onToggle }: RowProps) {
+  const buttonId = `${baseId}-q-${item.id}`;
+  const panelId = `${baseId}-a-${item.id}`;
+  const external = item.link?.href.startsWith("http");
+  const rowRef = useRef<HTMLLIElement>(null);
+
+  /** Scroll-scrubbed "pyramid" entrance: later cards start smaller and lower. */
+  useEffect(() => {
+    const el = rowRef.current;
+    if (!el) return;
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Gentle pyramid: small steps per card, and every card is fully revealed by the time
+      // it reaches ~92% of the viewport, so the whole list reads clearly in a single view.
+      const i = Math.min(index, 4);
+      gsap.fromTo(
+        el,
+        { scale: 0.96 - i * 0.01, opacity: 0.15, y: 24 + i * 6, filter: "blur(6px)" },
+        {
+          scale: 1,
+          opacity: 1,
+          y: 0,
+          filter: "blur(0px)",
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top 108%", end: "top 90%", scrub: 0.6 },
+        },
+      );
+    });
+    return () => mm.revert();
+  }, [index]);
+
+  return (
+    <li ref={rowRef} className="border-b border-charcoal/10 will-change-transform">
+      <div className={`relative rounded-tile transition-colors duration-200 ${open ? "bg-tint" : "hover:bg-tint"}`}>
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute top-3 bottom-3 left-0 w-[3px] origin-top rounded-full bg-scarlet transition-transform duration-300 ease-precise ${
+            open ? "scale-y-100" : "scale-y-0"
+          }`}
+        />
+        <h3 className="m-0">
+          <button
+            type="button"
+            id={buttonId}
+            aria-expanded={open}
+            aria-controls={open ? panelId : undefined}
+            data-faq-trigger=""
+            onClick={onToggle}
+            className="group/q grid min-h-14 w-full grid-cols-[2rem_1fr_auto] items-center gap-x-4 rounded-tile px-5 py-6 text-left md:grid-cols-[2.5rem_1fr_auto]"
+          >
+            <span
+              className={`font-sans text-[13px] font-semibold tabular-nums transition-colors duration-200 ${
+                open ? "text-charcoal" : "text-scarlet"
+              }`}
+            >
+              {number}
+            </span>
+            <span className="font-display text-[20px] leading-snug font-medium text-charcoal transition-transform duration-150 ease-precise group-hover/q:translate-x-1 md:text-[22px]">
+              {item.question}
+            </span>
+            <span
+              aria-hidden="true"
+              className={`grid size-9 place-items-center rounded-full border transition-colors duration-200 md:size-10 ${
+                open
+                  ? "border-scarlet bg-scarlet text-white"
+                  : "border-charcoal/25 text-charcoal group-hover/q:border-charcoal/70"
+              }`}
+            >
+              <Icon
+                name="plus"
+                className={`size-5 transition-transform duration-200 ease-precise ${open ? "rotate-45" : ""}`}
+                strokeWidth={1.8}
+              />
+            </span>
+          </button>
+        </h3>
+        <AnimatePresence initial={false}>
+          {open ? (
+            <motion.div
+              key="answer"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              onAnimationComplete={() => ScrollTrigger.refresh()}
+              className="overflow-hidden"
+            >
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={buttonId}
+                className="pr-5 pb-7 pl-[4.25rem] md:pl-[4.75rem]"
+              >
+                <p className="max-w-[62ch] text-[16px] leading-[1.7] text-charcoal/75 md:text-[17px]">{item.answer}</p>
+                {item.link ? (
+                  <Link
+                    href={item.link.href}
+                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group/link mt-4 inline-flex items-center gap-2 font-semibold text-scarlet underline-offset-4 decoration-2 hover:underline"
+                  >
+                    {item.link.label}
+                    <Icon
+                      name="arrow-right"
+                      className="size-4 transition-transform duration-200 group-hover/link:translate-x-1"
+                      strokeWidth={1.8}
+                    />
+                  </Link>
+                ) : null}
+              </div>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
+      </div>
+    </li>
+  );
+}
+
+export function FaqExplorer({ items }: { items: FaqItem[] }) {
+  const uid = useId();
+  const [category, setCategory] = useState<Filter>("all");
+  const [query, setQuery] = useState("");
+  const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  const visible = useMemo(() => filterFaqs(items, category, query), [items, category, query]);
+
+  const searchId = `${uid}-search`;
+  const panelId = `${uid}-panel`;
+  const tabId = (id: Filter) => `${uid}-tab-${id}`;
+
+  /** Changing the filter keeps exactly one open item: the first visible one. */
+  const applyFilter = (nextCategory: Filter, nextQuery: string) => {
+    setCategory(nextCategory);
+    setQuery(nextQuery);
+    setOpenId(filterFaqs(items, nextCategory, nextQuery)[0]?.id ?? null);
+  };
+
+  const onTabKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const current = TABS.findIndex((tab) => tab.id === category);
+    let next = current;
+    if (event.key === "ArrowRight") next = (current + 1) % TABS.length;
+    else if (event.key === "ArrowLeft") next = (current - 1 + TABS.length) % TABS.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = TABS.length - 1;
+    else return;
+    event.preventDefault();
+    applyFilter(TABS[next].id, query);
+    tabsRef.current?.querySelectorAll<HTMLElement>('[role="tab"]')[next]?.focus();
+  };
+
+  const onListKeyDown = (event: React.KeyboardEvent<HTMLUListElement>) => {
+    if (!(event.target as HTMLElement).closest("[data-faq-trigger]")) return;
+    const triggers = Array.from(listRef.current?.querySelectorAll<HTMLElement>("[data-faq-trigger]") ?? []);
+    const current = triggers.indexOf((event.target as HTMLElement).closest("[data-faq-trigger]") as HTMLElement);
+    let next = current;
+    if (event.key === "ArrowDown") next = (current + 1) % triggers.length;
+    else if (event.key === "ArrowUp") next = (current - 1 + triggers.length) % triggers.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = triggers.length - 1;
+    else return;
+    event.preventDefault();
+    triggers[next]?.focus();
+  };
+
+  return (
+    <div>
+      <div
+        ref={tabsRef}
+        role="tablist"
+        aria-label="FAQ categories"
+        onKeyDown={onTabKeyDown}
+        className="-mx-5 -my-1.5 flex gap-2 overflow-x-auto px-5 py-1.5 [mask-image:linear-gradient(90deg,#000_calc(100%-40px),transparent)] [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:[mask-image:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {TABS.map((tab) => {
+          const active = tab.id === category;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              id={tabId(tab.id)}
+              aria-selected={active}
+              aria-controls={panelId}
+              tabIndex={active ? 0 : -1}
+              onClick={() => applyFilter(tab.id, query)}
+              className={`h-11 shrink-0 rounded-full border px-5 text-[15px] font-semibold whitespace-nowrap transition-colors duration-200 ${
+                active
+                  ? "border-charcoal bg-charcoal text-white"
+                  : "border-charcoal/15 bg-white text-charcoal hover:border-charcoal/40"
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="relative mt-4">
+        <label htmlFor={searchId} className="sr-only">
+          Search questions
+        </label>
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-charcoal/65"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.8}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          id={searchId}
+          type="search"
+          value={query}
+          onChange={(event) => applyFilter(category, event.target.value)}
+          placeholder="Search questions"
+          autoComplete="off"
+          className="h-12 w-full rounded-control border border-charcoal/15 bg-white pr-12 pl-12 text-base text-charcoal transition-colors duration-200 placeholder:text-charcoal/65 hover:border-charcoal/40 focus:border-charcoal [&::-webkit-search-cancel-button]:hidden"
+        />
+        {query ? (
+          <button
+            type="button"
+            aria-label="Clear search"
+            onClick={() => applyFilter(category, "")}
+            className="absolute top-1/2 right-1.5 grid size-9 -translate-y-1/2 place-items-center rounded-full text-charcoal/70 transition-colors hover:bg-tint hover:text-charcoal"
+          >
+            <Icon name="close" className="size-4" strokeWidth={1.8} />
+          </button>
+        ) : null}
+      </div>
+
+      <div id={panelId} role="tabpanel" aria-labelledby={tabId(category)} className="mt-6 min-h-[26rem] md:min-h-[30rem]">
+        {visible.length ? (
+          <ul ref={listRef} onKeyDown={onListKeyDown} className="border-t border-charcoal/10">
+            {visible.map((item, index) => (
+              <FaqRow
+                key={item.id}
+                item={item}
+                index={index}
+                number={String(index + 1).padStart(2, "0")}
+                open={openId === item.id}
+                baseId={uid}
+                onToggle={() => setOpenId(openId === item.id ? null : item.id)}
+              />
+            ))}
+          </ul>
+        ) : (
+          <div className="rounded-card bg-tint p-8 md:p-10">
+            <p className="font-display text-h4 font-bold">No match.</p>
+            <p className="mt-2 max-w-[44ch] text-charcoal/75">
+              Try another word, or{" "}
+              <Link href={quoteHref} className="font-semibold text-scarlet underline underline-offset-4">
+                ask our team
+              </Link>
+              .
+            </p>
+          </div>
+        )}
+      </div>
+
+      <p aria-live="polite" className="mt-5 text-[13px] text-charcoal/65">
+        Showing {visible.length} of {items.length} questions
+      </p>
+    </div>
+  );
+}

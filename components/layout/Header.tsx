@@ -136,6 +136,14 @@ export function Header() {
   const solid = scrolled || menuOpen;
   const collapsed = scrolled;
 
+  /** On the home page the logo link is a same-route navigation, which does not scroll; glide back to the hero instead. */
+  const onLogoClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (pathname !== "/") return;
+    event.preventDefault();
+    if (lenis) lenis.scrollTo(0, { duration: 1.2 });
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   /** 15-16px SemiBold, 2px scarlet underline that grows from the left. White 90% over the hero, charcoal on white. */
   const navLink =
     "relative py-3 text-[15px] font-semibold transition-colors duration-300 xl:text-base after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:bg-scarlet after:transition-transform after:duration-300 hover:after:scale-x-100";
@@ -159,7 +167,7 @@ export function Header() {
       ref={headerRef}
     >
       <div className="container-x flex items-center justify-between">
-        <Link href="/" aria-label="NORTECH Ferro Alloys, home" className="py-5 pr-5 xl:pr-6">
+        <Link href="/" aria-label="NORTECH Ferro Alloys, home" className="py-5 pr-5 xl:pr-6" onClick={onLogoClick}>
           <span className="flex xl:hidden">
             <HeaderLogo height={40} overHero={!solid} withDark />
           </span>

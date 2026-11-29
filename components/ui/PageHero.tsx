@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BrandElement } from "@/components/brand/BrandElement";
 import { Parallax } from "@/components/brand/Parallax";
 import { JsonLd } from "./JsonLd";
 import { site } from "@/data/site";
@@ -18,7 +17,7 @@ type PageHeroProps = {
   aside?: React.ReactNode;
 };
 
-/** Charcoal hero for inner pages: photo + overlay, brand pattern, cropped scarlet element, breadcrumbs. */
+/** Charcoal hero for inner pages: photo + overlay, breadcrumbs. */
 export function PageHero({ eyebrow, title, lead, image, crumbs, children, aside }: PageHeroProps) {
   const trail = [{ label: "Home", href: "/" }, ...crumbs];
   return (
@@ -34,12 +33,6 @@ export function PageHero({ eyebrow, title, lead, image, crumbs, children, aside 
       ) : null}
       {/* Soft top fade so the transparent header and top bar stay readable over any photo */}
       <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-[220px] bg-gradient-to-b from-charcoal/70 to-transparent" />
-      <div className="pointer-events-none absolute -right-[12%] -bottom-[30%] -z-10 w-[min(62vw,760px)] opacity-90">
-        <Parallax distance={40}>
-          <BrandElement className="w-full" colorClass="text-scarlet" style={{ opacity: 0.22 }} />
-        </Parallax>
-      </div>
-
       <div className="container-x grid min-h-[min(62svh,640px)] items-end gap-12 pt-[120px] pb-16 md:pt-[160px] md:pb-24 lg:grid-cols-[1.25fr_0.75fr]">
         <div>
           <nav aria-label="Breadcrumb">

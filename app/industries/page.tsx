@@ -51,8 +51,8 @@ export default function IndustriesPage() {
                 </Reveal>
                 <div>
                   <Reveal>
-                    <span className="grid size-14 place-items-center rounded-tile bg-scarlet text-white">
-                      <Icon name={industry.id} className="size-7" strokeWidth={1.4} />
+                    <span className="grid size-16 place-items-center rounded-tile bg-scarlet text-white">
+                      <Icon name={industry.id} className="size-9" strokeWidth={1.3} />
                     </span>
                   </Reveal>
                   <Reveal index={1}>

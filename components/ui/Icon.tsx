@@ -28,6 +28,23 @@ export type IconName =
   | "pause"
   | "play";
 
+/** Cog outline (8 teeth) computed once, so the icon stays crisp and symmetric. */
+const GEAR = (() => {
+  const teeth = 8;
+  const root = 6.9;
+  const tip = 9.7;
+  const pt = (r: number, deg: number) => {
+    const a = (deg * Math.PI) / 180;
+    return `${(12 + r * Math.cos(a)).toFixed(2)} ${(12 + r * Math.sin(a)).toFixed(2)}`;
+  };
+  let d = "";
+  for (let i = 0; i < teeth; i += 1) {
+    const c = (360 / teeth) * i - 90;
+    d += `${i === 0 ? "M" : "L"}${pt(root, c - 12)}L${pt(tip, c - 7.5)}L${pt(tip, c + 7.5)}L${pt(root, c + 12)}A${root} ${root} 0 0 1 ${pt(root, c + 360 / teeth - 12)}`;
+  }
+  return `${d}Z`;
+})();
+
 const PATHS: Record<IconName, React.ReactNode> = {
   "arrow-right": <path d="M4 12h15M13 6l6 6-6 6" />,
   "arrow-up-right": <path d="M7 17 17 7M8 7h9v9" />,
@@ -89,36 +106,54 @@ const PATHS: Record<IconName, React.ReactNode> = {
       <path d="m4 7 8 4 8-4M12 11v10" />
     </>
   ),
+  /* Rolled steel coil, standing: top face with the bore, banded body */
   steel: (
     <>
-      <path d="M4 5h16M4 19h16M12 5v14" />
-      <path d="M8 5v2M16 5v2M8 17v2M16 17v2" />
+      <path d="M4 8v8c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V8" fill="currentColor" fillOpacity="0.16" />
+      <ellipse cx="12" cy="8" rx="8" ry="3.2" fill="currentColor" fillOpacity="0.1" />
+      <ellipse cx="12" cy="8" rx="3.4" ry="1.4" />
+      <path d="M7.2 8.6c1.2-.9 2.9-1.4 4.8-1.4M4 12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2" strokeOpacity="0.7" />
     </>
   ),
+  /* Hot pig-iron ingots stacked, with heat marks above */
   iron: (
     <>
-      <path d="M5 9h14l-1.5 9a2 2 0 0 1-2 1.7h-7a2 2 0 0 1-2-1.7L5 9Z" />
-      <path d="M8 9c0-2 1-3 2-4M12 9c0-2.5 1.5-4 3-5" />
+      <path d="M2 20.2 3.4 15.6h6.2L11 20.2Z" fill="currentColor" fillOpacity="0.16" />
+      <path d="M13 20.2l1.4-4.6h6.2l1.4 4.6Z" fill="currentColor" fillOpacity="0.16" />
+      <path d="M7.5 15.6 8.9 11h6.2l1.4 4.6Z" fill="currentColor" fillOpacity="0.16" />
+      <path d="M12 3.6v3.2M8.2 5l1.3 2.2M15.8 5l-1.3 2.2" />
     </>
   ),
+  /* Foundry shed: sawtooth roof, chimney with smoke, doors */
   foundries: (
     <>
-      <path d="M3 21V10l5 3V10l5 3V6h4l1 15" />
-      <path d="M3 21h18M7 17h2M12 17h2" />
+      <path d="M3 20.5V13.6L8 10.5v3.1l5-3.1v3.1l5-3.1v10" fill="currentColor" fillOpacity="0.14" />
+      <path d="M18 10.5V5h3.2v15.5M2 20.5h20" />
+      <path d="M5.5 20.5v-3h3v3M11 17.2h2.5M15.2 17.2h.01" />
+      <path d="M19.6 3.4c.9-.6 1.8-.9 1.8-2" strokeOpacity="0.7" />
     </>
   ),
+  /* Car, side profile */
   automotive: (
     <>
-      <path d="M4 16v-3l2-5h12l2 5v3H4Z" />
-      <circle cx="7.5" cy="17" r="1.8" />
-      <circle cx="16.5" cy="17" r="1.8" />
-      <path d="M4 12h16" />
+      <path
+        d="M2.4 16v-2.6c0-.8.5-1.4 1.2-1.6l3-.8 2.3-3a1.8 1.8 0 0 1 1.4-.7h4.3c.6 0 1.1.3 1.5.7l2.3 3 3.1.6c.9.2 1.5.9 1.5 1.8V16h-2.1a2.7 2.7 0 0 0-5.4 0H9.7a2.7 2.7 0 0 0-5.4 0Z"
+        fill="currentColor"
+        fillOpacity="0.14"
+      />
+      <path d="M9.9 8.2l-1.5 2.7h5.1V8.2ZM15.1 8.2v2.7h3L16.6 9a1.1 1.1 0 0 0-.8-.8ZM11.8 11.4v3.6" />
+      <circle cx="7" cy="16.4" r="2.1" fill="currentColor" fillOpacity="0.14" />
+      <circle cx="17" cy="16.4" r="2.1" fill="currentColor" fillOpacity="0.14" />
+      <circle cx="7" cy="16.4" r="0.6" />
+      <circle cx="17" cy="16.4" r="0.6" />
     </>
   ),
+  /* Gear with hub and a small second cog */
   engineering: (
     <>
-      <circle cx="12" cy="12" r="3" />
-      <path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4 5.3 5.3" />
+      <path d={GEAR} fill="currentColor" fillOpacity="0.14" />
+      <circle cx="12" cy="12" r="3.1" />
+      <circle cx="12" cy="12" r="0.8" />
     </>
   ),
   globe: (

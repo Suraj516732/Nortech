@@ -4,6 +4,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink, buttonClasses } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { site } from "@/data/site";
+import { IsoSeal } from "@/components/ui/IsoSeal";
+import { certifications } from "@/data/certifications";
 
 const facts: { icon: IconName; label: string; value: string }[] = [
   { icon: "clock", label: "Established", value: `Since ${site.foundedYear}` },
@@ -99,6 +101,29 @@ export function AboutIntro() {
               <p className="mt-5 max-w-[52ch] text-[17px] leading-[1.65] text-charcoal/75">{item.text}</p>
             </div>
           ))}
+        </Reveal>
+
+        {/* Certifications: plain row of seals under the About text */}
+        <Reveal index={6} className="mt-14 border-t border-charcoal/12 pt-12 lg:mt-16">
+          <ul
+            aria-label="Certifications"
+            className="mx-auto flex w-fit flex-col gap-8 sm:grid sm:w-full sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-charcoal/12 lg:flex lg:flex-row lg:justify-center"
+          >
+            {certifications.map((cert) => (
+              <li key={cert.standard} className="flex items-center gap-4 sm:flex-col sm:gap-3 sm:px-3 sm:text-center lg:flex-row lg:gap-4 lg:px-7 lg:text-left xl:px-14">
+                <span className="text-charcoal">
+                  <IsoSeal className="size-[68px] lg:size-[76px]" />
+                </span>
+                <span>
+                  <span className="block font-display text-[20px] leading-tight font-semibold whitespace-nowrap text-charcoal">
+                    {cert.standard}
+                    <span className="font-medium text-charcoal/55">:{cert.year}</span>
+                  </span>
+                  <span className="mt-1.5 block text-[14px] leading-snug text-charcoal/70">{cert.scope}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </div>
     </section>

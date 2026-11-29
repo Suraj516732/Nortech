@@ -108,29 +108,34 @@ export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: 
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="relative" aria-describedby={`${uid}-required`}>
-      <fieldset className="mb-8">
-        <legend className="text-[15px] font-semibold">I would like</legend>
-        <div className="mt-3 inline-grid grid-cols-2 rounded-control border border-charcoal/20 p-1">
-          {[
-            { value: "quote", label: "A quote" },
-            { value: "datasheet", label: "A datasheet" },
-          ].map((option) => (
-            <label
-              key={option.value}
-              className={`cursor-pointer rounded-[7px] px-5 py-2.5 text-center text-[15px] font-semibold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-scarlet ${
-                intent === option.value ? "bg-charcoal text-white" : "text-charcoal hover:bg-tint"
-              }`}
-            >
-              <input type="radio" value={option.value} className="sr-only" {...register("intent")} />
-              {option.label}
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-charcoal/10 pb-6">
+        <fieldset className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <legend className="sr-only">I would like</legend>
+          <span aria-hidden="true" className="text-[15px] font-semibold">
+            I would like
+          </span>
+          <div className="inline-grid grid-cols-2 rounded-control border border-charcoal/20 p-1">
+            {[
+              { value: "quote", label: "A quote" },
+              { value: "datasheet", label: "A datasheet" },
+            ].map((option) => (
+              <label
+                key={option.value}
+                className={`cursor-pointer rounded-[7px] px-5 py-2.5 text-center text-[15px] font-semibold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-scarlet ${
+                  intent === option.value ? "bg-charcoal text-white" : "text-charcoal hover:bg-tint"
+                }`}
+              >
+                <input type="radio" value={option.value} className="sr-only" {...register("intent")} />
+                {option.label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
-      <p id={`${uid}-required`} className="mb-6 text-sm text-charcoal/70">
-        Fields marked <span className="text-scarlet">*</span> are required.
-      </p>
+        <p id={`${uid}-required`} className="text-sm text-charcoal/70">
+          Fields marked <span className="text-scarlet">*</span> are required.
+        </p>
+      </div>
 
       {status.kind === "error" || errorCount > 0 ? (
         <div role="alert" className="mb-8 flex gap-3 rounded-control border-l-2 border-scarlet bg-tint p-5 text-[15px]">
@@ -139,7 +144,7 @@ export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: 
         </div>
       ) : null}
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-x-5 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
         <FieldShell id={id("name")} label="Full name" required error={errors.name?.message}>
           <Input
             id={id("name")}
@@ -244,7 +249,7 @@ export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: 
             </Select>
           </div>
         </FieldShell>
-        <FieldShell id={id("packing")} label="Packing preference" className="md:col-span-2" error={errors.packing?.message}>
+        <FieldShell id={id("packing")} label="Packing preference" error={errors.packing?.message}>
           <Select id={id("packing")} invalid={!!errors.packing} {...register("packing")}>
             {packingOptions.map((option) => (
               <option key={option} value={option}>
@@ -253,10 +258,10 @@ export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: 
             ))}
           </Select>
         </FieldShell>
-        <FieldShell id={id("message")} label="Message" className="md:col-span-2" error={errors.message?.message}>
+        <FieldShell id={id("message")} label="Message" className="md:col-span-2 lg:col-span-3" error={errors.message?.message}>
           <Textarea
             id={id("message")}
-            rows={5}
+            rows={4}
             placeholder="Size range, destination port, delivery schedule, or anything else we should know."
             invalid={!!errors.message}
             aria-describedby={describedBy(id("message"), undefined, errors.message?.message)}
@@ -268,7 +273,7 @@ export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: 
       <Honeypot {...register(HONEYPOT_FIELD)} />
       <input type="hidden" {...register("variant")} />
 
-      <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-8 flex flex-col gap-5 border-t border-charcoal/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
         <Button type="submit" size="lg" disabled={isSubmitting} aria-disabled={isSubmitting}>
           {isSubmitting ? "Sending…" : intent === "datasheet" ? "Request datasheet" : "Send quote request"}
         </Button>

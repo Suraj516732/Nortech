@@ -124,7 +124,7 @@ export default function AboutPage() {
 
       <CertificationsSection />
       <StatsSection />
-      <TrustStrip showCertifications={false} />
+      <TrustStrip />
 
       {showTeam ? (
         <section aria-labelledby="team-title" className="on-light section-y bg-tint">

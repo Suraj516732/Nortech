@@ -9,9 +9,9 @@ export function StatsSection() {
         <h2 id="stats-title" className="sr-only">
           NORTECH in numbers
         </h2>
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4 lg:gap-x-0 lg:divide-x-2 lg:divide-scarlet/35">
           {stats.map((stat, i) => (
-            <Reveal key={stat.label} index={i} className="flex flex-col-reverse border-l-2 border-scarlet pl-6 md:pl-8">
+            <Reveal key={stat.label} index={i} className="flex flex-col-reverse items-center px-4 text-center md:px-6">
               <dt className="mt-3 text-[15px] font-semibold tracking-[0.04em] text-charcoal/75 uppercase md:text-base">{stat.label}</dt>
               <dd className="font-display text-[56px] leading-none font-bold text-scarlet md:text-[84px]">
                 <Counter value={stat.value} suffix={stat.suffix} />

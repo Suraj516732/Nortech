@@ -1,0 +1,24 @@
+/**
+ * Map artwork: CC BY 4.0, from @svg-maps/world (viewBox 0 0 1010 666).
+ * Positions below are in the same viewBox units.
+ */
+export const MAP_W = 1010;
+export const MAP_H = 666;
+export const HUB = { x: 708, y: 392 }; // Kanpur, India
+
+/**
+ * PLACEHOLDER export markets. Replace with the confirmed list of countries
+ * (name and the x/y position inside the map viewBox).
+ */
+export const EXPORT_MARKETS: { name: string; x: number; y: number }[] = [
+  { name: "Germany", x: 505, y: 296 },
+  { name: "United States", x: 144, y: 306 },
+  { name: "Brazil", x: 323, y: 505 },
+  { name: "South Africa", x: 550, y: 562 },
+  { name: "UAE", x: 627, y: 394 },
+  { name: "Saudi Arabia", x: 602, y: 392 },
+  { name: "Turkey", x: 574, y: 345 },
+  { name: "Vietnam", x: 775, y: 415 },
+  { name: "Japan", x: 854, y: 357 },
+  { name: "Indonesia", x: 810, y: 470 },
+];

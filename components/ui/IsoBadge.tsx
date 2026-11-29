@@ -1,4 +1,5 @@
 import type { Certification } from "@/data/certifications";
+import { IsoSeal } from "@/components/ui/IsoSeal";
 
 type IsoBadgeProps = {
   cert: Certification;
@@ -9,8 +10,7 @@ type IsoBadgeProps = {
 
 /** Typographic certification badge: seal + standard + year. */
 export function IsoBadge({ cert, tone = "light", size = "md", showScope = false }: IsoBadgeProps) {
-  const seal = size === "sm" ? "size-6" : size === "md" ? "size-11" : "size-16";
-  const ring = tone === "light" ? "border-charcoal/20 text-charcoal" : "border-white/30 text-white";
+  const seal = size === "sm" ? "size-6" : size === "md" ? "size-20" : "size-[104px]";
   const subtle = tone === "light" ? "text-charcoal/70" : "text-white/70";
 
   if (size === "sm") {
@@ -30,9 +30,8 @@ export function IsoBadge({ cert, tone = "light", size = "md", showScope = false 
 
   return (
     <div className="flex items-center gap-4">
-      <span className={`relative grid ${seal} shrink-0 place-items-center rounded-full border ${ring}`} aria-hidden="true">
-        <span className="absolute inset-[5px] rounded-full bg-scarlet" />
-        <span className="relative font-display text-[11px] font-bold leading-none text-white">ISO</span>
+      <span className={tone === "light" ? "text-charcoal" : "text-white"}>
+        <IsoSeal className={seal} />
       </span>
       <span className="flex flex-col">
         <span className={`font-display font-bold leading-tight ${size === "lg" ? "text-h4" : "text-lg"} ${tone === "light" ? "text-charcoal" : "text-white"}`}>

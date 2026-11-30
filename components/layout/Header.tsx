@@ -144,6 +144,20 @@ export function Header() {
     else window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  /** If this page has the scarlet quote band with the form, glide down to it; otherwise follow the link to the Contact page. */
+  const onQuoteClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    const band = document.getElementById("quote-band");
+    if (!band) return;
+    event.preventDefault();
+    setMenuOpen(false);
+    const top = band.getBoundingClientRect().top + window.scrollY - 80;
+    // Deferred: Lenis resets any running scroll on clicks of links to another route (stopInertiaOnNavigate), which runs after this handler
+    window.setTimeout(() => {
+      if (lenis) lenis.scrollTo(top, { duration: 1.6 });
+      else window.scrollTo({ top, behavior: "smooth" });
+    }, 0);
+  };
+
   /** 15-16px SemiBold, 2px scarlet underline that grows from the left. White 90% over the hero, charcoal on white. */
   const navLink =
     "relative py-3 text-[15px] font-semibold transition-colors duration-300 xl:text-base after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:bg-scarlet after:transition-transform after:duration-300 hover:after:scale-x-100";
@@ -219,7 +233,7 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <span className="hidden sm:block">
-            <ButtonLink href={quoteHref} className="h-11! px-6">
+            <ButtonLink href={quoteHref} className="h-11! px-6" onClick={onQuoteClick}>
               Get a Quote
             </ButtonLink>
           </span>
@@ -287,7 +301,14 @@ export function Header() {
             ))}
           </ul>
           <div className="mt-8 grid gap-3">
-            <ButtonLink href={quoteHref} size="lg" onClick={() => closeMenu(false)}>
+            <ButtonLink
+              href={quoteHref}
+              size="lg"
+              onClick={(event) => {
+                closeMenu(false);
+                onQuoteClick(event);
+              }}
+            >
               Get a Quote
             </ButtonLink>
             <a href={site.contact.phoneHref} className="inline-flex items-center gap-3 py-2 font-semibold">

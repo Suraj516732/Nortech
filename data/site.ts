@@ -16,9 +16,9 @@ export const site = {
   summary:
     "NORTECH Ferro Alloys Pvt. Ltd. was founded in 1990 under the S.P. Group. From our head office in Kanpur we manufacture noble ferro alloys for the steel, iron, automotive and engineering industries, in India and worldwide.",
   mission:
-    "Deliver high-quality ferroalloy solutions that enhance industrial performance, ensuring reliability, innovation and long-term partnerships across global markets.",
+    "Reliable ferroalloys that improve industrial performance, backed by long-term partnerships.",
   vision:
-    "Become a globally recognised leader in ferroalloys, empowering industries with superior materials that improve durability, efficiency and process outcomes.",
+    "To be a globally recognised leader in ferroalloys.",
   contact: {
     phone: "+91 96211 70133",
     phoneHref: "tel:+919621170133",

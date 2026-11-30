@@ -7,7 +7,7 @@ import { Icon } from "@/components/ui/Icon";
 import { buttonClasses } from "@/components/ui/Button";
 import { productOptions } from "@/data/products";
 import { HONEYPOT_FIELD, quickQuoteSchema, type QuickQuoteData, type QuickQuoteInput, type QuoteResponse } from "@/lib/quote-schema";
-import { describedBy, Honeypot, Input } from "./fields";
+import { describedBy, Honeypot, Input, Textarea } from "./fields";
 import { Select } from "./Select";
 
 const DEFAULTS: QuickQuoteInput = { variant: "quick", name: "", email: "", product: "femo", message: "", [HONEYPOT_FIELD]: "" };
@@ -47,7 +47,7 @@ export function QuickQuoteForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="relative" aria-label="Quick quote request">
-      <div className="grid gap-3 md:grid-cols-[1fr_1.2fr_1fr_auto] md:items-start">
+      <div className="grid gap-3 md:grid-cols-[1fr_1.2fr_1fr] md:items-start">
         <div>
           <label htmlFor={`${uid}-name`} className="sr-only">
             Full name
@@ -102,10 +102,32 @@ export function QuickQuoteForm() {
             <p className="mt-2 text-[14px] leading-snug font-semibold text-white">{errors.product.message}</p>
           ) : null}
         </div>
-        <button type="submit" disabled={isSubmitting} className={buttonClasses("white", "lg", "w-full md:w-auto")}>
-          <span>{isSubmitting ? "Sending…" : "Request a Quote"}</span>
-          <Icon name="arrow-right" className="size-[18px] transition-transform duration-300 group-hover/btn:translate-x-1" strokeWidth={1.8} />
-        </button>
+        <div className="md:col-span-3">
+          <label htmlFor={`${uid}-message`} className="sr-only">
+            Message
+          </label>
+          <Textarea
+            id={`${uid}-message`}
+            tone="scarlet"
+            rows={3}
+            placeholder="Message (optional): size range, destination port, delivery schedule…"
+            className="min-h-[96px]"
+            invalid={!!errors.message}
+            aria-describedby={describedBy(`${uid}-message`, undefined, errors.message?.message)}
+            {...register("message")}
+          />
+          {errors.message ? (
+            <p id={`${uid}-message-error`} className="mt-2 text-[14px] leading-snug font-semibold text-white">
+              {errors.message.message}
+            </p>
+          ) : null}
+        </div>
+        <div className="md:col-span-3">
+          <button type="submit" disabled={isSubmitting} className={buttonClasses("white", "lg", "w-full md:w-auto")}>
+            <span>{isSubmitting ? "Sending…" : "Request a Quote"}</span>
+            <Icon name="arrow-right" className="size-[18px] transition-transform duration-300 group-hover/btn:translate-x-1" strokeWidth={1.8} />
+          </button>
+        </div>
       </div>
       <Honeypot {...register(HONEYPOT_FIELD)} />
       <input type="hidden" {...register("variant")} />

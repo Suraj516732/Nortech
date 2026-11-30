@@ -24,7 +24,7 @@ const statements = [
  */
 export function AboutIntro() {
   return (
-    <section aria-labelledby="about-title" className="on-light relative overflow-hidden bg-white py-20 lg:py-[120px]">
+    <section aria-labelledby="about-title" className="on-light relative overflow-hidden bg-white pt-10 pb-20 lg:pt-[56px] lg:pb-[120px]">
       <div className="container-x">
         <div className="grid grid-cols-12 items-center gap-y-14 lg:gap-x-16 lg:gap-y-0">
           <div className="col-span-12 lg:col-span-6">
@@ -36,13 +36,14 @@ export function AboutIntro() {
                 Noble ferro alloys,
                 <br />
                 made in Kanpur
-                <span className="block text-scarlet">since {site.foundedYear}.</span>
+                <span className="mt-3 block text-[1.7em] leading-[1] tracking-[-0.02em] text-scarlet">
+                  since {site.foundedYear}.
+                </span>
               </h2>
             </Reveal>
             <Reveal index={2}>
               <p className="mt-7 max-w-[46ch] text-[18px] leading-[1.6] text-charcoal/80 sm:text-[20px]">
-                Founded in {site.foundedYear} under the {site.parentGroup}, NORTECH makes noble ferro alloys in Kanpur for the
-                steel, iron, automotive and engineering industries, in India and worldwide.
+                Part of the {site.parentGroup}, we make noble ferro alloys for steel, iron, automotive and engineering.
               </p>
             </Reveal>
 
@@ -119,7 +120,6 @@ export function AboutIntro() {
                     {cert.standard}
                     <span className="font-medium text-charcoal/55">:{cert.year}</span>
                   </span>
-                  <span className="mt-1.5 block text-[14px] leading-snug text-charcoal/70">{cert.scope}</span>
                 </span>
               </li>
             ))}

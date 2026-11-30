@@ -139,10 +139,7 @@ export function QualityMedia({ activeStep }: MediaProps) {
           animate={go ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.6, ease: EASE, delay: reduce ? 0 : 0.4 }}
         >
-          <p className="text-[13px] leading-none font-semibold tracking-[0.14em] text-white/70 uppercase">
-            Certified management systems
-          </p>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-3 sm:gap-4">
+          <ul className="grid gap-3 sm:grid-cols-3 sm:gap-4">
             {certifications.map((cert, i) => {
               const CertIcon = certIcons[i];
               return (
@@ -160,7 +157,6 @@ export function QualityMedia({ activeStep }: MediaProps) {
                     <span className="block font-display text-[16px] leading-tight font-medium text-white">
                       {cert.standard}:{cert.year}
                     </span>
-                    <span className="mt-0.5 block text-[14px] leading-snug text-white/70 sm:text-[13px]">{cert.scope}</span>
                   </span>
                 </motion.li>
               );

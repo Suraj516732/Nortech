@@ -46,12 +46,6 @@ export function QualitySection() {
               Checked against your order before it ships.
             </h2>
           </Reveal>
-          <Reveal index={2}>
-            <p className="mt-6 max-w-[50ch] text-[17px] leading-[1.6] text-white/80 sm:text-[20px]">
-              Three checks on every consignment, under ISO 9001, 14001 and 45001 certified systems.
-            </p>
-          </Reveal>
-
           <QualityStepper onHover={setActiveStep} />
 
           <Reveal className="mt-12 flex flex-col gap-4 sm:flex-row">

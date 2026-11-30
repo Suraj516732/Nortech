@@ -69,14 +69,17 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({ i
 
 /** The dropdown lives in ./Select (custom listbox with a hidden native select). */
 
-type TextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement> & { invalid?: boolean };
+type TextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement> & { invalid?: boolean; tone?: Tone };
 
-export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea({ invalid = false, className = "", ...rest }, ref) {
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
+  { invalid = false, tone = "light", className = "", ...rest },
+  ref,
+) {
   return (
     <textarea
       ref={ref}
       aria-invalid={invalid || undefined}
-      className={`${controlClasses(invalid).replace("h-14", "")} min-h-36 resize-y py-3.5 ${className}`}
+      className={`${controlClasses(invalid, tone).replace("h-14", "")} min-h-36 resize-y py-3.5 ${className}`}
       {...rest}
     />
   );

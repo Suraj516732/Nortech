@@ -5,9 +5,9 @@ import { clients } from "@/data/clients";
 /** Scale factor for client logos, applied to their displayHeight. */
 const LOGO_SCALE = 1.3;
 
-/** Every logo sits in the same 224 × 80 box and shares one monochrome treatment; hover restores colour. */
+/** Every logo sits in the same 80px-high box and shares one monochrome treatment; hover restores colour. */
 const ITEM =
-  "flex h-20 w-56 items-center justify-center opacity-60 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0";
+  "flex h-20 items-center justify-center opacity-60 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0";
 
 /** The logo set is repeated so a single copy is always wider than the screen and the loop never shows a gap. */
 const REPEATS = 3;
@@ -15,7 +15,7 @@ const REPEATS = 3;
 /** Clean client strip: a small caption and one row of drifting logos with faded edges. */
 export function TrustStrip() {
   return (
-    <section aria-labelledby="trust-title" className="on-light relative z-10 bg-white pt-12 pb-14 md:pt-16 md:pb-20">
+    <section aria-labelledby="trust-title" className="on-light relative z-10 bg-white pt-14 pb-0 lg:pt-20">
       <div className="container-x">
         <h2
           id="trust-title"
@@ -25,10 +25,10 @@ export function TrustStrip() {
         </h2>
       </div>
 
-      <Marquee label="Our clients" className="mt-8 md:mt-10" duration={120}>
+      <Marquee label="Our clients" className="mt-8 md:mt-10" duration={75}>
         {Array.from({ length: REPEATS }).flatMap((_, copy) =>
           clients.map((client) => (
-            <li key={`${copy}-${client.name}`} className="px-6 md:px-10" aria-hidden={copy > 0 ? true : undefined}>
+            <li key={`${copy}-${client.name}`} className="px-5 md:px-8" aria-hidden={copy > 0 ? true : undefined}>
               <div className={ITEM}>
                 <Image
                   src={client.logo}

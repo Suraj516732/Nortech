@@ -55,14 +55,13 @@ function Step({ index, last, onHover }: StepProps) {
           ) : null}
         </div>
 
-        <div className={last ? "" : "pb-10"}>
+        <div className={last ? "" : "pb-8"}>
           <p className="text-[13px] leading-none font-semibold tracking-[0.14em] text-white/65 uppercase">
             Check {String(index + 1).padStart(2, "0")}
           </p>
           <h3 className="mt-3 font-display text-[20px] leading-snug font-medium text-white transition-transform duration-300 ease-precise group-hover:translate-x-1 sm:text-[24px]">
             {check.title}
           </h3>
-          <p className="mt-2.5 max-w-[52ch] text-[16px] leading-[1.65] text-white/75 sm:text-[17px]">{check.text}</p>
         </div>
       </div>
     </Reveal>
@@ -72,7 +71,7 @@ function Step({ index, last, onHover }: StepProps) {
 /** Vertical timeline (ordered list) of the three consignment checks. */
 export function QualityStepper({ onHover }: { onHover: (index: number | null) => void }) {
   return (
-    <ol className="mt-12">
+    <ol className="mt-10">
       {qualityChecks.map((check, i) => (
         <Step key={check.title} index={i} last={i === qualityChecks.length - 1} onHover={onHover} />
       ))}

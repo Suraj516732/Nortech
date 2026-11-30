@@ -29,8 +29,8 @@ const easeOutBack = (t: number) => {
 
 /**
  * World map with Kanpur as the hub. Once the map scrolls into view, an arrow leaves Kanpur for every country at the same
- * time and flies along its arc; a marker pops where each one lands. It plays once: the routes stay drawn as dashed
- * lines and the markers stay put.
+ * time and flies along its arc; a marker pops where each one lands. The routes then stay drawn. When the map scrolls out
+ * of view it resets, so the flight plays again every time someone comes back to it.
  */
 export function GlobalReachMap() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -97,29 +97,40 @@ export function GlobalReachMap() {
 
     render(0);
     let visible = false;
+    let finished = false;
     let elapsed = 0;
     let last = 0;
     let frame = 0;
 
+    // Plays every time the map comes into view: once it has scrolled completely out, it resets and is ready to fly again
     const observer = new IntersectionObserver(
       ([entry]) => {
-        visible = entry.isIntersecting;
         last = 0;
+        if (entry.intersectionRatio === 0) {
+          visible = false;
+          if (elapsed > 0 || finished) {
+            elapsed = 0;
+            finished = false;
+            render(0);
+          }
+          return;
+        }
+        visible = entry.intersectionRatio >= 0.4;
       },
-      { threshold: 0.4 },
+      { threshold: [0, 0.4] },
     );
     const tick = (now: number) => {
       const dt = last ? Math.min(64, now - last) : 0;
       last = now;
-      if (visible) {
+      if (visible && !finished) {
         elapsed += dt;
         if (elapsed >= TRIP + RING) {
-          // Everything has landed: settle into the final state and stop for good
+          // Everything has landed: hold the final state until the map leaves the screen
           render(Infinity);
-          observer.disconnect();
-          return;
+          finished = true;
+        } else {
+          render(elapsed);
         }
-        render(elapsed);
       }
       frame = requestAnimationFrame(tick);
     };

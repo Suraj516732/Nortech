@@ -25,7 +25,7 @@ export function TrustStrip() {
         </h2>
       </div>
 
-      <Marquee label="Our clients" className="mt-8 md:mt-10">
+      <Marquee label="Our clients" className="mt-8 md:mt-10" duration={120}>
         {Array.from({ length: REPEATS }).flatMap((_, copy) =>
           clients.map((client) => (
             <li key={`${copy}-${client.name}`} className="px-6 md:px-10" aria-hidden={copy > 0 ? true : undefined}>

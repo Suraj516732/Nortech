@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -26,88 +27,96 @@ const channels: { icon: IconName; label: string; value: string; href: string; ex
   { icon: "mail", label: "Email", value: site.contact.email, href: site.contact.emailHref },
 ];
 
+/**
+ * FAQ (home): centred intro, then a dark contact card on the left and the filterable accordion on the right.
+ * Plain white background.
+ */
 export function FaqSection() {
   return (
-    <section aria-labelledby="faq-title" className="on-light section-y bg-white">
+    <section aria-labelledby="faq-title" className="on-light section-y relative isolate overflow-hidden bg-white">
       <div className="container-x">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-x-12 xl:gap-x-16">
-          {/* Left: contact card. It stays in place and matches the height of the list on desktop; compact block on mobile. */}
+        <Reveal className="mx-auto max-w-[760px] text-center">
+          <p className="eyebrow inline-flex items-center gap-3 text-scarlet">
+            <span aria-hidden="true" className="h-px w-6 bg-scarlet" />
+            FAQ
+            <span aria-hidden="true" className="h-px w-6 bg-scarlet" />
+          </p>
+          <h2
+            id="faq-title"
+            className="mt-5 font-display text-[clamp(34px,4.2vw,56px)] leading-[1.06] font-bold tracking-[-0.015em] text-charcoal"
+          >
+            Answers before you <span className="text-scarlet">ask.</span>
+          </h2>
+          <p className="mt-5 text-[17px] leading-relaxed text-charcoal/75 sm:text-[19px]">
+            Quick answers about ordering, quality, shipping and more.
+          </p>
+        </Reveal>
+
+        <div className="mt-14 grid grid-cols-1 gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-x-10 xl:gap-x-14">
+          {/* Left: dark contact card */}
           <div className="lg:col-span-5">
-            <div className="lg:h-full">
-              <Reveal className="lg:h-full">
-                <article className="on-dark relative isolate overflow-hidden rounded-card bg-charcoal p-6 text-white sm:p-8 lg:h-full lg:p-9">
-                  <p className="eyebrow text-white/70">FAQ</p>
-                  <h2
-                    id="faq-title"
-                    className="mt-4 font-display text-[clamp(34px,3.6vw,52px)] leading-[1.06] font-bold tracking-[-0.015em] text-white"
-                  >
-                    Answers before you ask.
-                  </h2>
-                  <p className="mt-4 max-w-[32ch] text-[17px] leading-relaxed text-white/70">
-                    Minimum order, lead time, packing and certification.
-                  </p>
+            <Reveal className="h-full">
+              <article className="on-dark relative isolate flex h-full flex-col overflow-hidden rounded-card bg-charcoal p-7 text-white sm:p-8 lg:p-9">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-14 -bottom-16 -z-10 h-64 w-80 opacity-40 [mask-image:radial-gradient(closest-side,#000,transparent)]"
+                >
+                  <Image src="/images/products/coal-texture.jpg" alt="" fill sizes="320px" className="object-cover" />
+                </span>
 
-                  {/* Desktop: full contact stack */}
-                  <ul className="mt-6 hidden gap-0.5 lg:grid" aria-label="Contact options">
-                    {channels.map((channel) => (
-                      <li key={channel.label}>
-                        <a
-                          href={channel.href}
-                          {...(channel.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                          className="group/row flex items-center gap-4 rounded-control p-2.5 transition-colors duration-200 hover:bg-white/[0.06] focus-visible:bg-white/[0.06]"
-                        >
-                          <span className="grid size-10 shrink-0 place-items-center rounded-tile bg-white/10">
-                            <Icon name={channel.icon} className="size-5" />
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block text-[13px] font-semibold tracking-[0.14em] text-white/60 uppercase">
-                              {channel.label}
-                            </span>
-                            <span className="block truncate font-semibold">{channel.value}</span>
-                          </span>
-                          <span
-                            aria-hidden="true"
-                            className="ml-auto grid size-8 shrink-0 -translate-x-2 place-items-center rounded-full bg-scarlet text-white opacity-0 transition-[opacity,transform] duration-200 ease-precise group-hover/row:translate-x-0 group-hover/row:opacity-100 group-focus-visible/row:translate-x-0 group-focus-visible/row:opacity-100"
-                          >
-                            <Icon name="arrow-right" className="size-4" strokeWidth={1.8} />
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-5 hidden lg:block">
-                    <ButtonLink href={quoteHref} className="w-full">
-                      Request a Quote
-                    </ButtonLink>
-                  </div>
+                <span className="grid size-12 place-items-center rounded-tile bg-scarlet text-white">
+                  <Icon name="phone" className="size-6" strokeWidth={1.6} />
+                </span>
+                <h3 className="mt-6 font-display text-[26px] leading-tight font-bold text-white">Still have a question?</h3>
+                <p className="mt-3 max-w-[36ch] text-[16px] leading-relaxed text-white/70">
+                  Talk to our team for product details, quotations or custom requirements.
+                </p>
 
-                  {/* Mobile and tablet: one compact row */}
-                  <div className="mt-7 flex flex-wrap items-center gap-3 lg:hidden">
-                    <a
-                      href={site.contact.phoneHref}
-                      aria-label={`Call ${site.contact.phone}`}
-                      className="grid size-11 place-items-center rounded-control border border-white/25 text-white transition-colors hover:bg-white/10"
-                    >
-                      <Icon name="phone" className="size-5" />
-                    </a>
-                    <a
-                      href={site.contact.whatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Chat with NORTECH on WhatsApp"
-                      className="grid size-11 place-items-center rounded-control border border-white/25 text-white transition-colors hover:bg-white/10"
-                    >
-                      <Icon name="whatsapp" className="size-5" />
-                    </a>
-                    <ButtonLink href={quoteHref} icon={null} className="min-w-[10rem] flex-1">
-                      Request a Quote
-                    </ButtonLink>
-                  </div>
+                <ul className="mt-8 flex flex-1 flex-col gap-3" aria-label="Contact options">
+                  {channels.map((channel) => (
+                    <li key={channel.label} className="flex flex-1">
+                      <a
+                        href={channel.href}
+                        {...(channel.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        className="group/row flex flex-1 items-center gap-4 rounded-tile border border-white/10 bg-white/[0.03] p-4 transition-colors duration-200 hover:bg-white/[0.07] focus-visible:bg-white/[0.07]"
+                      >
+                        <span className="grid size-11 shrink-0 place-items-center rounded-tile bg-white/10">
+                          <Icon name={channel.icon} className="size-5" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-[12px] font-semibold tracking-[0.14em] text-white/60 uppercase">{channel.label}</span>
+                          <span className="block truncate font-semibold">{channel.value}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                  <li className="flex flex-1">
+                    <div className="flex flex-1 items-center gap-4 rounded-tile border border-white/10 bg-white/[0.03] p-4">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-tile bg-white/10">
+                        <Icon name="pin" className="size-5" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[12px] font-semibold tracking-[0.14em] text-white/60 uppercase">Head office</span>
+                        {site.contact.address.lines.map((line) => (
+                          <span key={line} className="block font-semibold">
+                            {line}
+                          </span>
+                        ))}
+                      </span>
+                    </div>
+                  </li>
+                </ul>
 
-                  <p className="mt-4 text-[14px] text-white/60 [@media(max-height:760px)]:hidden">Mon – Sat, 10 am – 7 pm</p>
-                </article>
-              </Reveal>
-            </div>
+                <ButtonLink href={quoteHref} className="mt-8 w-full">
+                  Request a Quote
+                </ButtonLink>
+
+                <p className="mt-auto flex items-center gap-2 pt-7 text-[14px] text-white/60">
+                  <Icon name="clock" className="size-4" />
+                  Mon – Sat, 10 am – 7 pm
+                </p>
+              </article>
+            </Reveal>
           </div>
 
           {/* Right: filters, search and accordion */}
@@ -124,11 +133,7 @@ export function FaqSection() {
               className="group/link inline-flex items-center gap-2 font-semibold text-scarlet underline-offset-4 decoration-2 hover:underline"
             >
               Send us your requirement
-              <Icon
-                name="arrow-right"
-                className="size-4 transition-transform duration-200 group-hover/link:translate-x-1"
-                strokeWidth={1.8}
-              />
+              <Icon name="arrow-right" className="size-4 transition-transform duration-200 group-hover/link:translate-x-1" strokeWidth={1.8} />
             </Link>
           </div>
         </Reveal>

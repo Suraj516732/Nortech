@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useLenis } from "lenis/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Icon } from "@/components/ui/Icon";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { faqCategories, type FaqCategory, type FaqItem } from "@/data/faq";
 import { quoteHref } from "@/data/site";
 
@@ -15,6 +15,15 @@ gsap.registerPlugin(ScrollTrigger);
 type Filter = "all" | FaqCategory;
 
 const TABS: { id: Filter; label: string }[] = [{ id: "all", label: "All" }, ...faqCategories];
+
+/** Small icon per filter tab; "All" has none. */
+const TAB_ICONS: Record<Filter, IconName | null> = {
+  all: null,
+  ordering: "cart",
+  products: "package",
+  quality: "shield",
+  shipping: "truck",
+};
 
 function filterFaqs(items: FaqItem[], category: Filter, query: string) {
   const q = query.trim().toLowerCase();
@@ -83,11 +92,11 @@ function FaqRow({ item, number, index, open, baseId, onToggle }: RowProps) {
             aria-controls={open ? panelId : undefined}
             data-faq-trigger=""
             onClick={onToggle}
-            className="group/q grid min-h-14 w-full grid-cols-[2rem_1fr_auto] items-center gap-x-4 rounded-tile px-5 py-6 text-left md:grid-cols-[2.5rem_1fr_auto]"
+            className="group/q grid min-h-14 w-full grid-cols-[2.25rem_1fr_auto] items-center gap-x-4 rounded-tile px-4 py-5 text-left md:px-5 md:py-6"
           >
             <span
-              className={`font-sans text-[13px] font-semibold tabular-nums transition-colors duration-200 ${
-                open ? "text-charcoal" : "text-scarlet"
+              className={`grid size-9 place-items-center rounded-lg font-sans text-[13px] font-semibold tabular-nums transition-colors duration-200 ${
+                open ? "bg-scarlet text-white" : "bg-scarlet/10 text-scarlet"
               }`}
             >
               {number}
@@ -119,7 +128,7 @@ function FaqRow({ item, number, index, open, baseId, onToggle }: RowProps) {
                 id={panelId}
                 role="region"
                 aria-labelledby={buttonId}
-                className="pr-5 pb-7 pl-[4.25rem] md:pl-[4.75rem]"
+                className="pr-5 pb-7 pl-[4.5rem]"
               >
                 <p className="max-w-[62ch] text-[16px] leading-[1.7] text-charcoal/75 md:text-[17px]">{item.answer}</p>
                 {item.link ? (
@@ -196,7 +205,7 @@ export function FaqExplorer({ items }: { items: FaqItem[] }) {
   };
 
   return (
-    <div>
+    <div className="relative">
       <div
         ref={tabsRef}
         role="tablist"
@@ -206,6 +215,7 @@ export function FaqExplorer({ items }: { items: FaqItem[] }) {
       >
         {TABS.map((tab) => {
           const active = tab.id === category;
+          const icon = TAB_ICONS[tab.id];
           return (
             <button
               key={tab.id}
@@ -216,12 +226,13 @@ export function FaqExplorer({ items }: { items: FaqItem[] }) {
               aria-controls={panelId}
               tabIndex={active ? 0 : -1}
               onClick={() => applyFilter(tab.id, query)}
-              className={`h-11 shrink-0 rounded-full border px-5 text-[15px] font-semibold whitespace-nowrap transition-colors duration-200 ${
+              className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-full border px-5 text-[15px] font-semibold whitespace-nowrap transition-colors duration-200 ${
                 active
                   ? "border-charcoal bg-charcoal text-white"
                   : "border-charcoal/15 bg-white text-charcoal hover:border-charcoal/40"
               }`}
             >
+              {icon ? <Icon name={icon} className="size-[18px]" strokeWidth={1.7} /> : null}
               {tab.label}
             </button>
           );
@@ -252,7 +263,7 @@ export function FaqExplorer({ items }: { items: FaqItem[] }) {
           onChange={(event) => applyFilter(category, event.target.value)}
           placeholder="Search questions"
           autoComplete="off"
-          className="h-12 w-full rounded-control border border-charcoal/15 bg-white pr-12 pl-12 text-base text-charcoal transition-colors duration-200 placeholder:text-charcoal/65 hover:border-charcoal/40 focus:border-charcoal [&::-webkit-search-cancel-button]:hidden"
+          className="h-14 w-full rounded-full border border-charcoal/15 bg-white pr-12 pl-12 text-base text-charcoal transition-colors duration-200 placeholder:text-charcoal/65 hover:border-charcoal/40 focus:border-charcoal [&::-webkit-search-cancel-button]:hidden"
         />
         {query ? (
           <button
@@ -268,7 +279,7 @@ export function FaqExplorer({ items }: { items: FaqItem[] }) {
 
       <div id={panelId} role="tabpanel" aria-labelledby={tabId(category)} className="mt-6 min-h-[26rem] md:min-h-[30rem]">
         {visible.length ? (
-          <ul ref={listRef} onKeyDown={onListKeyDown} className="border-t border-charcoal/10">
+          <ul ref={listRef} onKeyDown={onListKeyDown} className="rounded-card border border-charcoal/10 bg-white p-2 shadow-[0_24px_60px_-34px_rgb(20_20_20/0.3)] md:p-3">
             {visible.map((item, index) => (
               <FaqRow
                 key={item.id}
@@ -295,7 +306,7 @@ export function FaqExplorer({ items }: { items: FaqItem[] }) {
         )}
       </div>
 
-      <p aria-live="polite" className="mt-5 text-[13px] text-charcoal/65">
+      <p aria-live="polite" className="absolute top-full left-0 mt-3 text-[13px] text-charcoal/65">
         Showing {visible.length} of {items.length} questions
       </p>
     </div>

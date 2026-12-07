@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLenis } from "lenis/react";
 import { Icon } from "@/components/ui/Icon";
+import { glideTo } from "@/lib/glideTo";
 
 /**
  * Icon-only "back to top" button, rendered inside QuickActions above the WhatsApp button.
@@ -23,10 +24,7 @@ export function BackToTop() {
     };
   }, []);
 
-  const toTop = () => {
-    if (lenis) lenis.scrollTo(0, { duration: 1.2 });
-    else window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  };
+  const toTop = () => glideTo(lenis, 0);
 
   return (
     <button

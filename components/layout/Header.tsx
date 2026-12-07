@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
+import { glideTo } from "@/lib/glideTo";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { TopBar } from "@/components/layout/TopBar";
@@ -140,8 +141,7 @@ export function Header() {
   const onLogoClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (pathname !== "/") return;
     event.preventDefault();
-    if (lenis) lenis.scrollTo(0, { duration: 1.2 });
-    else window.scrollTo({ top: 0, behavior: "smooth" });
+    glideTo(lenis, 0);
   };
 
   /** If this page has the scarlet quote band with the form, glide down to it; otherwise follow the link to the Contact page. */
@@ -152,10 +152,7 @@ export function Header() {
     setMenuOpen(false);
     const top = band.getBoundingClientRect().top + window.scrollY - 80;
     // Deferred: Lenis resets any running scroll on clicks of links to another route (stopInertiaOnNavigate), which runs after this handler
-    window.setTimeout(() => {
-      if (lenis) lenis.scrollTo(top, { duration: 1.6 });
-      else window.scrollTo({ top, behavior: "smooth" });
-    }, 0);
+    window.setTimeout(() => glideTo(lenis, top), 0);
   };
 
   /** 15-16px SemiBold, 2px scarlet underline that grows from the left. White 90% over the hero, charcoal on white. */
@@ -260,8 +257,9 @@ export function Header() {
         id="mobile-menu"
         ref={menuRef}
         inert={!menuOpen}
-        style={{ top: menuTop }}
-        className={`fixed inset-x-0 bottom-0 overflow-y-auto border-t border-charcoal/10 bg-white transition-[opacity,transform] duration-300 ease-precise xl:hidden ${
+        // The fixed header wrapper has transform-gpu, which makes it the containing block: `bottom-0` would stop at the header, so the height is explicit.
+        style={{ top: menuTop, height: `calc(100dvh - ${menuTop}px)` }}
+        className={`fixed inset-x-0 overflow-y-auto border-t border-charcoal/10 bg-white transition-[opacity,transform] duration-300 ease-precise xl:hidden ${
           menuOpen ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
         }`}
         data-lenis-prevent=""

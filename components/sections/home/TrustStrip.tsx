@@ -12,10 +12,17 @@ const ITEM =
 /** The logo set is repeated so a single copy is always wider than the screen and the loop never shows a gap. */
 const REPEATS = 3;
 
-/** Clean client strip: a small caption and one row of drifting logos with faded edges. */
-export function TrustStrip() {
+/**
+ * Clean client strip: a small caption and one row of drifting logos with faded edges.
+ * It leaves the same space below as above. On the home page the About section that follows brings its own top padding,
+ * so it passes `spaceBelow={false}`.
+ */
+export function TrustStrip({ spaceBelow = true }: { spaceBelow?: boolean }) {
   return (
-    <section aria-labelledby="trust-title" className="on-light relative z-10 bg-white pt-14 pb-0 lg:pt-20">
+    <section
+      aria-labelledby="trust-title"
+      className={`on-light relative z-10 bg-white pt-14 lg:pt-20 ${spaceBelow ? "pb-14 lg:pb-20" : "pb-0"}`}
+    >
       <div className="container-x">
         <h2
           id="trust-title"

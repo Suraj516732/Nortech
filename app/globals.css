@@ -293,6 +293,17 @@ html.lenis body {
 ::view-transition-new(.page) {
   animation: 340ms var(--ease-precise) both vt-fade-in;
 }
+/* Long programmatic scrolls (glideTo): dissolve to the approach point instead of painting the whole page in between. */
+html.is-gliding::view-transition-old(root),
+html.is-gliding::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+html.is-gliding::view-transition-old(root) {
+  animation: none;
+}
+html.is-gliding::view-transition-new(root) {
+  animation: 300ms var(--ease-precise) both vt-fade-in;
+}
 @keyframes hero-progress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }

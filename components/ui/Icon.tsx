@@ -15,6 +15,10 @@ export type IconName =
   | "clock"
   | "whatsapp"
   | "linkedin"
+  | "instagram"
+  | "facebook"
+  | "youtube"
+  | "twitter"
   | "check"
   | "chemistry"
   | "size"
@@ -88,6 +92,30 @@ const PATHS: Record<IconName, React.ReactNode> = {
       <rect x="3" y="3" width="18" height="18" rx="2" />
       <path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" />
     </>
+  ),
+  instagram: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+    </>
+  ),
+  facebook: (
+    <path d="M14 8h2.5V5H14a4 4 0 0 0-4 4v2H7.5v3H10v7h3v-7h2.2l.5-3H13V9a1 1 0 0 1 1-1Z" />
+  ),
+  youtube: (
+    <>
+      <rect x="2.5" y="6" width="19" height="12" rx="3" />
+      <path d="m10 9.5 5 2.5-5 2.5v-5Z" />
+    </>
+  ),
+  /** X (Twitter) — filled mark reads clearer at small sizes */
+  twitter: (
+    <path
+      fill="currentColor"
+      stroke="none"
+      d="M13.4 10.6 20.2 3h-1.6l-5.9 6.6L8 3H3.2l7.1 10.1L3.2 21H4.8l6.5-7.3L16.3 21H21l-7.6-10.4Zm-2.3 2.6-.75-1.05L5.4 4.2h2.56l4.82 6.76.75 1.05 6.35 8.9h-2.56l-5.22-7.36Z"
+    />
   ),
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   cart: (

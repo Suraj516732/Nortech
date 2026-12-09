@@ -44,10 +44,24 @@ export const site = {
   },
   social: {
     linkedin: "https://www.linkedin.com/company/nortech-group/",
+    /** Confirm handles with marketing before launch (placeholders for UI). */
+    instagram: "https://www.instagram.com/nortechferroalloys/",
+    youtube: "https://www.youtube.com/@nortechferroalloys",
+    twitter: "https://x.com/nortechalloys",
+    facebook: "https://www.facebook.com/nortechferroalloys",
   },
   moq: { value: 100, unit: "kg", label: "100 kg" },
   leadTime: "7–10 working days",
 } as const;
+
+/** Footer / top-bar social row. Icons live in `Icon`. */
+export const socialLinks = [
+  { label: "LinkedIn", icon: "linkedin" as const, href: site.social.linkedin },
+  { label: "Instagram", icon: "instagram" as const, href: site.social.instagram },
+  { label: "YouTube", icon: "youtube" as const, href: site.social.youtube },
+  { label: "X", icon: "twitter" as const, href: site.social.twitter },
+  { label: "Facebook", icon: "facebook" as const, href: site.social.facebook },
+] as const;
 
 export type NavItem = {
   label: string;

@@ -5,7 +5,6 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Icon } from "@/components/ui/Icon";
-import { ProcessStory } from "@/components/sections/ProcessStory";
 import { PackingSection } from "@/components/sections/PackingSection";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { productHref, products } from "@/data/products";
@@ -15,7 +14,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Manufacturing",
   description:
-    "How NORTECH makes ferro molybdenum in Kanpur: thermite reduction, ingot, crushing and sizing, packing and dispatch.",
+    "NORTECH manufactures noble ferro alloys in Kanpur — packing, foundry grades and plant-controlled supply since 1990.",
   path: "/manufacturing",
 });
 
@@ -34,20 +33,6 @@ export default function ManufacturingPage() {
           Request a Quote
         </ButtonLink>
       </PageHero>
-
-      <section aria-labelledby="process-title" className="on-light section-y bg-white">
-        <div className="container-x">
-          <SectionHeading
-            id="process-title"
-            eyebrow="Ferro molybdenum process"
-            title="Four stages, one standard."
-            lead="Each stage hands over to the next only when the material matches the order."
-          />
-          <div className="mt-14 lg:mt-8">
-            <ProcessStory />
-          </div>
-        </div>
-      </section>
 
       <PackingSection />
 

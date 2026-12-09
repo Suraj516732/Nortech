@@ -1,14 +1,21 @@
+import { BrandPattern } from "@/components/brand/BrandPattern";
+import { CredentialsCard } from "@/components/sections/CredentialsCard";
 import { GlobalReachMap } from "@/components/sections/home/GlobalReachMap";
 import { Marquee } from "@/components/ui/Marquee";
 import { Reveal } from "@/components/ui/Reveal";
 import { EXPORT_MARKETS } from "@/data/exportMarkets";
+import { whyCredentials } from "@/data/whyUs";
 
 /** The names are repeated so one copy is always wider than the screen and the loop never shows a gap. */
 const REPEATS = 2;
 
+/** Home: map left, scarlet credentials card on the side. */
 export function GlobalReachSection() {
+  const { claims, stats } = whyCredentials;
+
   return (
     <section aria-labelledby="reach-title" className="on-light relative isolate overflow-hidden bg-white py-20 lg:py-[120px]">
+      <BrandPattern tone="dark" opacity={0.035} className="-z-10" />
       <div className="container-x">
         <Reveal>
           <p className="eyebrow text-charcoal/70">Global supply</p>
@@ -25,27 +32,32 @@ export function GlobalReachSection() {
           </p>
         </Reveal>
 
-        {/* Map, centred, with the hub and the export markets */}
-        <Reveal index={3} className="mx-auto mt-14 w-full max-w-[960px] lg:mt-16">
-          <GlobalReachMap />
-        </Reveal>
+        <div className="mt-14 grid items-center gap-10 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10 xl:gap-14">
+          <Reveal index={3} className="min-w-0">
+            <div className="mx-auto w-full max-w-[760px] lg:mx-0 lg:max-w-none">
+              <GlobalReachMap />
+            </div>
+            <div className="mt-8">
+              <Marquee label="Export markets">
+                {Array.from({ length: REPEATS }).flatMap((_, copy) =>
+                  EXPORT_MARKETS.map((market) => (
+                    <li
+                      key={`${copy}-${market.name}`}
+                      aria-hidden={copy > 0 ? true : undefined}
+                      className="px-5 font-sans text-[15px] leading-none font-semibold tracking-[0.02em] whitespace-nowrap text-charcoal/65 md:px-7"
+                    >
+                      {market.name}
+                    </li>
+                  )),
+                )}
+              </Marquee>
+            </div>
+          </Reveal>
 
-        {/* Export markets (placeholder data): plain names drifting like the client logos, same width as the map, edges faded */}
-        <Reveal index={4} className="mx-auto mt-8 w-full max-w-[960px]">
-          <Marquee label="Export markets">
-            {Array.from({ length: REPEATS }).flatMap((_, copy) =>
-              EXPORT_MARKETS.map((market) => (
-                <li
-                  key={`${copy}-${market.name}`}
-                  aria-hidden={copy > 0 ? true : undefined}
-                  className="px-5 font-sans text-[15px] leading-none font-semibold tracking-[0.02em] whitespace-nowrap text-charcoal/65 md:px-7"
-                >
-                  {market.name}
-                </li>
-              )),
-            )}
-          </Marquee>
-        </Reveal>
+          <Reveal index={4} className="mx-auto w-fit lg:mx-0 lg:justify-self-end">
+            <CredentialsCard claims={claims} stats={stats} />
+          </Reveal>
+        </div>
       </div>
     </section>
   );

@@ -23,7 +23,7 @@ export default function IndustriesPage() {
         eyebrow="Industries"
         title="Steel, iron and the parts made from them."
         lead="Alloys for steel plants and foundries — and from there into automotive and engineering."
-        image={{ src: "/images/industries/engineering.jpg", alt: "Large manufacturing hall with engineers at work" }}
+        image={{ src: "/images/industries/industries-hero.jpg", alt: "Steel coils in a plant warehouse" }}
         crumbs={[{ label: "Industries" }]}
       >
         <ButtonLink href={quoteHref} size="lg">

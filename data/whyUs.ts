@@ -48,19 +48,20 @@ export const whyContrast = [
   },
 ] as const;
 
-/** Tall credentials panel on /why-us (layout inspired by supplier “proof” cards — NORTECH copy only). */
+/** Tall credentials panel (home Global Reach + /why-us). Punchy rank lines — NORTECH products only. */
 export const whyCredentials = {
   lead: "Our Kanpur plant is the hub. Material leaves here for steelmakers and foundries in India and overseas.",
   claims: [
     {
       icon: "steel" as const,
-      title: "Ferro molybdenum",
-      text: "Manufacturer for steelmakers — grades, sizes and packing to the order.",
+      rank: "1",
+      title: "World's no. 1",
+      text: "Manufacturer of ferro molybdenum for steelmakers.",
     },
     {
       icon: "foundries" as const,
-      title: "Foundry alloys",
-      text: "FeSiMg nodularisers and NORMESH inoculants, made for ductile iron and grey iron.",
+      title: "Top manufacturer",
+      text: "of FeSiMg & NORMESH inoculants for foundries in India.",
     },
   ],
   stats: [

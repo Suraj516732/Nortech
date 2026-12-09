@@ -2,10 +2,10 @@ import Image from "next/image";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { PageHero } from "@/components/ui/PageHero";
 import { ButtonLink } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { BrandElement } from "@/components/brand/BrandElement";
-import { Parallax } from "@/components/brand/Parallax";
+import { AboutPurpose } from "@/components/sections/about/AboutPurpose";
+import { AboutStory } from "@/components/sections/about/AboutStory";
+import { AboutValues } from "@/components/sections/about/AboutValues";
 import { TrustStrip } from "@/components/sections/home/TrustStrip";
 import { CertificationsSection } from "@/components/sections/CertificationsSection";
 import { StatsSection } from "@/components/sections/home/StatsSection";
@@ -52,74 +52,11 @@ export default function AboutPage() {
         </ButtonLink>
       </PageHero>
 
-      <section aria-labelledby="story-title" className="on-light section-y bg-white">
-        <div className="container-x grid items-center gap-16 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <SectionHeading id="story-title" eyebrow="Our story" title={site.tagline} />
-            <Reveal index={2}>
-              <p className="mt-7 max-w-[52ch] text-lead text-charcoal/80">
-                Part of the {site.parentGroup}. For more than 30 years we have made noble ferro alloys in Kanpur for the iron and steel industry.
-              </p>
-            </Reveal>
-            <Reveal index={3}>
-              <p className="mt-5 max-w-[52ch] text-charcoal/75">
-                Consistent grades, process discipline and a direct line to the plant team — built for repeat supply, not one-off trades.
-              </p>
-            </Reveal>
-            <ol className="mt-12 border-l border-charcoal/15">
-              {timeline.map((item, i) => (
-                <Reveal as="li" key={item.year} index={4 + i} className="relative pb-8 pl-8 last:pb-0">
-                  <span className="absolute top-1.5 -left-[7px] size-3.5 rounded-full border-2 border-white bg-scarlet" aria-hidden="true" />
-                  <p className="font-display text-h4 font-bold">{item.year}</p>
-                  <p className="mt-1 text-charcoal/75">{item.text}</p>
-                </Reveal>
-              ))}
-            </ol>
-          </div>
-          <div className="relative">
-            <BrandElement className="pointer-events-none absolute -top-10 -right-10 w-3/4" colorClass="text-scarlet" style={{ opacity: 0.08 }} />
-            <Reveal className="photo-overlay relative aspect-[4/5] overflow-hidden rounded-card">
-              <Parallax distance={30} className="absolute -inset-y-10 inset-x-0">
-                <Image src="/images/process/crushing-sizing.jpg" alt="Foundry worker in protective gear beside a furnace" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
-              </Parallax>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      <AboutStory timeline={timeline} />
 
-      <section aria-labelledby="purpose-title" className="on-dark section-y relative isolate overflow-hidden bg-charcoal text-white">
-        <div className="container-x">
-          <h2 id="purpose-title" className="sr-only">
-            Mission and vision
-          </h2>
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-            {[
-              { label: "Mission", text: site.mission },
-              { label: "Vision", text: site.vision },
-            ].map((card, i) => (
-              <Reveal key={card.label} index={i} className={i === 1 ? "lg:border-l lg:border-white/15 lg:pl-16" : ""}>
-                <p className="text-[12px] font-semibold tracking-[0.14em] text-scarlet uppercase">{card.label}</p>
-                <p className="mt-5 max-w-[36ch] font-display text-h3 font-medium">{card.text}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <AboutPurpose />
 
-      <section aria-labelledby="values-title" className="on-light section-y bg-white">
-        <div className="container-x">
-          <SectionHeading id="values-title" eyebrow="How we work" title="Four habits on every order." />
-          <ul className="mt-14 grid gap-10 border-t border-charcoal/10 pt-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {values.map((value, i) => (
-              <Reveal as="li" key={value.title} index={i}>
-                <span className="block h-0.5 w-8 bg-scarlet" aria-hidden="true" />
-                <h3 className="mt-5 font-display text-h4 font-bold">{value.title}</h3>
-                <p className="mt-3 max-w-[32ch] text-charcoal/75">{value.text}</p>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <AboutValues values={values} />
 
       <CertificationsSection />
       <StatsSection />

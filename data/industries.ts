@@ -1,6 +1,6 @@
 import type { StaticImageData } from "next/image";
 import steelImage from "@/public/images/industries/steel.jpg";
-import ironImage from "@/public/images/hero/fesimg.jpg";
+import ironImage from "@/public/images/industries/iron.jpg";
 import foundriesImage from "@/public/images/about/foundry.jpg";
 import automotiveImage from "@/public/images/industries/automotive.jpg";
 import engineeringImage from "@/public/images/industries/engineering.jpg";
@@ -35,8 +35,8 @@ export const industries: Industry[] = [
       "Ferro molybdenum for alloy and heat-resistant steels that need strength, hardenability and corrosion resistance.",
     products: [femo],
     image: steelImage,
-    imageAlt: "Coils of rolled steel in a steel plant warehouse",
-    imagePosition: "30% 50%",
+    imageAlt: "Cold-rolled steel coils lined up in a modern plant warehouse",
+    imagePosition: "40% 50%",
     href: "/industries#steel",
   },
   {
@@ -46,8 +46,8 @@ export const industries: Industry[] = [
     description: "Nodularisers and inoculants for ductile and grey iron with consistent graphite structure.",
     products: [fesimg, normesh],
     image: ironImage,
-    imageAlt: "Molten iron pouring from a ladle",
-    imagePosition: "62% 50%",
+    imageAlt: "Molten iron pouring from a ladle in a dark foundry",
+    imagePosition: "45% 50%",
     href: "/industries#iron",
   },
   {
@@ -68,7 +68,7 @@ export const industries: Industry[] = [
     description: "Alloys behind cast and steel components that must stay tough, machinable and durable.",
     products: [allProducts],
     image: automotiveImage,
-    imageAlt: "Automotive engine components",
+    imageAlt: "Precision helical gears with industrial lubricant",
     imagePosition: "50% 50%",
     href: "/industries#automotive",
   },
@@ -79,8 +79,8 @@ export const industries: Industry[] = [
     description: "Materials for heavy engineering parts built for load, heat and wear.",
     products: [allProducts],
     image: engineeringImage,
-    imageAlt: "Engineers working in a large manufacturing hall",
-    imagePosition: "62% 50%",
+    imageAlt: "Heavy engineering hall with large machined steel housings and overhead crane",
+    imagePosition: "40% 50%",
     href: "/industries#engineering",
   },
 ];

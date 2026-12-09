@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import { Logo } from "@/components/brand/Logo";
 import { BrandPattern } from "@/components/brand/BrandPattern";
 import { Icon } from "@/components/ui/Icon";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { footerLinks, site } from "@/data/site";
 import { productHref, products } from "@/data/products";
 
@@ -29,6 +30,7 @@ export function Footer() {
             <Logo variant="primary" tone="onDarkAccent" height={80} />
           </Link>
           <p className="mt-6 font-display text-h4 font-medium">{site.tagline}</p>
+          <SocialLinks className="mt-8" />
         </div>
 
         <div className="grid gap-10 sm:grid-cols-3">
@@ -105,11 +107,6 @@ export function Footer() {
             © <CopyrightYear /> {site.legalName}
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 md:mr-16 min-[1360px]:mr-0">
-            <li>
-              <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white">
-                LinkedIn
-              </a>
-            </li>
             {footerLinks.legal.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="hover:text-white">

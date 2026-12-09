@@ -5,7 +5,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { WhyCredentials } from "@/components/sections/why-us/WhyCredentials";
-import { whyContrast, whyReasons } from "@/data/whyUs";
+import { WhyProofs } from "@/components/sections/why-us/WhyProofs";
+import { WhyReasons } from "@/components/sections/why-us/WhyReasons";
+import { whyContrast } from "@/data/whyUs";
 import { certifications } from "@/data/certifications";
 import { quoteHref, site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
@@ -50,17 +52,9 @@ export default function WhyUsPage() {
             id="reasons-title"
             eyebrow="Five reasons"
             title="What buyers notice after the first order."
-            lead="Short points. No brochure language."
+            lead="Clear points from the plant floor — not brochure language."
           />
-          <ol className="mt-14 grid gap-0 border-t border-charcoal/10 md:grid-cols-2 lg:grid-cols-3">
-            {whyReasons.map((reason, i) => (
-              <Reveal as="li" key={reason.number} index={i} className="border-b border-charcoal/10 py-10 md:pr-10 lg:odd:border-r lg:[&:nth-child(3n)]:border-r-0">
-                <p className="font-display text-[13px] font-bold tracking-[0.14em] text-scarlet uppercase">{reason.number}</p>
-                <h3 className="mt-4 font-display text-h3 font-bold">{reason.title}</h3>
-                <p className="mt-3 max-w-[42ch] text-charcoal/75">{reason.text}</p>
-              </Reveal>
-            ))}
-          </ol>
+          <WhyReasons />
         </div>
       </section>
 
@@ -75,16 +69,16 @@ export default function WhyUsPage() {
           />
           <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-16">
             {whyContrast.map((column, i) => (
-              <Reveal key={column.label} index={i} className={i === 1 ? "lg:border-l lg:border-white/15 lg:pl-16" : ""}>
+              <Reveal key={column.label} index={i} variant="scale" className={i === 1 ? "lg:border-l lg:border-white/15 lg:pl-16" : ""}>
                 <h3 className={`text-[12px] font-semibold tracking-[0.14em] uppercase ${i === 1 ? "text-scarlet" : "text-white/55"}`}>
                   {column.label}
                 </h3>
                 <ul className="mt-6 grid gap-4">
-                  {column.points.map((point) => (
-                    <li key={point} className="flex gap-3 text-[17px] leading-relaxed text-white/80">
+                  {column.points.map((point, j) => (
+                    <Reveal as="li" key={point} index={j} delay={0.15 + i * 0.08} className="flex gap-3 text-[17px] leading-relaxed text-white/80">
                       <span className={`mt-2 size-1.5 shrink-0 rounded-full ${i === 1 ? "bg-scarlet" : "bg-white/40"}`} aria-hidden="true" />
                       {point}
-                    </li>
+                    </Reveal>
                   ))}
                 </ul>
               </Reveal>
@@ -93,17 +87,15 @@ export default function WhyUsPage() {
         </div>
       </section>
 
-      <section aria-labelledby="proof-title" className="on-light section-y bg-white">
+      <section aria-labelledby="proof-title" className="on-light section-y bg-tint">
         <div className="container-x">
-          <SectionHeading id="proof-title" eyebrow="In practice" title="Facts behind the promise." />
-          <ul className="mt-14 grid gap-8 border-t border-charcoal/10 pt-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-charcoal/10">
-            {proofs.map((item, i) => (
-              <Reveal as="li" key={item.label} index={i} className="lg:px-8 lg:first:pl-0 lg:last:pr-0">
-                <p className="font-display text-[clamp(28px,3vw,36px)] leading-none font-bold tracking-[-0.02em]">{item.value}</p>
-                <p className="mt-3 text-[15px] text-charcoal/70">{item.label}</p>
-              </Reveal>
-            ))}
-          </ul>
+          <SectionHeading
+            id="proof-title"
+            eyebrow="In practice"
+            title="Facts behind the promise."
+            lead="The numbers buyers ask for before they place an order."
+          />
+          <WhyProofs items={proofs} />
         </div>
       </section>
 

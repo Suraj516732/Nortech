@@ -40,7 +40,7 @@ Gaps and assumptions in the rebuilt site. Nothing below is shown on the site as 
 
 ## Technical notes
 
-- The blog is switched off for now. The routes live in `app/_blog/` (the underscore keeps them out of routing). To bring it back: rename `app/_blog` to `app/blog`, add `{ label: "Blog", href: "/blog" }` to `mainNav` and `footerLinks.company` in `data/site.ts`, put `<BlogSection />` back before `<CtaBand />` in `app/page.tsx`, and re-add the blog URLs in `app/sitemap.ts`.
+- Blog is live again at `/blog`. Posts come from the detachable Sanity admin in `/admin` when `NEXT_PUBLIC_SANITY_PROJECT_ID` is set; otherwise the seed articles in `data/blog.ts` are used. See `admin/README.md` for setup.
 
 - The quote API rate limit (5 requests per 10 minutes per IP) is in memory. On serverless hosting it resets per instance. Use a shared store (e.g. Upstash Redis) if spam becomes a problem.
 - Email delivery requires `RESEND_API_KEY` and `QUOTE_FROM_EMAIL` on a domain verified in Resend (see `.env.example`).

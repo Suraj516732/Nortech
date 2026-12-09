@@ -24,7 +24,7 @@ export function IndustriesSection() {
           </div>
           <Reveal index={2} className="lg:col-span-5 lg:pb-2">
             <p className="max-w-[40ch] text-[clamp(17px,1.2vw,18px)] leading-[1.6] text-white/70">
-              From steelmakers to foundries, NORTECH alloys go into the materials industry builds with.
+              Alloys that go into steel, iron and the parts industry builds from them.
             </p>
             <Link
               href="/industries"

@@ -40,12 +40,15 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About NORTECH"
         title="Local roots. Global reach."
-        lead={site.summary}
+        lead={`Founded in ${site.foundedYear} under the ${site.parentGroup}. We manufacture noble ferro alloys in Kanpur for steel, iron, automotive and engineering — in India and worldwide.`}
         image={{ src: "/images/about/foundry.jpg", alt: "Foundry worker pouring molten metal into moulds" }}
         crumbs={[{ label: "About" }]}
       >
         <ButtonLink href={quoteHref} size="lg">
           Request a Quote
+        </ButtonLink>
+        <ButtonLink href="/why-us" variant="outlineLight" icon={null} size="lg">
+          Why NORTECH
         </ButtonLink>
       </PageHero>
 
@@ -54,15 +57,13 @@ export default function AboutPage() {
           <div>
             <SectionHeading id="story-title" eyebrow="Our story" title={site.tagline} />
             <Reveal index={2}>
-              <p className="mt-7 max-w-[58ch] text-lead text-charcoal/80">
-                NORTECH Ferro Alloys Pvt. Ltd. is part of the diversified {site.parentGroup}. For more than 30 years we have
-                worked with the iron and steel industry, making noble ferro alloys in Kanpur.
+              <p className="mt-7 max-w-[52ch] text-lead text-charcoal/80">
+                Part of the {site.parentGroup}. For more than 30 years we have made noble ferro alloys in Kanpur for the iron and steel industry.
               </p>
             </Reveal>
             <Reveal index={3}>
-              <p className="mt-5 max-w-[60ch] text-charcoal/75">
-                We aim to be the manufacturer our customers prefer: consistent quality, process discipline and resource
-                efficiency in every batch, with a customer-first approach and long-term partnerships.
+              <p className="mt-5 max-w-[52ch] text-charcoal/75">
+                Consistent grades, process discipline and a direct line to the plant team — built for repeat supply, not one-off trades.
               </p>
             </Reveal>
             <ol className="mt-12 border-l border-charcoal/15">
@@ -91,16 +92,14 @@ export default function AboutPage() {
           <h2 id="purpose-title" className="sr-only">
             Mission and vision
           </h2>
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             {[
               { label: "Mission", text: site.mission },
               { label: "Vision", text: site.vision },
             ].map((card, i) => (
-              <Reveal key={card.label} index={i}>
-                <article className="h-full rounded-card border-t-2 border-scarlet bg-white/[0.04] p-8 md:p-12">
-                  <p className="eyebrow text-white/75">{card.label}</p>
-                  <p className="mt-6 font-display text-h3 font-medium">{card.text}</p>
-                </article>
+              <Reveal key={card.label} index={i} className={i === 1 ? "lg:border-l lg:border-white/15 lg:pl-16" : ""}>
+                <p className="text-[12px] font-semibold tracking-[0.14em] text-scarlet uppercase">{card.label}</p>
+                <p className="mt-5 max-w-[36ch] font-display text-h3 font-medium">{card.text}</p>
               </Reveal>
             ))}
           </div>
@@ -109,13 +108,13 @@ export default function AboutPage() {
 
       <section aria-labelledby="values-title" className="on-light section-y bg-white">
         <div className="container-x">
-          <SectionHeading id="values-title" eyebrow="How we work" title="Techy, but human." />
-          <ul className="mt-14 grid gap-px overflow-hidden rounded-card border border-charcoal/10 bg-charcoal/10 sm:grid-cols-2 lg:grid-cols-4">
+          <SectionHeading id="values-title" eyebrow="How we work" title="Four habits on every order." />
+          <ul className="mt-14 grid gap-10 border-t border-charcoal/10 pt-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {values.map((value, i) => (
-              <Reveal as="li" key={value.title} index={i} className="bg-white p-8">
-                <span className="block h-0.5 w-10 bg-scarlet" aria-hidden="true" />
-                <h3 className="mt-6 font-display text-h4 font-bold">{value.title}</h3>
-                <p className="mt-3 text-charcoal/75">{value.text}</p>
+              <Reveal as="li" key={value.title} index={i}>
+                <span className="block h-0.5 w-8 bg-scarlet" aria-hidden="true" />
+                <h3 className="mt-5 font-display text-h4 font-bold">{value.title}</h3>
+                <p className="mt-3 max-w-[32ch] text-charcoal/75">{value.text}</p>
               </Reveal>
             ))}
           </ul>

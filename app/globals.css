@@ -9,7 +9,8 @@
   --color-*: initial;
   --color-charcoal: #141414;
   --color-white: #ffffff;
-  --color-scarlet: #a21a1a;
+  /* Brand guidelines v2.0 — Dark Scarlet */
+  --color-scarlet: #A21A1A;
   /* 8% darker scarlet, hover only */
   --color-scarlet-hover: #951818;
   /* very light tint of white for alternate sections */

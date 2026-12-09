@@ -15,8 +15,14 @@ type CtaBandProps = {
 /** The one large scarlet area on any page (guideline billboard, page 26). */
 export function CtaBand({ withForm = true, lead = "Tell us the product, grade and quantity you need. We manufacture to your order." }: CtaBandProps) {
   return (
-    <section id={withForm ? "quote-band" : undefined} aria-labelledby="cta-title" className="on-scarlet relative isolate overflow-hidden bg-scarlet text-white">
-      <BrandPattern tone="light" opacity={0.05} className="-z-20" />
+    <section
+      id={withForm ? "quote-band" : undefined}
+      aria-labelledby="cta-title"
+      className="on-scarlet relative isolate overflow-hidden bg-scarlet text-white"
+      style={{ backgroundColor: "#A21A1A" }}
+    >
+      {/* Keep pattern quiet — higher opacity washes #A21A1A toward pink. */}
+      <BrandPattern tone="light" opacity={0.025} className="-z-20" />
       <div className="pointer-events-none absolute top-1/2 -right-[14%] -z-10 hidden w-[620px] -translate-y-1/2 md:block lg:right-[-4%] xl:right-[2%]">
         <Parallax distance={50}>
           <BrandElement className="w-full" colorClass="text-white" style={{ opacity: 0.95 }} />

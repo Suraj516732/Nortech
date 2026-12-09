@@ -35,20 +35,16 @@ export function FaqSection() {
   return (
     <section aria-labelledby="faq-title" className="on-light section-y relative isolate overflow-hidden bg-white">
       <div className="container-x">
-        <Reveal className="mx-auto max-w-[760px] text-center">
-          <p className="eyebrow inline-flex items-center gap-3 text-scarlet">
-            <span aria-hidden="true" className="h-px w-6 bg-scarlet" />
-            FAQ
-            <span aria-hidden="true" className="h-px w-6 bg-scarlet" />
-          </p>
+        <Reveal className="max-w-[720px]">
+          <p className="eyebrow text-charcoal/70">FAQ</p>
           <h2
             id="faq-title"
             className="mt-5 font-display text-[clamp(34px,4.2vw,56px)] leading-[1.06] font-bold tracking-[-0.015em] text-charcoal"
           >
             Answers before you <span className="text-scarlet">ask.</span>
           </h2>
-          <p className="mt-5 text-[17px] leading-relaxed text-charcoal/75 sm:text-[19px]">
-            Quick answers about ordering, quality, shipping and more.
+          <p className="mt-5 max-w-[48ch] text-[17px] leading-relaxed text-charcoal/75 sm:text-[18px]">
+            Ordering, quality, packing and shipping — the questions buyers ask first.
           </p>
         </Reveal>
 

@@ -28,8 +28,8 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Request a quote."
-        lead={`Tell us the product, grade and quantity. Minimum order is ${site.moq.label}.`}
-        image={{ src: "/images/process/ingot.jpg", alt: "" }}
+        lead={`Tell us the product, grade and quantity. Minimum order ${site.moq.label}. Typical lead time ${site.leadTime}.`}
+        image={{ src: "/images/process/ingot.jpg", alt: "Ferro alloy ingot on the production floor" }}
         crumbs={[{ label: "Contact" }]}
       />
 

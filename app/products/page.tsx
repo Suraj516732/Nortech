@@ -37,7 +37,7 @@ export default function ProductsPage() {
       <PageHero
         eyebrow="Products"
         title="Ferro alloys for steel and foundry."
-        lead="Three products, two buyer paths. Each with defined grades, sizes and packing, and a datasheet on request."
+        lead="Three products. Two buyer paths. Defined grades, sizes and packing — datasheets on request."
         image={{ src: "/images/hero/fesimg.jpg", alt: "Molten metal pouring from a ladle in a foundry" }}
         crumbs={[{ label: "Products" }]}
       >

@@ -17,6 +17,11 @@ export type HeroSlide = {
   image: StaticImageData;
   /** object-position: biased right so the molten pour stays the focal point. */
   position: string;
+  /**
+   * Optional muted looping background video (public path).
+   * The still `image` is the poster and the reduced-motion fallback.
+   */
+  video?: string;
 };
 
 function productFor(key: ProductKey) {
@@ -46,6 +51,8 @@ export const heroSlides: HeroSlide[] = [
     support: "Top-grade ferro molybdenum that gives your alloys superior hardness and reliability in extreme conditions.",
     image: femoImage,
     position: "72% 50%",
+    // Temporary AI hero loop; replace with real plant footage when the shoot lands.
+    video: "/videos/hero.mp4",
   }),
   slide("fesimg", {
     tab: "Ferro Silicon Magnesium",

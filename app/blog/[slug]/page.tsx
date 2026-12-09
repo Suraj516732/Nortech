@@ -9,18 +9,19 @@ import { Icon } from "@/components/ui/Icon";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { BlogCard } from "@/components/sections/BlogCard";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { formatDate, getPost, posts, type BlogBlock } from "@/data/blog";
+import { formatDate, getPost, getPosts, type BlogBlock } from "@/lib/blog";
 import { productHref, products } from "@/data/products";
 import { quoteHref, site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const posts = await getPosts();
   return posts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = await getPost(slug);
   if (!post) return {};
   return pageMetadata({ title: post.title, description: post.excerpt, path: `/blog/${post.slug}`, type: "article", ownImage: true });
 }
@@ -58,9 +59,9 @@ function Block({ block }: { block: BlogBlock }) {
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = await getPost(slug);
   if (!post) notFound();
-  const others = posts.filter((item) => item.slug !== post.slug).slice(0, 2);
+  const others = (await getPosts()).filter((item) => item.slug !== post.slug).slice(0, 2);
 
   return (
     <PageTransition>

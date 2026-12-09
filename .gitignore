@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+/admin/node_modules
 /.pnp
 .pnp.*
 .yarn/*
@@ -19,6 +20,8 @@
 
 # production
 /build
+/admin/dist
+/admin/.sanity
 
 # misc
 .DS_Store

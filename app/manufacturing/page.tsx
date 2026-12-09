@@ -26,7 +26,7 @@ export default function ManufacturingPage() {
       <PageHero
         eyebrow="Manufacturing"
         title="Made in Kanpur. Made to your order."
-        lead={`We manufacture, we don't trade. Every stage from reduction to dispatch runs under our control at our Kanpur operation, in business since ${site.foundedYear}.`}
+        lead={`We manufacture — we don't trade. Reduction to dispatch under our control in Kanpur, since ${site.foundedYear}.`}
         image={{ src: "/images/process/thermite-reduction.jpg", alt: "Molten metal glowing on the shop floor" }}
         crumbs={[{ label: "Manufacturing" }]}
       >

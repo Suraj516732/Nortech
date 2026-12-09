@@ -1,0 +1,23 @@
+{
+  "name": "nortech-admin",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Detachable NORTECH admin panel (Sanity Studio) for blog posts",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "start": "sanity start"
+  },
+  "dependencies": {
+    "@sanity/vision": "^3.99.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sanity": "^3.99.0",
+    "styled-components": "^6.1.19"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "typescript": "^5"
+  }
+}

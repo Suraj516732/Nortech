@@ -21,8 +21,8 @@ export default function IndustriesPage() {
     <PageTransition>
       <PageHero
         eyebrow="Industries"
-        title="Inside the steel and iron that industry runs on."
-        lead="Our alloys go into steel plants and foundries, and from there into automotive and engineering parts."
+        title="Steel, iron and the parts made from them."
+        lead="Alloys for steel plants and foundries — and from there into automotive and engineering."
         image={{ src: "/images/industries/engineering.jpg", alt: "Large manufacturing hall with engineers at work" }}
         crumbs={[{ label: "Industries" }]}
       >

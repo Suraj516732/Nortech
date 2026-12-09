@@ -10,19 +10,18 @@ export function GlobalReachSection() {
   return (
     <section aria-labelledby="reach-title" className="on-light relative isolate overflow-hidden bg-white py-20 lg:py-[120px]">
       <div className="container-x">
-        <Reveal className="text-center">
+        <Reveal>
           <p className="eyebrow text-charcoal/70">Global supply</p>
         </Reveal>
-        <Reveal index={1} className="text-center">
-          <h2 id="reach-title" className="mt-5 text-[clamp(34px,7vw,100px)] leading-[1.03] font-bold tracking-[-0.015em]">
+        <Reveal index={1}>
+          <h2 id="reach-title" className="mt-5 max-w-[18ch] text-[clamp(34px,6vw,72px)] leading-[1.05] font-bold tracking-[-0.015em]">
             Manufactured in India.
             <span className="block text-scarlet">Trusted worldwide.</span>
           </h2>
         </Reveal>
-        <Reveal index={2} className="text-center">
-          <p className="mx-auto mt-6 max-w-[56ch] text-[18px] leading-[1.6] text-charcoal/80 sm:text-[20px]">
-            Our head office in Kanpur manufactures noble ferro alloys for the steel, iron, automotive and engineering industries,
-            in India and worldwide.
+        <Reveal index={2}>
+          <p className="mt-6 max-w-[48ch] text-[18px] leading-[1.6] text-charcoal/80 sm:text-[19px]">
+            From our Kanpur plant we supply steel, iron, automotive and engineering buyers in India and overseas.
           </p>
         </Reveal>
 

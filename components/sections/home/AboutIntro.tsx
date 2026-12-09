@@ -43,7 +43,7 @@ export function AboutIntro() {
             </Reveal>
             <Reveal index={2}>
               <p className="mt-7 max-w-[46ch] text-[18px] leading-[1.6] text-charcoal/80 sm:text-[20px]">
-                Part of the {site.parentGroup}, we make noble ferro alloys for steel, iron, automotive and engineering.
+                Part of the {site.parentGroup}. Noble ferro alloys for steel, iron, automotive and engineering — made in Kanpur, shipped worldwide.
               </p>
             </Reveal>
 
@@ -69,11 +69,10 @@ export function AboutIntro() {
                 More about NORTECH
               </ButtonLink>
               <Link
-                href="/about"
+                href="/why-us"
                 className={buttonClasses("outlineDark", "lg", "h-[52px]! border-charcoal/25! px-7 hover:border-charcoal!")}
               >
-                <Icon name="play" className="size-[18px]" strokeWidth={1.8} aria-hidden="true" />
-                Company Overview
+                Why buyers choose us
               </Link>
             </Reveal>
           </div>

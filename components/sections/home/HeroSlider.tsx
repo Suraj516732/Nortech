@@ -50,6 +50,7 @@ export function HeroSlider() {
   const [tabHidden, setTabHidden] = useState(false);
   const reduce = usePrefersReducedMotion();
   const touchX = useRef<number | null>(null);
+  const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
 
   const animated = !reduce;
   const running = animated && !userPaused && !hovered && !tabHidden;
@@ -69,6 +70,26 @@ export function HeroSlider() {
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
+
+  // Keep background videos in sync with the active slide and pause control.
+  useEffect(() => {
+    slides.forEach((item, i) => {
+      const video = videoRefs.current[item.key];
+      if (!video) return;
+      const shouldPlay = animated && !userPaused && !tabHidden && i === index;
+      if (shouldPlay) {
+        // Browsers may reject play() until enough data is buffered.
+        const tryPlay = () => {
+          video.muted = true;
+          video.play().catch(() => {});
+        };
+        if (video.readyState >= 2) tryPlay();
+        else video.addEventListener("loadeddata", tryPlay, { once: true });
+      } else {
+        video.pause();
+      }
+    });
+  }, [animated, userPaused, tabHidden, index, slides]);
 
   return (
     <section
@@ -100,17 +121,18 @@ export function HeroSlider() {
         1990
       </h1>
 
-      {/* Photography: crossfade 800ms, slow push-in 1.08 → 1.0 over 8s. Only the first image is eager. */}
+      {/* Media: crossfade 800ms. Stills get a slow push-in; video slides stay locked (motion is in the footage). */}
       <div className="absolute inset-0 -z-30" aria-hidden="true">
         {slides.map((item, i) => {
           const active = i === index;
+          const hasVideo = Boolean(item.video) && animated;
           return (
             <div key={item.key} className={`absolute inset-0 transition-opacity duration-[800ms] ease-precise ${active ? "opacity-100" : "opacity-0"}`}>
               <motion.div
                 className="absolute inset-0"
-                initial={reduce ? false : { scale: 1.08 }}
-                animate={{ scale: reduce || active ? 1 : 1.08 }}
-                transition={active ? { duration: 8, ease: "easeOut" } : { duration: 0, delay: 0.9 }}
+                initial={reduce || item.video ? false : { scale: 1.08 }}
+                animate={{ scale: reduce || item.video || active ? 1 : 1.08 }}
+                transition={active && !item.video ? { duration: 8, ease: "easeOut" } : { duration: 0, delay: 0.9 }}
               >
                 <Image
                   src={item.image}
@@ -122,6 +144,24 @@ export function HeroSlider() {
                   className="object-cover"
                   style={{ objectPosition: item.position }}
                 />
+                {item.video ? (
+                  <video
+                    ref={(node) => {
+                      videoRefs.current[item.key] = node;
+                    }}
+                    className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ${hasVideo ? "opacity-100" : "opacity-0"}`}
+                    style={{ objectPosition: item.position }}
+                    poster={item.image.src}
+                    autoPlay={i === 0}
+                    muted
+                    playsInline
+                    loop
+                    preload={i === 0 ? "auto" : "metadata"}
+                    aria-hidden="true"
+                  >
+                    <source src={item.video} type="video/mp4" />
+                  </video>
+                ) : null}
               </motion.div>
             </div>
           );

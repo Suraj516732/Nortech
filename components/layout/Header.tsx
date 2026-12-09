@@ -157,7 +157,7 @@ export function Header() {
 
   /** 15-16px SemiBold, 2px scarlet underline that grows from the left. White 90% over the hero, charcoal on white. */
   const navLink =
-    "relative py-3 text-[15px] font-semibold transition-colors duration-300 xl:text-base after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:bg-scarlet after:transition-transform after:duration-300 hover:after:scale-x-100";
+    "relative whitespace-nowrap py-3 text-[15px] font-semibold transition-colors duration-300 xl:text-base after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:bg-scarlet after:transition-transform after:duration-300 hover:after:scale-x-100";
   const navTone = (active: boolean) =>
     solid ? (active ? "text-scarlet hover:text-scarlet" : "text-charcoal hover:text-scarlet") : "text-white/90 hover:text-white";
 
@@ -188,7 +188,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Primary" className="hidden xl:block">
-          <ul className="flex items-center gap-8">
+          <ul className="flex items-center gap-6 2xl:gap-8">
             {mainNav.map((item) =>
               item.mega ? (
                 <li key={item.href} onMouseEnter={openMegaSoon} onMouseLeave={closeMegaSoon}>

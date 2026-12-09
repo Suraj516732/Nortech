@@ -3,7 +3,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { BlogCard } from "@/components/sections/BlogCard";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { posts } from "@/data/blog";
+import { getPosts } from "@/lib/blog";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -12,7 +12,8 @@ export const metadata = pageMetadata({
   path: "/blog",
 });
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const posts = await getPosts();
   const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
   return (
     <PageTransition>

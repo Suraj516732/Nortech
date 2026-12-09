@@ -32,7 +32,7 @@ export default function QualityPage() {
       <PageHero
         eyebrow="Quality"
         title="Checked against your order before it ships."
-        lead="Three checks on every consignment, run inside ISO certified management systems."
+        lead="Chemistry, size and packing checked on every consignment — under ISO-certified systems."
         image={{ src: "/images/about/quality-check.jpg", alt: "Inspector with a checklist on the production floor" }}
         crumbs={[{ label: "Quality" }]}
       >
@@ -44,20 +44,20 @@ export default function QualityPage() {
       <section aria-labelledby="checks-title" className="on-light section-y bg-white">
         <div className="container-x">
           <SectionHeading id="checks-title" eyebrow="Three checks" title="What we check, every time." />
-          <ol className="mt-14 grid gap-px overflow-hidden rounded-card border border-charcoal/10 bg-charcoal/10 lg:grid-cols-3">
+          <ol className="mt-14 grid gap-10 border-t border-charcoal/10 pt-12 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-charcoal/10">
             {qualityChecks.map((check, i) => (
-              <Reveal as="li" key={check.title} index={i} className="bg-white">
-                <article className="flex h-full flex-col p-8 md:p-10">
+              <Reveal as="li" key={check.title} index={i} className="lg:px-10 lg:first:pl-0 lg:last:pr-0">
+                <article className="flex h-full flex-col">
                   <div className="flex items-center justify-between">
-                    <span className="grid size-16 place-items-center rounded-tile bg-scarlet text-white">
-                      <Icon name={check.icon} className="size-8" strokeWidth={1.4} />
+                    <span className="grid size-14 place-items-center rounded-tile bg-scarlet text-white">
+                      <Icon name={check.icon} className="size-7" strokeWidth={1.4} />
                     </span>
-                    <span className="font-display text-[64px] leading-none font-bold text-charcoal/10">
+                    <span className="font-display text-[48px] leading-none font-bold text-charcoal/12">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
-                  <h3 className="mt-10 font-display text-h4 font-bold">{check.title}</h3>
-                  <p className="mt-3 text-charcoal/75">{check.text}</p>
+                  <h3 className="mt-8 font-display text-h4 font-bold">{check.title}</h3>
+                  <p className="mt-3 max-w-[36ch] text-charcoal/75">{check.text}</p>
                 </article>
               </Reveal>
             ))}

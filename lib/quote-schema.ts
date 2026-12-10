@@ -19,6 +19,9 @@ const email = z
 const product = z.enum(PRODUCT_VALUES, { message: "Choose a product." });
 const message = z.string().trim().max(2000, "Keep the message under 2,000 characters.");
 const honeypot = z.string().optional();
+const consent = z.boolean().refine((value) => value === true, {
+  message: "Please accept the privacy policy to continue.",
+});
 
 export const quoteSchema = z
   .object({
@@ -39,6 +42,7 @@ export const quoteSchema = z
     unit: z.enum(UNIT_VALUES),
     packing: z.string().trim().max(60),
     message,
+    consent,
     [HONEYPOT_FIELD]: honeypot,
   })
   .superRefine((data, ctx) => {
@@ -65,6 +69,7 @@ export const quickQuoteSchema = z.object({
   email,
   product,
   message,
+  consent,
   [HONEYPOT_FIELD]: honeypot,
 });
 

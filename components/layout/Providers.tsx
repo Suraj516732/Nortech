@@ -2,6 +2,7 @@
 
 import { MotionConfig } from "framer-motion";
 import { ReactLenis } from "lenis/react";
+import { CookieConsent } from "@/components/layout/CookieConsent";
 
 /**
  * Smooth scroll (Lenis) and global motion settings.
@@ -24,7 +25,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
         respectReducedMotion: true,
       }}
     >
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      <MotionConfig reducedMotion="user">
+        {children}
+        <CookieConsent />
+      </MotionConfig>
     </ReactLenis>
   );
 }

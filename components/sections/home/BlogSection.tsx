@@ -9,6 +9,8 @@ export async function BlogSection() {
   const latest = [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   if (latest.length === 0) return null;
 
+  const [lead, ...rest] = latest;
+
   return (
     <section aria-labelledby="blog-title" className="on-light section-y bg-tint">
       <div className="container-x">
@@ -23,13 +25,21 @@ export async function BlogSection() {
             <TextLink href="/blog">All articles</TextLink>
           </Reveal>
         </div>
-        <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {latest.map((post, i) => (
-            <Reveal as="li" key={post.slug} index={i}>
-              <BlogCard post={post} />
-            </Reveal>
-          ))}
-        </ul>
+
+        <div className="mt-14 grid gap-6">
+          <Reveal>
+            <BlogCard post={lead} featured priority />
+          </Reveal>
+          {rest.length > 0 ? (
+            <ul className={`grid gap-6 ${rest.length > 1 ? "md:grid-cols-2" : "md:max-w-[520px]"}`}>
+              {rest.map((post, i) => (
+                <Reveal as="li" key={post.slug} index={i + 1}>
+                  <BlogCard post={post} />
+                </Reveal>
+              ))}
+            </ul>
+          ) : null}
+        </div>
       </div>
     </section>
   );

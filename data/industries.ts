@@ -1,7 +1,7 @@
 import type { StaticImageData } from "next/image";
 import steelImage from "@/public/images/industries/steel.jpg";
 import ironImage from "@/public/images/industries/iron.jpg";
-import foundriesImage from "@/public/images/about/foundry.jpg";
+import foundriesImage from "@/public/images/industries/foundries.jpg";
 import automotiveImage from "@/public/images/industries/automotive.jpg";
 import engineeringImage from "@/public/images/industries/engineering.jpg";
 
@@ -57,8 +57,8 @@ export const industries: Industry[] = [
     description: "FeSiMg and NORMESH inoculants for reliable nodularity, lower chill and fewer casting defects.",
     products: [fesimg, normesh],
     image: foundriesImage,
-    imageAlt: "Foundry worker pouring molten metal into a mould",
-    imagePosition: "50% 40%",
+    imageAlt: "Foundry worker pouring molten metal from a ladle into a mould",
+    imagePosition: "42% 48%",
     href: "/industries#foundries",
   },
   {

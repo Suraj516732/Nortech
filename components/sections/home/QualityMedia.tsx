@@ -42,8 +42,8 @@ const certIcons = [CheckBadgeIcon, LeafIcon, HardHatIcon];
 
 /** Pins on the photo, tied to steps 01 and 02 of the stepper. Percentages are of the 4:5 photo box. */
 const tags = [
-  { label: "Chemistry", step: 0, x: "60%", y: "64%" },
-  { label: "Size", step: 1, x: "26%", y: "66%" },
+  { label: "Chemistry", step: 0, x: "72%", y: "68%" },
+  { label: "Size", step: 1, x: "58%", y: "74%" },
 ];
 
 type MediaProps = { activeStep: number | null };
@@ -77,11 +77,11 @@ export function QualityMedia({ activeStep }: MediaProps) {
           <div className="relative aspect-[4/5.6] w-full overflow-hidden rounded-[16px] bg-charcoal sm:aspect-[4/5]">
             <Image
               src="/images/about/quality-check.jpg"
-              alt="Quality inspector in a hard hat checking consignment records on a clipboard at the NORTECH plant"
+              alt="Indian quality inspector checking dispatch records on a clipboard beside ferroalloy bags at the plant"
               fill
               sizes="(min-width: 1024px) 45vw, 100vw"
               className="object-cover [filter:saturate(0.92)_contrast(1.05)]"
-              style={{ objectPosition: "8% 50%" }}
+              style={{ objectPosition: "38% 28%" }}
             />
             {/* Bottom charcoal gradient, then a faint scarlet wash from the bottom-left corner */}
             <span

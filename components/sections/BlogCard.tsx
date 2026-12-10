@@ -3,7 +3,51 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
 import { formatDate, type BlogPost } from "@/data/blog";
 
-export function BlogCard({ post, priority = false }: { post: BlogPost; priority?: boolean }) {
+type BlogCardProps = {
+  post: BlogPost;
+  priority?: boolean;
+  /** Home lead story — wide image + copy side by side on desktop. */
+  featured?: boolean;
+};
+
+export function BlogCard({ post, priority = false, featured = false }: BlogCardProps) {
+  if (featured) {
+    return (
+      <article className="group relative grid overflow-hidden rounded-card bg-white lg:grid-cols-[1.15fr_1fr]">
+        <div className="photo-overlay relative aspect-[16/10] overflow-hidden bg-charcoal lg:aspect-auto lg:min-h-[360px]">
+          <Image
+            src={post.image}
+            alt={post.imageAlt}
+            fill
+            priority={priority}
+            sizes="(min-width: 1024px) 55vw, 100vw"
+            className="object-cover transition-transform duration-[1200ms] ease-precise group-hover:scale-[1.04]"
+          />
+          <span className="on-scarlet absolute top-4 left-4 z-10 bg-scarlet px-3 py-1.5 text-label font-semibold tracking-[0.12em] text-white uppercase">
+            {post.category}
+          </span>
+        </div>
+        <div className="flex flex-col justify-center p-7 md:p-10 lg:p-12">
+          <p className="text-sm text-charcoal/65">
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            <span aria-hidden="true"> · </span>
+            {post.readingMinutes} min read
+          </p>
+          <h3 className="mt-4 font-display text-[clamp(26px,2.4vw,34px)] leading-[1.15] font-bold tracking-[-0.01em]">
+            <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 transition-colors duration-300 group-hover:text-scarlet">
+              {post.title}
+            </Link>
+          </h3>
+          <p className="mt-4 max-w-[46ch] text-[17px] leading-relaxed text-charcoal/75">{post.excerpt}</p>
+          <span className="mt-8 inline-flex items-center gap-2 font-semibold" aria-hidden="true">
+            Read article
+            <Icon name="arrow-right" className="size-[18px] text-scarlet transition-transform duration-300 group-hover:translate-x-1" />
+          </span>
+        </div>
+      </article>
+    );
+  }
+
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-card bg-white">
       <div className="photo-overlay relative aspect-[16/10] overflow-hidden bg-charcoal">
@@ -20,15 +64,20 @@ export function BlogCard({ post, priority = false }: { post: BlogPost; priority?
         </span>
       </div>
       <div className="flex flex-1 flex-col p-7">
-        <p className="text-sm text-charcoal/70">
-          <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min read
+        <p className="text-sm text-charcoal/65">
+          <time dateTime={post.date}>{formatDate(post.date)}</time>
+          <span aria-hidden="true"> · </span>
+          {post.readingMinutes} min read
         </p>
         <h3 className="mt-3 font-display text-h4 font-bold">
-          <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0">
-            {post.title}
+          <Link
+            href={`/blog/${post.slug}`}
+            className="after:absolute after:inset-0 transition-colors duration-300 group-hover:text-scarlet"
+          >
+            <span className="line-clamp-3">{post.title}</span>
           </Link>
         </h3>
-        <p className="mt-3 flex-1 text-charcoal/75">{post.excerpt}</p>
+        <p className="mt-3 line-clamp-3 flex-1 text-charcoal/75">{post.excerpt}</p>
         <span className="mt-6 inline-flex items-center gap-2 font-semibold" aria-hidden="true">
           Read article
           <Icon name="arrow-right" className="size-[18px] text-scarlet transition-transform duration-300 group-hover:translate-x-1" />

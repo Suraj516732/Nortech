@@ -19,7 +19,12 @@ const sections: LegalSection[] = [
     title: "Information we collect",
     body: [
       "When you send a quote, datasheet or contact request we collect the details you enter:",
-      ["Name, company, work email and phone number", "Country, product, grade, quantity and packing preferences", "Any message you write"],
+      [
+        "Name, company, work email and phone number",
+        "Country, product, grade, quantity and packing preferences",
+        "Any message you write",
+        "Your consent to our privacy policy (required to submit the form)",
+      ],
       "Our server also processes your IP address for a short time to limit abuse of the form.",
     ],
   },
@@ -37,19 +42,24 @@ const sections: LegalSection[] = [
   {
     title: "Service providers",
     body: [
-      "Form submissions are delivered to our team by email through a transactional email provider. Hosting and email providers process data on our behalf only to deliver these services.",
+      "Form submissions are stored for our sales team (for example in a spreadsheet connected to this website) and may also be delivered by email through a transactional email provider. Hosting and these providers process data on our behalf only to deliver these services.",
       "Links to other websites, such as LinkedIn or WhatsApp, are governed by those services' own privacy policies.",
     ],
   },
   {
     title: "Cookies",
     body: [
-      "This website does not use advertising cookies. Your browser may store technical data needed for the site to work. You can clear or block cookies in your browser settings.",
+      "We use a small preference cookie / local storage value to remember your cookie choice from the banner on this site.",
+      "Essential technical storage is needed for the site to work (for example security and form abuse protection).",
+      "We do not use advertising cookies. If we add optional analytics in future, they will run only after you accept cookies in the banner.",
+      "You can clear or block cookies in your browser settings, or change your choice by clearing site data for this domain.",
     ],
   },
   {
     title: "Retention",
-    body: ["We keep enquiry emails for as long as needed to handle your request and our business relationship, and as required by law."],
+    body: [
+      "We keep enquiry records for as long as needed to handle your request and our business relationship, and as required by law.",
+    ],
   },
   {
     title: "Your rights",
@@ -72,7 +82,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy policy"
       lead="What we collect when you contact us, and how we use it."
-      updated="November 2026"
+      updated="December 2026"
       sections={sections}
     />
   );

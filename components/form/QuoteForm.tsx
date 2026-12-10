@@ -8,6 +8,7 @@ import { Icon } from "@/components/ui/Icon";
 import { getProductByKey, packingOptions, productOptions } from "@/data/products";
 import { site } from "@/data/site";
 import { HONEYPOT_FIELD, MOQ_KG, quoteSchema, type QuoteData, type QuoteInput, type QuoteResponse } from "@/lib/quote-schema";
+import { ConsentCheckbox } from "./ConsentCheckbox";
 import { describedBy, FieldShell, Honeypot, Input, Textarea } from "./fields";
 import { Select } from "./Select";
 
@@ -34,6 +35,7 @@ function defaults(product: QuoteInput["product"], intent: QuoteInput["intent"]):
     unit: "kg",
     packing: "No preference",
     message: intent === "datasheet" && name ? `Please send the technical datasheet for ${name}.` : "",
+    consent: false,
     [HONEYPOT_FIELD]: "",
   };
 }
@@ -273,17 +275,14 @@ export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: 
       <Honeypot {...register(HONEYPOT_FIELD)} />
       <input type="hidden" {...register("variant")} />
 
-      <div className="mt-8 flex flex-col gap-5 border-t border-charcoal/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-        <Button type="submit" size="lg" disabled={isSubmitting} aria-disabled={isSubmitting}>
-          {isSubmitting ? "Sending…" : intent === "datasheet" ? "Request datasheet" : "Send quote request"}
-        </Button>
-        <p className="max-w-[40ch] text-sm text-charcoal/70">
-          We use your details only to answer this request. See our{" "}
-          <a href="/privacy" className="underline underline-offset-4 hover:text-charcoal">
-            privacy policy
-          </a>
-          .
-        </p>
+      <div className="mt-8 grid gap-5 border-t border-charcoal/10 pt-8">
+        <ConsentCheckbox id={id("consent")} registration={register("consent")} error={errors.consent?.message} />
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <Button type="submit" size="lg" disabled={isSubmitting} aria-disabled={isSubmitting}>
+            {isSubmitting ? "Sending…" : intent === "datasheet" ? "Request datasheet" : "Send quote request"}
+          </Button>
+          <p className="max-w-[40ch] text-sm text-charcoal/70">We use your details only to answer this request.</p>
+        </div>
       </div>
     </form>
   );

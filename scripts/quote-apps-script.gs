@@ -26,6 +26,7 @@ var HEADERS = [
   "Quantity",
   "Packing",
   "Message",
+  "Consent",
 ];
 
 function doPost(e) {
@@ -54,6 +55,7 @@ function doPost(e) {
       data.quantity || "",
       data.packing || "",
       data.message || "",
+      data.consent || "",
     ]);
 
     return json_({ ok: true });

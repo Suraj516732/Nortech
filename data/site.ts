@@ -115,6 +115,7 @@ export const footerLinks = {
   ],
   legal: [
     { label: "Privacy policy", href: "/privacy" },
+    { label: "Refund & cancellation", href: "/refund-cancellation" },
     { label: "Disclaimer", href: "/disclaimer" },
   ],
 };

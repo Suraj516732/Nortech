@@ -7,10 +7,19 @@ import { Icon } from "@/components/ui/Icon";
 import { buttonClasses } from "@/components/ui/Button";
 import { productOptions } from "@/data/products";
 import { HONEYPOT_FIELD, quickQuoteSchema, type QuickQuoteData, type QuickQuoteInput, type QuoteResponse } from "@/lib/quote-schema";
+import { ConsentCheckbox } from "./ConsentCheckbox";
 import { describedBy, Honeypot, Input, Textarea } from "./fields";
 import { Select } from "./Select";
 
-const DEFAULTS: QuickQuoteInput = { variant: "quick", name: "", email: "", product: "femo", message: "", [HONEYPOT_FIELD]: "" };
+const DEFAULTS: QuickQuoteInput = {
+  variant: "quick",
+  name: "",
+  email: "",
+  product: "femo",
+  message: "",
+  consent: false,
+  [HONEYPOT_FIELD]: "",
+};
 
 /** Compact quote form for the scarlet CTA band. White on scarlet only. */
 export function QuickQuoteForm() {
@@ -22,7 +31,11 @@ export function QuickQuoteForm() {
     reset,
     setError,
     formState: { errors, isSubmitting },
-  } = useForm<QuickQuoteInput, unknown, QuickQuoteData>({ resolver: zodResolver(quickQuoteSchema), defaultValues: DEFAULTS, mode: "onTouched" });
+  } = useForm<QuickQuoteInput, unknown, QuickQuoteData>({
+    resolver: zodResolver(quickQuoteSchema),
+    defaultValues: DEFAULTS,
+    mode: "onTouched",
+  });
 
   const onSubmit = async (data: QuickQuoteData) => {
     setResult(null);
@@ -121,6 +134,14 @@ export function QuickQuoteForm() {
               {errors.message.message}
             </p>
           ) : null}
+        </div>
+        <div className="md:col-span-3">
+          <ConsentCheckbox
+            id={`${uid}-consent`}
+            tone="scarlet"
+            registration={register("consent")}
+            error={errors.consent?.message}
+          />
         </div>
         <div className="md:col-span-3">
           <button type="submit" disabled={isSubmitting} className={buttonClasses("white", "lg", "w-full md:w-auto")}>

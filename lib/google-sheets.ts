@@ -16,11 +16,13 @@ type SheetPayload = {
   quantity: string;
   packing: string;
   message: string;
+  consent: string;
 };
 
 function toPayload(data: QuoteData | QuickQuoteData, secret: string): SheetPayload {
   const productName = getProductByKey(data.product)?.name ?? "Other / not sure";
   const timestamp = new Date().toISOString();
+  const consent = data.consent ? "Yes" : "No";
 
   if (data.variant === "quick") {
     return {
@@ -38,6 +40,7 @@ function toPayload(data: QuoteData | QuickQuoteData, secret: string): SheetPaylo
       quantity: "",
       packing: "",
       message: data.message || "",
+      consent,
     };
   }
 
@@ -56,6 +59,7 @@ function toPayload(data: QuoteData | QuickQuoteData, secret: string): SheetPaylo
     quantity: data.quantity ? `${data.quantity} ${data.unit}` : "",
     packing: data.packing || "",
     message: data.message || "",
+    consent,
   };
 }
 

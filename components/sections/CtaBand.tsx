@@ -18,28 +18,34 @@ export function CtaBand({ withForm = true, lead = "Tell us the product, grade an
     <section
       id={withForm ? "quote-band" : undefined}
       aria-labelledby="cta-title"
-      className="on-scarlet relative isolate overflow-hidden bg-scarlet text-white"
+      className="on-scarlet relative isolate overflow-x-hidden bg-scarlet text-white"
       style={{ backgroundColor: "#A21A1A" }}
     >
       {/* Keep pattern quiet — higher opacity washes #A21A1A toward pink. */}
       <BrandPattern tone="light" opacity={0.025} className="-z-20" />
-      <div className="pointer-events-none absolute top-1/2 -right-[14%] -z-10 hidden w-[620px] -translate-y-1/2 md:block lg:right-[-4%] xl:right-[2%]">
-        <Parallax distance={50}>
+
+      {/* Smaller brand N behind the worker */}
+      <div className="pointer-events-none absolute top-1/2 -right-[8%] z-0 hidden w-[420px] -translate-y-[42%] md:block lg:right-[-2%] lg:w-[460px] xl:right-[4%] xl:w-[500px]">
+        <Parallax distance={40}>
           <BrandElement className="w-full" colorClass="text-white" style={{ opacity: 0.95 }} />
         </Parallax>
       </div>
-      <div className="pointer-events-none absolute right-[6%] bottom-0 -z-10 hidden w-[300px] lg:block xl:right-[12%] xl:w-[340px]">
+
+      {/* User cutout — larger, shifted down to meet the footer */}
+      <div className="pointer-events-none absolute right-0 bottom-0 z-[1] hidden w-[360px] translate-y-5 lg:block xl:right-[4%] xl:w-[440px] xl:translate-y-6">
         <Image
-          src="/images/brand/worker-red.webp"
+          src="/images/brand/worker-mould.png"
           alt=""
-          width={387}
-          height={635}
-          sizes="340px"
-          className="h-auto w-full"
+          width={703}
+          height={945}
+          sizes="440px"
+          className="block h-auto w-full origin-bottom object-contain object-bottom"
+          priority
+          unoptimized
         />
       </div>
 
-      <div className="container-x py-20 md:py-28 lg:py-32">
+      <div className="container-x relative z-[2] py-20 md:py-28 lg:py-32">
         <div className="max-w-[720px] md:max-w-[56%] lg:max-w-[640px]">
           <Reveal>
             <p className="eyebrow text-white">Request a quote</p>

@@ -39,14 +39,14 @@ function Step({ index, last, onHover }: StepProps) {
         {/* Rail: decorative */}
         <div aria-hidden="true" className="relative">
           <span
-            className={`relative z-[1] grid size-10 place-items-center rounded-[12px] border transition-[background-color,border-color,box-shadow] duration-500 ease-precise group-hover:ring-2 group-hover:ring-scarlet group-hover:ring-offset-2 group-hover:ring-offset-charcoal sm:size-12 ${
-              on ? "border-scarlet bg-scarlet" : "border-white/25 bg-charcoal"
+            className={`relative z-[1] grid size-10 place-items-center rounded-[12px] border transition-[background-color,border-color,box-shadow] duration-500 ease-precise group-hover:ring-2 group-hover:ring-scarlet group-hover:ring-offset-2 group-hover:ring-offset-tint sm:size-12 ${
+              on ? "border-scarlet bg-scarlet text-white" : "border-charcoal/20 bg-white text-charcoal"
             }`}
           >
-            <Icon name={check.icon} className="size-5 text-white sm:size-6" strokeWidth={1.5} />
+            <Icon name={check.icon} className="size-5 sm:size-6" strokeWidth={1.5} />
           </span>
           {!last ? (
-            <span className="absolute top-10 bottom-0 left-5 w-0.5 -translate-x-1/2 bg-white/15 sm:top-12 sm:left-6">
+            <span className="absolute top-10 bottom-0 left-5 w-0.5 -translate-x-1/2 bg-charcoal/12 sm:top-12 sm:left-6">
               <motion.span
                 className="absolute inset-0 origin-top bg-scarlet"
                 style={{ scaleY: reduce ? 1 : scrollYProgress }}
@@ -56,10 +56,10 @@ function Step({ index, last, onHover }: StepProps) {
         </div>
 
         <div className={last ? "" : "pb-8"}>
-          <p className="text-[13px] leading-none font-semibold tracking-[0.14em] text-white/65 uppercase">
+          <p className="text-[13px] leading-none font-semibold tracking-[0.14em] text-charcoal/50 uppercase">
             Check {String(index + 1).padStart(2, "0")}
           </p>
-          <h3 className="mt-3 font-display text-[20px] leading-snug font-medium text-white transition-transform duration-300 ease-precise group-hover:translate-x-1 sm:text-[24px]">
+          <h3 className="mt-3 font-display text-[20px] leading-snug font-medium text-charcoal transition-transform duration-300 ease-precise group-hover:translate-x-1 sm:text-[24px]">
             {check.title}
           </h3>
         </div>

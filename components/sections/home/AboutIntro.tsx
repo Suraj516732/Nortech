@@ -32,45 +32,58 @@ export function AboutIntro() {
               <p className="eyebrow text-charcoal/70">About NORTECH</p>
             </Reveal>
             <Reveal index={1}>
-              <h2 id="about-title" className="mt-5 text-h2 font-bold lg:text-[length:clamp(36px,3.6vw,56px)]!">
+              <h2 id="about-title" className="mt-4 text-h2 font-bold sm:mt-5">
                 Noble ferro alloys,
                 <br />
                 made in Kanpur
-                <span className="mt-3 block text-[1.7em] leading-[1] tracking-[-0.02em] text-scarlet">
+                <span className="mt-2 block text-[1.28em] leading-[1.02] tracking-[-0.02em] text-scarlet sm:mt-3 sm:text-[1.7em] sm:leading-[1]">
                   since {site.foundedYear}.
                 </span>
               </h2>
             </Reveal>
             <Reveal index={2}>
-              <p className="mt-7 max-w-[46ch] text-[18px] leading-[1.6] text-charcoal/80 sm:text-[20px]">
+              <p className="mt-5 max-w-[46ch] text-[16px] leading-[1.55] text-charcoal/80 sm:mt-7 sm:text-[18px] sm:leading-[1.6] md:text-[20px]">
                 Part of the {site.parentGroup}. Noble ferro alloys for steel, iron, automotive and engineering — made in Kanpur, shipped worldwide.
               </p>
             </Reveal>
 
             <Reveal index={3}>
-              <dl className="mt-10 grid grid-cols-3 gap-y-6">
+              {/* Mobile: stacked rows so values don’t crush. sm+: original 3-column strip. */}
+              <dl className="mt-8 grid grid-cols-1 gap-0 border-y border-charcoal/12 sm:mt-10 sm:grid-cols-3 sm:gap-y-6 sm:border-0">
                 {facts.map((fact, i) => (
                   <div
                     key={fact.label}
-                    className={`flex flex-col gap-3 ${i === 0 ? "pr-2 sm:pr-5" : "border-l border-charcoal/12 px-2.5 sm:px-5"}`}
+                    className={`flex items-center gap-3.5 py-3.5 sm:flex-col sm:items-start sm:gap-3 sm:py-0 ${
+                      i === 0
+                        ? "sm:pr-5"
+                        : "border-t border-charcoal/10 sm:border-t-0 sm:border-l sm:border-charcoal/12 sm:px-5"
+                    }`}
                   >
-                    <Icon name={fact.icon} className="size-6 text-scarlet" strokeWidth={1.6} aria-hidden="true" />
-                    <dt className="text-[11px] leading-none font-semibold tracking-[0.1em] whitespace-nowrap text-charcoal/60 uppercase sm:text-[12px]">
-                      {fact.label}
-                    </dt>
-                    <dd className="font-display text-[16px] leading-snug font-semibold text-charcoal sm:text-[18px]">{fact.value}</dd>
+                    <Icon name={fact.icon} className="size-5 shrink-0 text-scarlet sm:size-6" strokeWidth={1.6} aria-hidden="true" />
+                    <div className="min-w-0">
+                      <dt className="text-[11px] leading-none font-semibold tracking-[0.1em] text-charcoal/60 uppercase sm:text-[12px]">
+                        {fact.label}
+                      </dt>
+                      <dd className="mt-1.5 font-display text-[15px] leading-snug font-semibold text-charcoal sm:mt-0 sm:text-[18px]">
+                        {fact.value}
+                      </dd>
+                    </div>
                   </div>
                 ))}
               </dl>
             </Reveal>
 
-            <Reveal index={4} className="mt-10 flex flex-wrap gap-4">
-              <ButtonLink href="/about" size="lg" className="h-[52px]! px-7">
+            <Reveal index={4} className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
+              <ButtonLink href="/about" size="lg" className="h-12! w-full px-7 sm:h-[52px]! sm:w-auto">
                 More about NORTECH
               </ButtonLink>
               <Link
                 href="/why-us"
-                className={buttonClasses("outlineDark", "lg", "h-[52px]! border-charcoal/25! px-7 hover:border-charcoal!")}
+                className={buttonClasses(
+                  "outlineDark",
+                  "lg",
+                  "h-12! w-full justify-center border-charcoal/25! px-7 hover:border-charcoal! sm:h-[52px]! sm:w-auto",
+                )}
               >
                 Why buyers choose us
               </Link>
@@ -79,7 +92,7 @@ export function AboutIntro() {
 
           <div className="col-span-12 lg:col-span-6">
             <Reveal index={1} className="relative">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-charcoal [clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)] lg:aspect-[6/5]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-charcoal lg:aspect-[6/5] lg:[clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)]">
                 <Image
                   src="/images/about/foundry.jpg"
                   alt="Foundry worker pouring molten metal into moulds at the NORTECH plant"
@@ -92,30 +105,37 @@ export function AboutIntro() {
           </div>
         </div>
 
-        {/* Mission and vision: full-width row under the split, so the text does not stack on the left */}
-        <Reveal index={5} className="mt-20 grid gap-10 border-t border-charcoal/12 pt-12 md:grid-cols-2 md:gap-x-16 lg:mt-28">
+        {/* Mission and vision: side-by-side (including mobile), full width under the split */}
+        <Reveal index={5} className="mt-14 grid grid-cols-2 gap-x-5 border-t border-charcoal/12 pt-10 sm:mt-20 sm:gap-x-10 sm:pt-12 md:gap-x-16 lg:mt-28">
           {statements.map((item, i) => (
-            <div key={item.label} className={i === 1 ? "md:border-l md:border-charcoal/12 md:pl-16" : ""}>
-              <h3 className="text-[12px] leading-none font-semibold tracking-[0.14em] text-scarlet uppercase">{item.label}</h3>
-              <span aria-hidden="true" className="mt-3 block h-0.5 w-6 bg-scarlet" />
-              <p className="mt-5 max-w-[52ch] text-[17px] leading-[1.65] text-charcoal/75">{item.text}</p>
+            <div key={item.label} className={i === 1 ? "border-l border-charcoal/12 pl-5 sm:pl-10 md:pl-16" : "pr-1"}>
+              <h3 className="text-[11px] leading-none font-semibold tracking-[0.14em] text-scarlet uppercase sm:text-[12px]">
+                {item.label}
+              </h3>
+              <span aria-hidden="true" className="mt-2.5 block h-0.5 w-5 bg-scarlet sm:mt-3 sm:w-6" />
+              <p className="mt-3.5 max-w-[52ch] text-[14px] leading-[1.55] text-charcoal/75 sm:mt-5 sm:text-[17px] sm:leading-[1.65]">
+                {item.text}
+              </p>
             </div>
           ))}
         </Reveal>
 
         {/* Certifications: plain row of seals under the About text */}
-        <Reveal index={6} className="mt-14 border-t border-charcoal/12 pt-12 lg:mt-16">
+        <Reveal index={6} className="mt-10 border-t border-charcoal/12 pt-8 sm:mt-14 sm:pt-12 lg:mt-16">
           <ul
             aria-label="Certifications"
-            className="mx-auto flex w-fit flex-col gap-8 sm:grid sm:w-full sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-charcoal/12 lg:flex lg:flex-row lg:justify-center"
+            className="grid w-full grid-cols-3 divide-x divide-charcoal/12 lg:flex lg:flex-row lg:justify-center lg:divide-x-0"
           >
             {certifications.map((cert) => (
-              <li key={cert.standard} className="flex items-center gap-4 sm:flex-col sm:gap-3 sm:px-3 sm:text-center lg:flex-row lg:gap-4 lg:px-7 lg:text-left xl:px-14">
+              <li
+                key={cert.standard}
+                className="flex flex-col items-center gap-2 px-1.5 text-center sm:gap-3 sm:px-3 lg:flex-row lg:gap-4 lg:px-7 lg:text-left xl:px-14"
+              >
                 <span className="text-charcoal">
-                  <IsoSeal className="size-[68px] lg:size-[76px]" />
+                  <IsoSeal className="size-11 sm:size-[68px] lg:size-[76px]" />
                 </span>
                 <span>
-                  <span className="block font-display text-[20px] leading-tight font-semibold whitespace-nowrap text-charcoal">
+                  <span className="block font-display text-[12px] leading-tight font-semibold text-charcoal sm:text-[18px] sm:whitespace-nowrap lg:text-[20px]">
                     {cert.standard}
                     <span className="font-medium text-charcoal/55">:{cert.year}</span>
                   </span>

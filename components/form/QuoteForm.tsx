@@ -116,14 +116,14 @@ export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: 
           <span aria-hidden="true" className="text-[15px] font-semibold">
             I would like
           </span>
-          <div className="inline-grid grid-cols-2 rounded-control border border-charcoal/20 p-1">
+          <div className="inline-grid w-full max-w-sm grid-cols-2 rounded-control border border-charcoal/20 p-1 sm:w-auto">
             {[
               { value: "quote", label: "A quote" },
               { value: "datasheet", label: "A datasheet" },
             ].map((option) => (
               <label
                 key={option.value}
-                className={`cursor-pointer rounded-[7px] px-5 py-2.5 text-center text-[15px] font-semibold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-scarlet ${
+                className={`cursor-pointer rounded-[7px] px-4 py-2.5 text-center text-[14px] font-semibold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-scarlet sm:px-5 sm:text-[15px] ${
                   intent === option.value ? "bg-charcoal text-white" : "text-charcoal hover:bg-tint"
                 }`}
               >
@@ -237,7 +237,7 @@ export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: 
           hint={`Minimum order ${MOQ_KG} kg`}
           error={errors.quantity?.message}
         >
-          <div className="grid grid-cols-[1fr_7.5rem] gap-2">
+          <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-[1fr_minmax(5.5rem,7.5rem)]">
             <Input
               id={id("quantity")}
               inputMode="decimal"

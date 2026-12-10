@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { BrandElement } from "@/components/brand/BrandElement";
 import { certifications } from "@/data/certifications";
@@ -51,37 +51,48 @@ type MediaProps = { activeStep: number | null };
 export function QualityMedia({ activeStep }: MediaProps) {
   const boxRef = useRef<HTMLDivElement>(null);
   const reduce = Boolean(useReducedMotion());
+  const [desktopMotion, setDesktopMotion] = useState(false);
   const shown = useInView(boxRef, { once: true, margin: "0px 0px -12% 0px" });
   const { scrollYProgress } = useScroll({ target: boxRef, offset: ["start end", "end start"] });
   const photoY = useTransform(scrollYProgress, [0, 1], [8, -8]);
 
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const sync = () => setDesktopMotion(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
   const hidden = "inset(0% 0% 100% 0% round 16px)";
   const visible = "inset(0% 0% 0% 0% round 16px)";
-  const go = shown || reduce;
+  const go = shown || reduce || !desktopMotion;
+  const parallax = desktopMotion && !reduce;
 
   return (
-    <div ref={boxRef} className="relative w-full">
+    <div ref={boxRef} className="relative w-full min-w-0">
       {/* Corner bracket peeking out from behind the photo's top-right (mirrored so the corner points up-right) */}
       <BrandElement
         outline
         colorClass="text-scarlet"
-        className="pointer-events-none absolute -top-3 -right-3 z-0 w-[44%] -scale-x-100 [&>path]:fill-none [&>path]:[stroke-opacity:0.6] sm:-top-6 sm:-right-6"
+        className="pointer-events-none absolute -top-3 -right-3 z-0 hidden w-[44%] -scale-x-100 [&>path]:fill-none [&>path]:[stroke-opacity:0.6] sm:block sm:-top-6 sm:-right-6"
       />
 
-      <motion.div className="relative z-[1]" style={reduce ? undefined : { y: photoY }}>
+      <motion.div className="relative z-[1] min-w-0" style={parallax ? { y: photoY } : undefined}>
         <motion.div
-          initial={{ clipPath: reduce ? visible : hidden }}
+          initial={{ clipPath: reduce || !desktopMotion ? visible : hidden }}
           animate={{ clipPath: go ? visible : hidden }}
-          transition={{ duration: reduce ? 0 : 0.7, ease: EASE }}
+          transition={{ duration: reduce || !desktopMotion ? 0 : 0.7, ease: EASE }}
         >
           <div className="relative aspect-[4/5.6] w-full overflow-hidden rounded-[16px] bg-charcoal sm:aspect-[4/5]">
             <Image
-              src="/images/about/quality-check.jpg"
+              src="/images/about/quality-check-dispatch.jpg"
               alt="Indian quality inspector checking dispatch records on a clipboard beside ferroalloy bags at the plant"
               fill
               sizes="(min-width: 1024px) 45vw, 100vw"
               className="object-cover [filter:saturate(0.92)_contrast(1.05)]"
-              style={{ objectPosition: "38% 28%" }}
+              style={{ objectPosition: "40% 25%" }}
+              unoptimized
             />
             {/* Bottom charcoal gradient, then a faint scarlet wash from the bottom-left corner */}
             <span
@@ -135,20 +146,20 @@ export function QualityMedia({ activeStep }: MediaProps) {
         {/* ISO panel: glass card, always inside the photo bounds */}
         <motion.div
           className="absolute inset-x-4 bottom-4 z-[3] rounded-[14px] border border-white/15 bg-charcoal/70 p-4 backdrop-blur-[14px] sm:inset-x-6 sm:bottom-6 sm:p-5"
-          initial={{ opacity: reduce ? 1 : 0, y: reduce ? 0 : 24 }}
-          animate={go ? { opacity: 1, y: 0 } : undefined}
-          transition={{ duration: 0.6, ease: EASE, delay: reduce ? 0 : 0.4 }}
+          initial={parallax ? { opacity: 0, y: 24 } : false}
+          animate={parallax ? (go ? { opacity: 1, y: 0 } : undefined) : undefined}
+          transition={{ duration: 0.6, ease: EASE, delay: 0.4 }}
         >
-          <ul className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+          <ul className="grid gap-3 md:grid-cols-3 md:gap-4">
             {certifications.map((cert, i) => {
               const CertIcon = certIcons[i];
               return (
                 <motion.li
                   key={cert.standard}
                   className="flex items-center gap-3 sm:flex-col sm:items-start sm:gap-2.5"
-                  initial={{ opacity: reduce ? 1 : 0, y: reduce ? 0 : 8 }}
-                  animate={go ? { opacity: 1, y: 0 } : undefined}
-                  transition={{ duration: 0.45, ease: EASE, delay: reduce ? 0 : 0.55 + i * 0.08 }}
+                  initial={parallax ? { opacity: 0, y: 8 } : false}
+                  animate={parallax ? (go ? { opacity: 1, y: 0 } : undefined) : undefined}
+                  transition={{ duration: 0.45, ease: EASE, delay: 0.55 + i * 0.08 }}
                 >
                   <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-scarlet text-white">
                     <CertIcon className="size-5" />

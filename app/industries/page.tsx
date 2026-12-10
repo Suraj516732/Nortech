@@ -41,15 +41,22 @@ export default function IndustriesPage() {
               aria-labelledby={`${industry.id}-title`}
               className={`scroll-mt-28 py-16 md:py-24 ${i > 0 ? "border-t border-charcoal/10" : "pt-24 md:pt-32"}`}
             >
-              <div className="container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-                <Reveal className={reversed ? "lg:order-2" : ""}>
-                  <div className="photo-overlay relative aspect-[16/11] overflow-hidden rounded-card bg-charcoal">
+              <div className="container-x grid items-center gap-10 md:grid-cols-2 md:gap-12 lg:gap-20">
+                <Reveal className={reversed ? "md:order-2" : "md:order-1"}>
+                  <div className="photo-overlay relative aspect-[4/3] overflow-hidden rounded-card bg-charcoal sm:aspect-[16/11]">
                     {industry.image ? (
-                      <Image src={industry.image} alt={industry.imageAlt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+                      <Image
+                        src={industry.image}
+                        alt={industry.imageAlt}
+                        fill
+                        sizes="(min-width: 768px) 45vw, 100vw"
+                        className="object-cover"
+                        style={industry.imagePosition ? { objectPosition: industry.imagePosition } : undefined}
+                      />
                     ) : null}
                   </div>
                 </Reveal>
-                <div>
+                <div className={reversed ? "md:order-1" : "md:order-2"}>
                   <Reveal>
                     <span className="grid size-16 place-items-center rounded-tile bg-scarlet text-white">
                       <Icon name={industry.id} className="size-9" strokeWidth={1.3} />

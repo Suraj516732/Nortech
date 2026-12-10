@@ -2,6 +2,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { TextLink } from "@/components/ui/Button";
 import { BlogCard } from "@/components/sections/BlogCard";
+import { BlogMobileStrip } from "@/components/sections/home/BlogMobileStrip";
 import { getPosts } from "@/lib/blog";
 
 export async function BlogSection() {
@@ -14,7 +15,7 @@ export async function BlogSection() {
   return (
     <section aria-labelledby="blog-title" className="on-light section-y bg-tint">
       <div className="container-x">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-6 sm:gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             id="blog-title"
             eyebrow="Insights"
@@ -25,8 +26,13 @@ export async function BlogSection() {
             <TextLink href="/blog">All articles</TextLink>
           </Reveal>
         </div>
+      </div>
 
-        <div className="mt-14 grid gap-6">
+      <BlogMobileStrip posts={latest} />
+
+      {/* Desktop / tablet: featured lead + supporting grid */}
+      <div className="container-x mt-14 hidden md:block">
+        <div className="grid gap-6">
           <Reveal>
             <BlogCard post={lead} featured priority />
           </Reveal>

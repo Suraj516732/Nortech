@@ -60,7 +60,7 @@ export function QuickQuoteForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="relative" aria-label="Quick quote request">
-      <div className="grid gap-3 md:grid-cols-[1fr_1.2fr_1fr] md:items-start">
+      <div className="grid gap-2 sm:gap-3 md:grid-cols-[1fr_1.2fr_1fr] md:items-start">
         <div>
           <label htmlFor={`${uid}-name`} className="sr-only">
             Full name
@@ -124,7 +124,7 @@ export function QuickQuoteForm() {
             tone="scarlet"
             rows={3}
             placeholder="Message (optional): size range, destination port, delivery schedule…"
-            className="min-h-[96px]"
+            className="min-h-[72px] sm:min-h-[96px]"
             invalid={!!errors.message}
             aria-describedby={describedBy(`${uid}-message`, undefined, errors.message?.message)}
             {...register("message")}
@@ -144,7 +144,11 @@ export function QuickQuoteForm() {
           />
         </div>
         <div className="md:col-span-3">
-          <button type="submit" disabled={isSubmitting} className={buttonClasses("white", "lg", "w-full md:w-auto")}>
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className={buttonClasses("white", "lg", "h-12! w-full text-[15px] sm:h-14! sm:text-base md:w-auto")}
+          >
             <span>{isSubmitting ? "Sending…" : "Request a Quote"}</span>
             <Icon name="arrow-right" className="size-[18px] transition-transform duration-300 group-hover/btn:translate-x-1" strokeWidth={1.8} />
           </button>

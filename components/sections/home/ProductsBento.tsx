@@ -27,7 +27,7 @@ function FeatureTile({ product }: { product: Product }) {
   return (
     <Link
       href={productHref(product)}
-      className="group relative isolate flex h-full min-h-[520px] flex-col justify-end overflow-hidden rounded-card bg-tint lg:min-h-[700px]"
+      className="group relative isolate flex h-full min-h-[380px] flex-col justify-end overflow-hidden rounded-card bg-tint sm:min-h-[460px] lg:min-h-[700px]"
     >
       <Image
         src="/images/products/packaging-range.jpg"
@@ -54,14 +54,14 @@ function SideTile({ product }: { product: Product }) {
   return (
     <Link
       href={productHref(product)}
-      className="group relative isolate grid h-full min-h-[320px] grid-cols-[1fr_auto] overflow-hidden rounded-card border border-white/10 bg-white/[0.04] transition-colors duration-500 hover:border-white/25 lg:flex lg:min-h-[640px] lg:flex-col"
+      className="group relative isolate flex h-full min-h-[300px] flex-col overflow-hidden rounded-card border border-white/10 bg-white/[0.04] transition-colors duration-500 hover:border-white/25 sm:min-h-[280px] sm:grid sm:grid-cols-[1fr_auto] lg:flex lg:min-h-[640px] lg:flex-col"
     >
       <TileArrow />
-      <div className="p-7 pr-20 md:p-9 md:pr-20 lg:p-8 lg:pr-20 xl:p-9 xl:pr-20">
+      <div className="min-w-0 p-6 pr-16 sm:p-7 sm:pr-20 md:p-9 md:pr-20 lg:p-8 lg:pr-20 xl:p-9 xl:pr-20">
         <p className="eyebrow text-white/80">{product.audience}</p>
         <h3 className="mt-4 text-h4 font-bold text-white md:text-[28px] md:leading-tight">{product.name}</h3>
       </div>
-      <div className="relative flex w-[38vw] max-w-[220px] items-end justify-center pr-4 sm:w-[200px] lg:mt-auto lg:w-full lg:max-w-none lg:pr-0">
+      <div className="relative mt-auto flex w-full max-w-none items-end justify-center sm:w-[38vw] sm:max-w-[220px] sm:pr-4 md:w-[200px] lg:mt-auto lg:w-full lg:max-w-none lg:pr-0">
         <div className="absolute right-0 bottom-0 h-2/3 w-full bg-gradient-to-t from-scarlet/25 to-transparent" aria-hidden="true" />
         <Image
           src={product.image.bag}

@@ -1,33 +1,47 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 type RevealProps = {
   children: React.ReactNode;
-  /** Position in a staggered group; each step adds 100ms. */
+  /** Position in a staggered group; each step adds delay. */
   index?: number;
   delay?: number;
   className?: string;
   as?: "div" | "li" | "article" | "section" | "header";
-  /** Entrance style. Default rise; scale adds a soft zoom. */
+  /** Entrance style. Default rise; scale adds a soft zoom. Mobile never animates. */
   variant?: "up" | "scale" | "fade";
 };
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const INITIAL = {
-  up: { opacity: 0, y: 28 },
-  scale: { opacity: 0, y: 20, scale: 0.96 },
+const INITIAL_DESKTOP = {
+  up: { opacity: 0, y: 20 },
+  scale: { opacity: 0, y: 14, scale: 0.98 },
   fade: { opacity: 0 },
 } as const;
 
-const VISIBLE = {
+const VISIBLE_DESKTOP = {
   up: { opacity: 1, y: 0 },
   scale: { opacity: 1, y: 0, scale: 1 },
   fade: { opacity: 1 },
 } as const;
 
-/** Fade + rise on first entry. Reduced motion is handled globally by MotionConfig. */
+const tags = {
+  div: "div",
+  li: "li",
+  article: "article",
+  section: "section",
+  header: "header",
+} as const;
+
+/**
+ * Desktop: fade + rise once in view.
+ * Mobile / reduced-motion: static markup — Lenis + whileInView left blocks at
+ * opacity 0 (ghost gaps, clipped Quality steps). No transform, no fade.
+ * FAQ keeps its own isolated scrub in FaqExplorer.
+ */
 export function Reveal({
   children,
   index = 0,
@@ -36,15 +50,41 @@ export function Reveal({
   as = "div",
   variant = "up",
 }: RevealProps) {
+  const reduce = Boolean(useReducedMotion());
+  // Assume mobile until proven otherwise so first paint is never opacity 0.
+  const [allowMotion, setAllowMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const sync = () => setAllowMotion(mq.matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    sync();
+    mq.addEventListener("change", sync);
+    const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    reduceMq.addEventListener("change", sync);
+    return () => {
+      mq.removeEventListener("change", sync);
+      reduceMq.removeEventListener("change", sync);
+    };
+  }, []);
+
+  if (reduce || !allowMotion) {
+    const Tag = tags[as];
+    return (
+      <Tag data-reveal="" className={className}>
+        {children}
+      </Tag>
+    );
+  }
+
   const Component = motion[as];
   return (
     <Component
       data-reveal=""
       className={className}
-      initial={INITIAL[variant]}
-      whileInView={VISIBLE[variant]}
-      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-      transition={{ duration: 0.75, ease: EASE, delay: delay + index * 0.1 }}
+      initial={INITIAL_DESKTOP[variant]}
+      whileInView={VISIBLE_DESKTOP[variant]}
+      viewport={{ once: true, amount: 0.2, margin: "0px 0px -6% 0px" }}
+      transition={{ duration: 0.55, ease: EASE, delay: delay + index * 0.08 }}
     >
       {children}
     </Component>

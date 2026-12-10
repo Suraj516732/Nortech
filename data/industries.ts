@@ -58,7 +58,7 @@ export const industries: Industry[] = [
     products: [fesimg, normesh],
     image: foundriesImage,
     imageAlt: "Foundry worker pouring molten metal from a ladle into a mould",
-    imagePosition: "42% 48%",
+    imagePosition: "45% 28%",
     href: "/industries#foundries",
   },
   {

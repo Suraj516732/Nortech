@@ -25,7 +25,7 @@ export function SectionHeading({ eyebrow, title, lead, tone = "light", id, class
       </Reveal>
       {lead ? (
         <Reveal index={2}>
-          <p className={`mt-6 max-w-[62ch] text-lead ${tone === "light" ? "text-charcoal/75" : "text-white/75"}`}>{lead}</p>
+          <p className={`mt-4 max-w-[62ch] text-lead sm:mt-6 ${tone === "light" ? "text-charcoal/75" : "text-white/75"}`}>{lead}</p>
         </Reveal>
       ) : null}
     </div>

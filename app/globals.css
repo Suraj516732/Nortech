@@ -23,17 +23,18 @@
   --font-sans: var(--font-manrope), "Arial", sans-serif;
 
   /* Type scale from the guideline hierarchy (Display 96 / H2 60 / H3 37.5 / Lead 23.5 / Body 14.5pt). */
-  --text-display: clamp(44px, 7vw, 96px);
+  --text-display: clamp(36px, 8vw, 96px);
   --text-display--line-height: 1.02;
   --text-display--letter-spacing: -0.02em;
-  --text-h2: clamp(34px, 4.5vw, 60px);
+  /* One shared H2 scale sitewide — slightly smaller on mobile, 56px cap on desktop. */
+  --text-h2: clamp(26px, 4.2vw, 56px);
   --text-h2--line-height: 1.06;
   --text-h2--letter-spacing: -0.015em;
   --text-h3: clamp(26px, 3vw, 37.5px);
   --text-h3--line-height: 1.15;
   --text-h4: clamp(20px, 1.6vw, 24px);
   --text-h4--line-height: 1.25;
-  --text-lead: clamp(20px, 1.7vw, 23.5px);
+  --text-lead: clamp(17px, 1.7vw, 23.5px);
   --text-lead--line-height: 1.5;
   --text-body: clamp(16px, 1.15vw, 18px);
   --text-body--line-height: 1.65;
@@ -52,7 +53,7 @@
 
   --breakpoint-3xl: 120rem;
 
-  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
   --animate-ember: ember 9s linear infinite;
   --animate-fade-in: fade-in 0.4s var(--ease-precise) both;
 
@@ -77,6 +78,7 @@
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 104px;
     background: var(--color-white);
+    overflow-x: clip;
   }
   body {
     font-family: var(--font-sans);
@@ -87,6 +89,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
@@ -130,7 +133,7 @@
   }
 
   .section-y {
-    padding-block: clamp(80px, 10vw, 152px);
+    padding-block: clamp(64px, 9vw, 152px);
   }
 
   /* Brand pattern (page 28): masked so it can take any brand colour via background-color. */
@@ -247,6 +250,30 @@
   .pause-on-hover:hover .animate-marquee,
   .pause-on-hover:focus-within .animate-marquee {
     animation-play-state: paused;
+  }
+  @media (max-width: 767px) {
+    .animate-marquee {
+      animation-duration: var(--marquee-duration-sm, var(--marquee-duration, 40s));
+    }
+  }
+}
+
+/* Mobile: clip sideways overflow. Reveal is static on mobile (no opacity/transform). */
+@media (max-width: 767px) {
+  #main {
+    overflow-x: clip;
+  }
+  [data-reveal] {
+    max-width: 100%;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

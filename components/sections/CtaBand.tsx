@@ -5,7 +5,7 @@ import { Parallax } from "@/components/brand/Parallax";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { QuickQuoteForm } from "@/components/form/QuickQuoteForm";
-import { quoteHref, site } from "@/data/site";
+import { quoteHref } from "@/data/site";
 
 type CtaBandProps = {
   withForm?: boolean;
@@ -24,15 +24,15 @@ export function CtaBand({ withForm = true, lead = "Tell us the product, grade an
       {/* Keep pattern quiet — higher opacity washes #A21A1A toward pink. */}
       <BrandPattern tone="light" opacity={0.025} className="-z-20" />
 
-      {/* Smaller brand N behind the worker */}
-      <div className="pointer-events-none absolute top-1/2 -right-[8%] z-0 hidden w-[420px] -translate-y-[42%] md:block lg:right-[-2%] lg:w-[460px] xl:right-[4%] xl:w-[500px]">
+      {/* Smaller brand N behind the worker — desktop only so tablet form stays clear */}
+      <div className="pointer-events-none absolute top-1/2 -right-[8%] z-0 hidden w-[420px] -translate-y-[42%] lg:block lg:right-[-2%] lg:w-[460px] xl:right-[4%] xl:w-[500px]">
         <Parallax distance={40}>
           <BrandElement className="w-full" colorClass="text-white" style={{ opacity: 0.95 }} />
         </Parallax>
       </div>
 
       {/* User cutout — larger, shifted down to meet the footer */}
-      <div className="pointer-events-none absolute right-0 bottom-0 z-[1] hidden w-[360px] translate-y-5 lg:block xl:right-[4%] xl:w-[440px] xl:translate-y-6">
+      <div className="pointer-events-none absolute right-0 bottom-0 z-[1] hidden w-[360px] translate-y-5 xl:block xl:right-[4%] xl:w-[440px] xl:translate-y-6">
         <Image
           src="/images/brand/worker-mould.png"
           alt=""
@@ -45,21 +45,27 @@ export function CtaBand({ withForm = true, lead = "Tell us the product, grade an
         />
       </div>
 
-      <div className="container-x relative z-[2] py-20 md:py-28 lg:py-32">
-        <div className="max-w-[720px] md:max-w-[56%] lg:max-w-[640px]">
+      <div className="container-x relative z-[2] py-12 sm:py-20 md:py-28 lg:py-32">
+        <div className="max-w-[720px] lg:max-w-[560px] xl:max-w-[640px]">
           <Reveal>
-            <p className="eyebrow text-white">Request a quote</p>
+            <p className="eyebrow text-white/90">Request a quote</p>
           </Reveal>
           <Reveal index={1}>
-            <h2 id="cta-title" className="mt-5 text-h2 font-bold">
-              {site.tagline}
+            {/* All-white on scarlet — charcoal accents muddy the brand red. Break the line for punch. */}
+            <h2 id="cta-title" className="mt-4 text-h2 font-bold text-white sm:mt-5">
+              We Manufacture,
+              <br />
+              <span className="text-white/70">Not Just </span>
+              Supply.
             </h2>
           </Reveal>
           <Reveal index={2}>
-            <p className="mt-6 max-w-[48ch] text-lead text-white/90">{lead}</p>
+            <p className="mt-4 max-w-[48ch] text-[15px] leading-[1.55] text-white/80 sm:mt-6 sm:text-lead sm:text-white/90">
+              {lead}
+            </p>
           </Reveal>
           {!withForm ? (
-            <Reveal index={3} className="mt-10">
+            <Reveal index={3} className="mt-8 sm:mt-10">
               <ButtonLink href={quoteHref} variant="white" size="lg">
                 Request a Quote
               </ButtonLink>
@@ -67,7 +73,7 @@ export function CtaBand({ withForm = true, lead = "Tell us the product, grade an
           ) : null}
         </div>
         {withForm ? (
-          <Reveal index={3} className="mt-10 max-w-[1000px] lg:max-w-[64%]">
+          <Reveal index={3} className="mt-7 w-full max-w-[720px] sm:mt-10 lg:max-w-[640px] xl:max-w-[720px]">
             <QuickQuoteForm />
           </Reveal>
         ) : null}

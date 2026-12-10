@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { glideTo } from "@/lib/glideTo";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import { Logo } from "@/components/brand/Logo";
 import { TopBar } from "@/components/layout/TopBar";
 import { ButtonLink } from "@/components/ui/Button";
@@ -42,6 +43,7 @@ export function Header() {
   const megaId = useId();
   const headerRef = useRef<HTMLElement>(null);
   const [menuTop, setMenuTop] = useState(88);
+  const reduceMotion = useReducedMotion();
 
   // Close menus on navigation (state adjusted during render, not in an effect).
   if (lastPath !== pathname) {
@@ -85,7 +87,7 @@ export function Header() {
         first.focus();
       }
     };
-    const mq = window.matchMedia("(min-width: 80rem)");
+    const mq = window.matchMedia("(min-width: 64rem)");
     const onChange = () => mq.matches && setMenuOpen(false);
     document.addEventListener("keydown", onKey);
     mq.addEventListener("change", onChange);
@@ -137,6 +139,21 @@ export function Header() {
   const solid = scrolled || menuOpen;
   const collapsed = scrolled;
 
+  // Keep drawer top aligned to the header without measuring on the open click (that caused a hitch).
+  useLayoutEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const update = () => setMenuTop(Math.round(el.getBoundingClientRect().bottom));
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    window.addEventListener("resize", update);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [scrolled, menuOpen]);
+
   /** On the home page the logo link is a same-route navigation, which does not scroll; glide back to the hero instead. */
   const onLogoClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (pathname !== "/") return;
@@ -157,7 +174,7 @@ export function Header() {
 
   /** 15-16px SemiBold, 2px scarlet underline that grows from the left. White 90% over the hero, charcoal on white. */
   const navLink =
-    "relative whitespace-nowrap py-3 text-[15px] font-semibold transition-colors duration-300 xl:text-base after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:bg-scarlet after:transition-transform after:duration-300 hover:after:scale-x-100";
+    "relative whitespace-nowrap py-3 text-[14px] font-semibold transition-colors duration-300 xl:text-[15px] 2xl:text-base after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:bg-scarlet after:transition-transform after:duration-300 hover:after:scale-x-100";
   const navTone = (active: boolean) =>
     solid ? (active ? "text-scarlet hover:text-scarlet" : "text-charcoal hover:text-scarlet") : "text-white/90 hover:text-white";
 
@@ -178,17 +195,22 @@ export function Header() {
       ref={headerRef}
     >
       <div className="container-x flex items-center justify-between">
-        <Link href="/" aria-label="NORTECH Ferro Alloys, home" className="py-5 pr-5 xl:pr-6" onClick={onLogoClick}>
-          <span className="flex xl:hidden">
-            <HeaderLogo height={40} overHero={!solid} withDark />
+        <Link
+          href="/"
+          aria-label="NORTECH Ferro Alloys, home"
+          className={`pr-5 xl:pr-6 transition-[padding] duration-300 ease-precise ${scrolled ? "py-3" : "py-5"}`}
+          onClick={onLogoClick}
+        >
+          <span className="flex lg:hidden">
+            <HeaderLogo height={scrolled ? 28 : 32} overHero={!solid} withDark />
           </span>
-          <span className="hidden xl:flex">
-            <HeaderLogo height={44} overHero={!solid} withDark />
+          <span className="hidden lg:flex">
+            <HeaderLogo height={scrolled ? 38 : 44} overHero={!solid} withDark />
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden xl:block">
-          <ul className="flex items-center gap-6 2xl:gap-8">
+        <nav aria-label="Primary" className="hidden lg:block">
+          <ul className="flex items-center gap-4 xl:gap-6 2xl:gap-8">
             {mainNav.map((item) =>
               item.mega ? (
                 <li key={item.href} onMouseEnter={openMegaSoon} onMouseLeave={closeMegaSoon}>
@@ -229,8 +251,14 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <span className="hidden sm:block">
-            <ButtonLink href={quoteHref} className="h-11! px-6" onClick={onQuoteClick}>
+          <span className="hidden min-[420px]:block">
+            <ButtonLink
+              href={quoteHref}
+              className={`px-4 text-[14px] sm:px-6 sm:text-[15px] transition-[height] duration-300 ease-precise ${
+                scrolled ? "h-10!" : "h-11!"
+              }`}
+              onClick={onQuoteClick}
+            >
               Get a Quote
             </ButtonLink>
           </span>
@@ -240,55 +268,83 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            onClick={() => {
-              setMenuTop(Math.round(headerRef.current?.getBoundingClientRect().bottom ?? 88));
-              setMenuOpen((value) => !value);
-            }}
-            className={`grid size-12 place-items-center rounded-control border transition-colors duration-300 xl:hidden ${
-              solid ? "border-charcoal/15 text-charcoal" : "border-white/30 text-white"
-            }`}
+            onClick={() => setMenuOpen((value) => !value)}
+            className={`grid place-items-center rounded-control border transition-[colors,width,height] duration-300 ease-precise lg:hidden ${
+              scrolled ? "size-9" : "size-10"
+            } ${solid ? "border-charcoal/15 text-charcoal" : "border-white/30 text-white"}`}
           >
-            <Icon name={menuOpen ? "close" : "menu"} className="size-6" strokeWidth={1.8} />
+            <Icon name={menuOpen ? "close" : "menu"} className="size-5" strokeWidth={1.8} />
           </button>
         </div>
       </div>
+    </header>
+  );
+
+  const drawerTransition = reduceMotion
+    ? "duration-0"
+    : "duration-[480ms] ease-[cubic-bezier(0.22,1,0.36,1)]";
+
+  // Every page opens with a dark hero, so the top bar + header float over it (out of flow, so nothing shifts when they change state).
+  // Mobile drawer sits outside `transform-gpu` so `position: fixed` + slide stay viewport-true and don't hitch.
+  return (
+    <>
+      <div className="fixed inset-x-0 top-0 z-50 transform-gpu">
+        <div
+          aria-hidden={collapsed}
+          inert={collapsed}
+          className={`overflow-hidden transition-[height] duration-[250ms] ease-precise ${collapsed ? "h-0" : "md:h-9"}`}
+        >
+          <TopBar overlay />
+        </div>
+        {chrome}
+      </div>
+
+      <div
+        role="presentation"
+        aria-hidden="true"
+        onClick={() => closeMenu(false)}
+        className={`fixed inset-x-0 z-[48] bg-charcoal/40 lg:hidden ${drawerTransition} transition-opacity ${
+          menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+        style={{ top: menuTop, height: `calc(100dvh - ${menuTop}px)` }}
+      />
 
       <div
         id="mobile-menu"
         ref={menuRef}
         inert={!menuOpen}
-        // The fixed header wrapper has transform-gpu, which makes it the containing block: `bottom-0` would stop at the header, so the height is explicit.
+        aria-hidden={!menuOpen}
         style={{ top: menuTop, height: `calc(100dvh - ${menuTop}px)` }}
-        className={`fixed inset-x-0 overflow-y-auto border-t border-charcoal/10 bg-white transition-[opacity,transform] duration-300 ease-precise xl:hidden ${
-          menuOpen ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
+        className={`fixed inset-y-0 right-0 z-[49] w-full max-w-full overflow-y-auto border-t border-charcoal/10 bg-white shadow-[-24px_0_48px_-28px_rgb(20_20_20/0.35)] will-change-transform lg:hidden ${drawerTransition} transition-transform ${
+          menuOpen ? "translate-x-0" : "pointer-events-none translate-x-full"
         }`}
         data-lenis-prevent=""
       >
-        <nav aria-label="Mobile" className="container-x flex min-h-full flex-col pt-6 pb-28">
+        <nav aria-label="Mobile" className="container-x flex min-h-full flex-col pt-3 pb-8">
           <ul className="border-t border-charcoal/10">
             {mainNav.map((item) => (
-              <li key={item.href} className="border-b border-charcoal/10">
+              <li key={item.href} className="border-b border-charcoal/[0.08]">
                 <Link
                   href={item.href}
                   onClick={() => closeMenu(false)}
                   aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                  className={`flex items-center justify-between py-4 font-display text-[26px] font-bold ${
-                    isActive(pathname, item.href) ? "text-scarlet" : "text-charcoal"
+                  className={`flex items-center justify-between py-2.5 font-sans text-[15px] font-semibold tracking-[0.01em] ${
+                    isActive(pathname, item.href) ? "text-scarlet" : "text-black"
                   }`}
                 >
                   {item.label}
-                  <Icon name="arrow-right" className="size-5 text-scarlet" />
+                  <Icon name="arrow-right" className="size-3.5 text-scarlet/80" strokeWidth={1.7} />
                 </Link>
                 {item.mega ? (
-                  <ul className="-mt-1 grid gap-1 pb-4">
+                  <ul className="grid gap-0 pb-2 pl-1">
                     {products.map((product) => (
                       <li key={product.key}>
                         <Link
                           href={productHref(product)}
                           onClick={() => closeMenu(false)}
-                          className="flex items-center gap-3 py-1.5 text-charcoal/80"
+                          className="flex items-center gap-2.5 py-1.5 text-[13px] font-normal text-charcoal/85"
                         >
-                          <span className="h-0.5 w-4 bg-scarlet" aria-hidden="true" />
+                          <span className="h-px w-3 bg-scarlet/70" aria-hidden="true" />
                           {product.name}
                         </Link>
                       </li>
@@ -298,10 +354,10 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <div className="mt-8 grid gap-3">
+          <div className="mt-5 grid gap-2.5">
             <ButtonLink
               href={quoteHref}
-              size="lg"
+              className="h-11! w-full"
               onClick={(event) => {
                 closeMenu(false);
                 onQuoteClick(event);
@@ -309,32 +365,18 @@ export function Header() {
             >
               Get a Quote
             </ButtonLink>
-            <a href={site.contact.phoneHref} className="inline-flex items-center gap-3 py-2 font-semibold">
-              <Icon name="phone" className="size-5 text-scarlet" />
+            <a href={site.contact.phoneHref} className="inline-flex items-center gap-2.5 py-1.5 text-[14px] font-medium text-charcoal">
+              <Icon name="phone" className="size-4 text-scarlet" />
               {site.contact.phone}
             </a>
-            <a href={site.contact.emailHref} className="inline-flex items-center gap-3 py-2 font-semibold">
-              <Icon name="mail" className="size-5 text-scarlet" />
+            <a href={site.contact.emailHref} className="inline-flex items-center gap-2.5 py-1.5 text-[14px] font-medium text-charcoal">
+              <Icon name="mail" className="size-4 text-scarlet" />
               {site.contact.email}
             </a>
           </div>
         </nav>
       </div>
-    </header>
-  );
-
-  // Every page opens with a dark hero, so the top bar + header float over it (out of flow, so nothing shifts when they change state).
-  return (
-    <div className="fixed inset-x-0 top-0 z-50 transform-gpu">
-      <div
-        aria-hidden={collapsed}
-        inert={collapsed}
-        className={`overflow-hidden transition-[height] duration-[250ms] ease-precise ${collapsed ? "h-0" : "md:h-9"}`}
-      >
-        <TopBar overlay />
-      </div>
-      {chrome}
-    </div>
+    </>
   );
 }
 

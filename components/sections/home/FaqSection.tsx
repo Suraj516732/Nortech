@@ -37,13 +37,10 @@ export function FaqSection() {
       <div className="container-x">
         <Reveal className="max-w-[720px]">
           <p className="eyebrow text-charcoal/70">FAQ</p>
-          <h2
-            id="faq-title"
-            className="mt-5 font-display text-[clamp(34px,4.2vw,56px)] leading-[1.06] font-bold tracking-[-0.015em] text-charcoal"
-          >
+          <h2 id="faq-title" className="mt-5 text-h2 font-bold text-charcoal">
             Answers before you <span className="text-scarlet">ask.</span>
           </h2>
-          <p className="mt-5 max-w-[48ch] text-[17px] leading-relaxed text-charcoal/75 sm:text-[18px]">
+          <p className="mt-4 max-w-[48ch] text-lead text-charcoal/75 sm:mt-5">
             Ordering, quality, packing and shipping — the questions buyers ask first.
           </p>
         </Reveal>
@@ -52,7 +49,7 @@ export function FaqSection() {
           {/* Left: dark contact card */}
           <div className="lg:col-span-5">
             <Reveal className="h-full">
-              <article className="on-dark relative isolate flex h-full flex-col overflow-hidden rounded-card bg-charcoal p-7 text-white sm:p-8 lg:p-9">
+              <article className="on-dark relative isolate flex h-full flex-col overflow-hidden rounded-card bg-charcoal p-5 text-white sm:p-8 lg:p-9">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute -right-14 -bottom-16 -z-10 h-64 w-80 opacity-40 [mask-image:radial-gradient(closest-side,#000,transparent)]"
@@ -60,55 +57,59 @@ export function FaqSection() {
                   <Image src="/images/products/coal-texture.jpg" alt="" fill sizes="320px" className="object-cover" />
                 </span>
 
-                <span className="grid size-12 place-items-center rounded-tile bg-scarlet text-white">
-                  <Icon name="phone" className="size-6" strokeWidth={1.6} />
+                <span className="grid size-9 place-items-center rounded-tile bg-scarlet text-white sm:size-12">
+                  <Icon name="phone" className="size-[18px] sm:size-6" strokeWidth={1.6} />
                 </span>
-                <h3 className="mt-6 font-display text-[26px] leading-tight font-bold text-white">Still have a question?</h3>
-                <p className="mt-3 max-w-[36ch] text-[16px] leading-relaxed text-white/70">
+                <h3 className="mt-4 font-display text-[22px] leading-tight font-bold text-white sm:mt-6 sm:text-[26px]">
+                  Still have a question?
+                </h3>
+                <p className="mt-2 max-w-[36ch] text-[14px] leading-snug text-white/70 sm:mt-3 sm:text-[16px] sm:leading-relaxed">
                   Talk to our team for product details, quotations or custom requirements.
                 </p>
 
-                <ul className="mt-8 flex flex-1 flex-col gap-3" aria-label="Contact options">
+                <ul className="mt-5 flex flex-col gap-2 sm:mt-8 sm:flex-1 sm:gap-3" aria-label="Contact options">
                   {channels.map((channel) => (
-                    <li key={channel.label} className="flex flex-1">
+                    <li key={channel.label} className="min-w-0">
                       <a
                         href={channel.href}
                         {...(channel.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        className="group/row flex flex-1 items-center gap-4 rounded-tile border border-white/10 bg-white/[0.03] p-4 transition-colors duration-200 hover:bg-white/[0.07] focus-visible:bg-white/[0.07]"
+                        className="group/row flex min-w-0 items-center gap-3 rounded-tile border border-white/10 bg-white/[0.03] p-3 transition-colors duration-200 hover:bg-white/[0.07] focus-visible:bg-white/[0.07] sm:gap-4 sm:p-4"
                       >
-                        <span className="grid size-11 shrink-0 place-items-center rounded-tile bg-white/10">
-                          <Icon name={channel.icon} className="size-5" />
+                        <span className="grid size-9 shrink-0 place-items-center rounded-tile bg-white/10 sm:size-11">
+                          <Icon name={channel.icon} className="size-4 sm:size-5" />
                         </span>
-                        <span className="min-w-0">
-                          <span className="block text-[12px] font-semibold tracking-[0.14em] text-white/60 uppercase">{channel.label}</span>
-                          <span className="block truncate font-semibold">{channel.value}</span>
+                        <span className="min-w-0 flex-1 overflow-hidden">
+                          <span className="block text-[10px] font-semibold tracking-[0.12em] text-white/60 uppercase sm:text-[12px] sm:tracking-[0.14em]">
+                            {channel.label}
+                          </span>
+                          <span className="block truncate text-[13px] font-semibold sm:text-base">{channel.value}</span>
                         </span>
                       </a>
                     </li>
                   ))}
-                  <li className="flex flex-1">
-                    <div className="flex flex-1 items-center gap-4 rounded-tile border border-white/10 bg-white/[0.03] p-4">
-                      <span className="grid size-11 shrink-0 place-items-center rounded-tile bg-white/10">
-                        <Icon name="pin" className="size-5" />
+                  <li className="min-w-0">
+                    <div className="flex min-w-0 items-start gap-3 rounded-tile border border-white/10 bg-white/[0.03] p-3 sm:items-center sm:gap-4 sm:p-4">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-tile bg-white/10 sm:size-11">
+                        <Icon name="pin" className="size-4 sm:size-5" />
                       </span>
-                      <span className="min-w-0">
-                        <span className="block text-[12px] font-semibold tracking-[0.14em] text-white/60 uppercase">Head office</span>
-                        {site.contact.address.lines.map((line) => (
-                          <span key={line} className="block font-semibold">
-                            {line}
-                          </span>
-                        ))}
+                      <span className="min-w-0 flex-1 overflow-hidden">
+                        <span className="block text-[10px] font-semibold tracking-[0.12em] text-white/60 uppercase sm:text-[12px] sm:tracking-[0.14em]">
+                          Head office
+                        </span>
+                        <span className="mt-0.5 block text-[13px] leading-snug font-semibold sm:mt-0 sm:text-base sm:leading-normal">
+                          {site.contact.address.lines.join(", ")}
+                        </span>
                       </span>
                     </div>
                   </li>
                 </ul>
 
-                <ButtonLink href={quoteHref} className="mt-8 w-full">
+                <ButtonLink href={quoteHref} className="mt-5 h-11! w-full text-[14px] sm:mt-8 sm:h-14! sm:text-base">
                   Request a Quote
                 </ButtonLink>
 
-                <p className="mt-auto flex items-center gap-2 pt-7 text-[14px] text-white/60">
-                  <Icon name="clock" className="size-4" />
+                <p className="mt-4 flex items-center gap-2 text-[12px] text-white/60 sm:mt-auto sm:pt-7 sm:text-[14px]">
+                  <Icon name="clock" className="size-3.5 sm:size-4" />
                   Mon – Sat, 10 am – 7 pm
                 </p>
               </article>
@@ -121,9 +122,9 @@ export function FaqSection() {
           </div>
         </div>
 
-        <Reveal className="mt-10 lg:mt-14">
-          <div className="flex flex-col gap-3 rounded-card bg-tint px-6 py-5 sm:flex-row sm:items-center sm:justify-between md:px-8">
-            <p className="font-semibold">Can’t find your answer?</p>
+        <Reveal className="mt-8 sm:mt-10 lg:mt-14">
+          <div className="flex flex-col gap-2 rounded-card bg-tint px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-5 md:px-8">
+            <p className="text-[14px] font-semibold sm:text-base">Can’t find your answer?</p>
             <Link
               href={quoteHref}
               className="group/link inline-flex items-center gap-2 font-semibold text-scarlet underline-offset-4 decoration-2 hover:underline"

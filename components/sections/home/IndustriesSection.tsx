@@ -2,14 +2,12 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { industries } from "@/data/industries";
-import { IndustryCards } from "./IndustryCards";
 import { IndustryPanels } from "./IndustryPanels";
 
 /** Charcoal on purpose: the sections before (Stats) and after (FAQ) are white. */
 export function IndustriesSection() {
   return (
     <section aria-labelledby="industries-title" className="on-dark section-y relative isolate overflow-hidden bg-charcoal text-white">
-
       <div className="container-x">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-x-12">
           <div className="lg:col-span-7">
@@ -40,14 +38,9 @@ export function IndustriesSection() {
           </Reveal>
         </div>
 
-        <Reveal index={3} className="mt-12 md:mt-14">
-          {/* Wrappers carry the breakpoint display so a component's own display class can't win */}
-          <div className="hidden lg:block">
-            <IndustryPanels items={industries} />
-          </div>
-          <div className="lg:hidden">
-            <IndustryCards items={industries} />
-          </div>
+        {/* Same expanding-panel effect on mobile + desktop (tap to activate on touch). */}
+        <Reveal index={3} className="mt-10 md:mt-14">
+          <IndustryPanels items={industries} />
         </Reveal>
       </div>
     </section>

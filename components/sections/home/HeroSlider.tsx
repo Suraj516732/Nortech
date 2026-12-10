@@ -95,7 +95,7 @@ export function HeroSlider() {
     <section
       aria-roledescription="carousel"
       aria-label="NORTECH products"
-      className="on-dark relative isolate flex min-h-[max(640px,min(100svh,880px))] flex-col overflow-hidden bg-charcoal text-white"
+      className="on-dark relative isolate flex min-h-[max(560px,min(100svh,880px))] flex-col overflow-x-clip overflow-y-hidden bg-charcoal text-white sm:min-h-[max(640px,min(100svh,880px))]"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocusCapture={() => setHovered(true)}
@@ -223,11 +223,11 @@ export function HeroSlider() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25, ease: EASE }}
             >
-              <h2 className="font-display text-[clamp(34px,9.6vw,42px)] leading-[1.04] font-bold tracking-[-0.02em] text-white md:text-[clamp(40px,5.2vw,76px)]">
+              <h2 className="text-h2 font-bold text-white md:text-[length:clamp(40px,5.2vw,72px)]">
                 <RevealWords text={slide.headline} />
               </h2>
               <motion.p
-                className="mx-auto mt-5 max-w-[52ch] text-[clamp(17px,1.4vw,20px)] leading-[1.6] text-white/80 md:mt-6"
+                className="mx-auto mt-5 max-w-[52ch] text-[15px] leading-[1.55] text-white/80 md:mt-6 md:text-[clamp(17px,1.4vw,20px)] md:leading-[1.6]"
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: EASE, delay: 0.35 }}

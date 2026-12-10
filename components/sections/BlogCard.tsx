@@ -8,9 +8,50 @@ type BlogCardProps = {
   priority?: boolean;
   /** Home lead story — wide image + copy side by side on desktop. */
   featured?: boolean;
+  /** Compact card for the mobile insights marquee. */
+  compact?: boolean;
 };
 
-export function BlogCard({ post, priority = false, featured = false }: BlogCardProps) {
+export function BlogCard({ post, priority = false, featured = false, compact = false }: BlogCardProps) {
+  if (compact) {
+    return (
+      <article className="group relative flex w-[220px] flex-col overflow-hidden rounded-[14px] bg-white shadow-[0_8px_24px_-16px_rgb(20_20_20/0.35)]">
+        <div className="photo-overlay relative aspect-[16/10] overflow-hidden bg-charcoal">
+          <Image
+            src={post.image}
+            alt={post.imageAlt}
+            fill
+            priority={priority}
+            sizes="220px"
+            className="object-cover transition-transform duration-[1200ms] ease-precise group-hover:scale-[1.05]"
+          />
+          <span className="on-scarlet absolute top-2.5 left-2.5 z-10 bg-scarlet px-2 py-1 text-[10px] font-semibold tracking-[0.1em] text-white uppercase">
+            {post.category}
+          </span>
+        </div>
+        <div className="flex flex-1 flex-col p-3.5">
+          <p className="text-[11px] text-charcoal/60">
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            <span aria-hidden="true"> · </span>
+            {post.readingMinutes} min
+          </p>
+          <h3 className="mt-1.5 font-display text-[15px] leading-snug font-bold">
+            <Link
+              href={`/blog/${post.slug}`}
+              className="after:absolute after:inset-0 transition-colors duration-300 group-hover:text-scarlet"
+            >
+              <span className="line-clamp-2">{post.title}</span>
+            </Link>
+          </h3>
+          <span className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold" aria-hidden="true">
+            Read
+            <Icon name="arrow-right" className="size-3.5 text-scarlet transition-transform duration-300 group-hover:translate-x-1" />
+          </span>
+        </div>
+      </article>
+    );
+  }
+
   if (featured) {
     return (
       <article className="group relative grid overflow-hidden rounded-card bg-white lg:grid-cols-[1.15fr_1fr]">

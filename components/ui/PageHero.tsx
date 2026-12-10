@@ -33,7 +33,7 @@ export function PageHero({ eyebrow, title, lead, image, crumbs, children, aside 
       ) : null}
       {/* Soft top fade so the transparent header and top bar stay readable over any photo */}
       <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-[220px] bg-gradient-to-b from-charcoal/70 to-transparent" />
-      <div className="container-x grid min-h-[min(62svh,640px)] items-end gap-12 pt-[120px] pb-16 md:pt-[160px] md:pb-24 lg:grid-cols-[1.25fr_0.75fr]">
+      <div className="container-x grid min-h-[min(52svh,560px)] items-end gap-10 pt-[108px] pb-12 sm:min-h-[min(58svh,600px)] sm:gap-12 sm:pt-[120px] sm:pb-16 md:min-h-[min(62svh,640px)] md:pt-[160px] md:pb-24 lg:grid-cols-[1.25fr_0.75fr]">
         <div>
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-2 text-sm text-white/70">
@@ -53,10 +53,15 @@ export function PageHero({ eyebrow, title, lead, image, crumbs, children, aside 
               ))}
             </ol>
           </nav>
-          <p className="eyebrow mt-10 text-white/75">{eyebrow}</p>
-          <h1 className="mt-5 max-w-[16ch] text-display font-bold">{title}</h1>
-          {lead ? <p className="mt-7 max-w-[56ch] text-lead text-white/80">{lead}</p> : null}
-          {children ? <div className="mt-10 flex flex-wrap gap-4">{children}</div> : null}
+          <p className="eyebrow mt-8 text-white/75 sm:mt-10">{eyebrow}</p>
+          <h1 className="mt-4 max-w-[16ch] text-display font-bold sm:mt-5">{title}</h1>
+          {lead ? <p className="mt-5 max-w-[56ch] text-lead text-white/80 sm:mt-7">{lead}</p> : null}
+          {children ? <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">{children}</div> : null}
+          {aside ? (
+            <div className="relative mx-auto mt-10 w-full max-w-[260px] scale-90 sm:max-w-[300px] sm:scale-100 lg:hidden">
+              {aside}
+            </div>
+          ) : null}
         </div>
         {aside ? <div className="relative hidden lg:block">{aside}</div> : null}
       </div>

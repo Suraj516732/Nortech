@@ -54,11 +54,11 @@ export function FieldShell({ id, label, required, hint, error, tone = "light", c
 
 export function controlClasses(invalid: boolean, tone: Tone = "light") {
   const base =
-    "block w-full rounded-control border bg-white px-4 text-base text-charcoal placeholder:text-charcoal/45 transition-colors duration-200 focus:outline-2 focus:outline-offset-2";
+    "block w-full rounded-control border bg-white px-3.5 text-[15px] text-charcoal placeholder:text-charcoal/45 transition-colors duration-200 focus:outline-2 focus:outline-offset-2 sm:px-4 sm:text-base";
   if (tone === "scarlet") {
-    return `${base} h-14 border-white/0 focus:outline-white ${invalid ? "outline-2 outline-white" : ""}`;
+    return `${base} h-12 border-white/0 focus:outline-white sm:h-14 ${invalid ? "outline-2 outline-white" : ""}`;
   }
-  return `${base} h-14 focus:border-charcoal focus:outline-scarlet ${invalid ? "border-scarlet" : "border-charcoal/25 hover:border-charcoal/50"}`;
+  return `${base} h-12 focus:border-charcoal focus:outline-scarlet sm:h-14 ${invalid ? "border-scarlet" : "border-charcoal/25 hover:border-charcoal/50"}`;
 }
 
 type InputProps = React.InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean; tone?: Tone };
@@ -79,7 +79,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
     <textarea
       ref={ref}
       aria-invalid={invalid || undefined}
-      className={`${controlClasses(invalid, tone).replace("h-14", "")} min-h-36 resize-y py-3.5 ${className}`}
+      className={`${controlClasses(invalid, tone).replace("h-12", "").replace("sm:h-14", "")} min-h-28 resize-y py-3 sm:min-h-36 sm:py-3.5 ${className}`}
       {...rest}
     />
   );

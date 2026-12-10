@@ -52,14 +52,14 @@ export function IndustryCards({ items }: { items: Industry[] }) {
         {items.map((industry) => (
           <li
             key={industry.id}
-            className="relative isolate flex min-h-[440px] w-[82vw] max-w-[380px] shrink-0 snap-start overflow-hidden rounded-card bg-charcoal md:min-h-[360px] md:w-auto md:max-w-none md:last:col-span-2"
+            className="relative isolate flex min-h-[400px] w-[82vw] max-w-[380px] shrink-0 snap-start overflow-hidden rounded-card bg-charcoal sm:min-h-[420px] md:min-h-[360px] md:w-auto md:max-w-none md:last:col-span-2"
           >
             <IndustryMedia industry={industry} sizes="(min-width: 768px) 50vw, 82vw" />
             <article aria-labelledby={`card-title-${industry.id}`} className="relative z-10 flex w-full flex-col p-5 md:p-7">
               <NumberTag className="self-start">{industry.number}</NumberTag>
               {/* Fixed offset: every title starts at the same height, whatever the description length */}
-              <span aria-hidden="true" className="h-24 shrink-0 md:h-28" />
-              <h3 id={`card-title-${industry.id}`} className="font-display text-[32px] leading-[1.05] font-bold text-white">
+              <span aria-hidden="true" className="h-14 shrink-0 sm:h-20 md:h-28" />
+              <h3 id={`card-title-${industry.id}`} className="font-display text-[28px] leading-[1.05] font-bold text-white sm:text-[32px]">
                 {industry.title}
               </h3>
               <p className="mt-3 max-w-[46ch] text-[16px] leading-[1.6] text-white/85">{industry.description}</p>
@@ -82,7 +82,7 @@ export function IndustryCards({ items }: { items: Industry[] }) {
             onClick={() => goTo(index)}
             aria-label={`Show ${industry.title}`}
             aria-current={index === current ? "true" : undefined}
-            className="grid h-7 min-w-7 place-items-center"
+            className="grid min-h-11 min-w-11 place-items-center"
           >
             <span
               aria-hidden="true"

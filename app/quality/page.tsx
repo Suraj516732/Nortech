@@ -33,7 +33,7 @@ export default function QualityPage() {
         eyebrow="Quality"
         title="Checked against your order before it ships."
         lead="Chemistry, size and packing checked on every consignment — under ISO-certified systems."
-        image={{ src: "/images/about/quality-check.jpg", alt: "Inspector with a checklist on the production floor" }}
+        image={{ src: "/images/about/quality-check-dispatch.jpg", alt: "Indian quality inspector checking dispatch records at the plant" }}
         crumbs={[{ label: "Quality" }]}
       >
         <ButtonLink href={quoteHref} size="lg">

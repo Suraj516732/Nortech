@@ -21,12 +21,19 @@ export default function IndustriesPage() {
     <PageTransition>
       <PageHero
         eyebrow="Industries"
-        title="Steel, iron and the parts made from them."
+        title={
+          <>
+            Steel, iron and the parts
+            <br />
+            made from them.
+          </>
+        }
+        titleClassName="max-w-[26ch]"
         lead="Alloys for steel plants and foundries — and from there into automotive and engineering."
         image={{ src: "/images/industries/industries-hero.jpg", alt: "Steel coils in a plant warehouse" }}
         crumbs={[{ label: "Industries" }]}
       >
-        <ButtonLink href={quoteHref} size="lg">
+        <ButtonLink href={quoteHref} className="!h-10 !gap-2 !px-4 !text-[13px] sm:!h-12 sm:!px-6 sm:!text-[15px] [&_svg]:!size-3.5 sm:[&_svg]:!size-[18px]">
           Request a Quote
         </ButtonLink>
       </PageHero>
@@ -58,29 +65,33 @@ export default function IndustriesPage() {
                 </Reveal>
                 <div className={reversed ? "md:order-1" : "md:order-2"}>
                   <Reveal>
-                    <span className="grid size-16 place-items-center rounded-tile bg-scarlet text-white">
-                      <Icon name={industry.id} className="size-9" strokeWidth={1.3} />
+                    <span className="grid size-11 place-items-center rounded-[10px] bg-scarlet text-white sm:size-16 sm:rounded-tile">
+                      <Icon name={industry.id} className="size-5 sm:size-9" strokeWidth={1.3} />
                     </span>
                   </Reveal>
                   <Reveal index={1}>
-                    <h2 id={`${industry.id}-title`} className="mt-6 text-h2 font-bold">
+                    <h2 id={`${industry.id}-title`} className="mt-4 text-[26px] leading-tight font-bold sm:mt-6 sm:text-h2 sm:leading-[var(--text-h2--line-height)]">
                       {industry.title}
                     </h2>
                   </Reveal>
                   <Reveal index={2}>
-                    <p className="mt-5 max-w-[50ch] text-lead text-charcoal/75">{industry.description}</p>
+                    <p className="mt-3 max-w-[50ch] text-[14px] leading-[1.5] text-charcoal/75 sm:mt-5 sm:text-lead">
+                      {industry.description}
+                    </p>
                   </Reveal>
                   <Reveal index={3}>
-                    <p className="mt-8 text-label font-semibold tracking-[0.14em] text-charcoal/70 uppercase">Products used</p>
-                    <ul className="mt-3 flex flex-wrap gap-3">
+                    <p className="mt-6 text-[11px] font-semibold tracking-[0.14em] text-charcoal/70 uppercase sm:mt-8 sm:text-label">
+                      Products used
+                    </p>
+                    <ul className="mt-2.5 flex flex-wrap gap-2 sm:mt-3 sm:gap-3">
                       {industry.products.map((product) => (
                         <li key={product.href}>
                           <Link
                             href={product.href}
-                            className="inline-flex items-center gap-2 rounded-control border border-charcoal/20 px-4 py-2.5 font-semibold transition-colors hover:border-charcoal hover:bg-charcoal hover:text-white"
+                            className="inline-flex items-center gap-1.5 rounded-control border border-charcoal/20 px-3 py-1.5 text-[13px] font-semibold transition-colors hover:border-charcoal hover:bg-charcoal hover:text-white sm:gap-2 sm:px-4 sm:py-2.5 sm:text-[15px]"
                           >
                             {product.label}
-                            <Icon name="arrow-right" className="size-4" />
+                            <Icon name="arrow-right" className="size-3.5 sm:size-4" />
                           </Link>
                         </li>
                       ))}

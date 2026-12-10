@@ -110,10 +110,10 @@ export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: 
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="relative" aria-describedby={`${uid}-required`}>
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-charcoal/10 pb-6">
-        <fieldset className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-charcoal/10 pb-5 sm:mb-8 sm:pb-6">
+        <fieldset className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-4">
           <legend className="sr-only">I would like</legend>
-          <span aria-hidden="true" className="text-[15px] font-semibold">
+          <span aria-hidden="true" className="text-[13px] font-semibold sm:text-[15px]">
             I would like
           </span>
           <div className="inline-grid w-full max-w-sm grid-cols-2 rounded-control border border-charcoal/20 p-1 sm:w-auto">
@@ -123,7 +123,7 @@ export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: 
             ].map((option) => (
               <label
                 key={option.value}
-                className={`cursor-pointer rounded-[7px] px-4 py-2.5 text-center text-[14px] font-semibold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-scarlet sm:px-5 sm:text-[15px] ${
+                className={`cursor-pointer rounded-[7px] px-3 py-2 text-center text-[13px] font-semibold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-scarlet sm:px-5 sm:py-2.5 sm:text-[15px] ${
                   intent === option.value ? "bg-charcoal text-white" : "text-charcoal hover:bg-tint"
                 }`}
               >
@@ -134,7 +134,7 @@ export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: 
           </div>
         </fieldset>
 
-        <p id={`${uid}-required`} className="text-sm text-charcoal/70">
+        <p id={`${uid}-required`} className="text-[12px] text-charcoal/70 sm:text-sm">
           Fields marked <span className="text-scarlet">*</span> are required.
         </p>
       </div>
@@ -146,7 +146,7 @@ export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: 
         </div>
       ) : null}
 
-      <div className="grid gap-x-5 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-x-5 gap-y-5 sm:gap-y-6 md:grid-cols-2 lg:grid-cols-3">
         <FieldShell id={id("name")} label="Full name" required error={errors.name?.message}>
           <Input
             id={id("name")}

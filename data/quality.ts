@@ -21,3 +21,57 @@ export const qualityChecks: QualityCheck[] = [
     text: "Packs are inspected and labelled with batch, lot, packing date and net weight before the consignment leaves site.",
   },
 ];
+
+export type LabInstrument = {
+  id: string;
+  name: string;
+  role: string;
+  image: string;
+  alt: string;
+};
+
+/** Studio shots of typical ferroalloy QC instruments — illustrative, not claimed as plant inventory. */
+export const labInstruments: LabInstrument[] = [
+  {
+    id: "oes",
+    name: "Optical spectrometer",
+    role: "Elemental chemistry of metal samples",
+    image: "/images/quality/optical-spectrometer.jpg",
+    alt: "Benchtop optical emission spectrometer for metal chemistry analysis",
+  },
+  {
+    id: "elemental",
+    name: "Elemental analyser",
+    role: "Nitrogen, oxygen and related gas analysis",
+    image: "/images/quality/elemental-analyser.jpg",
+    alt: "Elemental analyser with furnace column for gas analysis in the lab",
+  },
+  {
+    id: "benchtop",
+    name: "Automated analyser",
+    role: "Repeatable multi-sample chemistry checks",
+    image: "/images/quality/benchtop-analyser.jpg",
+    alt: "Benchtop analytical instrument with sample carousel and touchscreen",
+  },
+  {
+    id: "sieve",
+    name: "Sieve shaker",
+    role: "Particle size distribution",
+    image: "/images/quality/sieve-shaker.jpg",
+    alt: "Laboratory sieve shaker with stacked stainless steel sieves",
+  },
+  {
+    id: "handheld-xrf",
+    name: "Handheld XRF",
+    role: "On-the-spot alloy verification",
+    image: "/images/quality/handheld-xrf.jpg",
+    alt: "Handheld XRF analyser for rapid alloy chemistry checks",
+  },
+  {
+    id: "automated-xrf",
+    name: "Automated XRF",
+    role: "High-throughput composition screening",
+    image: "/images/quality/automated-xrf.jpg",
+    alt: "Floor-standing automated XRF system with sample carousel",
+  },
+];

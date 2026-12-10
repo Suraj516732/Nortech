@@ -35,6 +35,9 @@ export const site = {
       country: "IN",
       mapHref:
         "https://www.google.com/maps/search/?api=1&query=C-38%2C+Site+1%2C+Panki+Industrial+Area%2C+Kanpur+208022",
+      /** iframe src for contact page map (mobile). No API key — place query embed. */
+      mapEmbedSrc:
+        "https://maps.google.com/maps?q=C-38%2C+Site+1%2C+Panki+Industrial+Area%2C+Kanpur+208022&z=15&output=embed",
     },
     hours: [
       { days: "Monday – Saturday", time: "10 am – 7 pm" },
@@ -74,7 +77,6 @@ export const mainNav: NavItem[] = [
   { label: "About", href: "/about" },
   { label: "Why us", href: "/why-us" },
   { label: "Products", href: "/products", mega: true },
-  { label: "Manufacturing", href: "/manufacturing" },
   { label: "Quality", href: "/quality" },
   { label: "Industries", href: "/industries" },
   { label: "Blog", href: "/blog" },
@@ -108,7 +110,6 @@ export const footerLinks = {
   company: [
     { label: "About", href: "/about" },
     { label: "Why us", href: "/why-us" },
-    { label: "Manufacturing", href: "/manufacturing" },
     { label: "Quality", href: "/quality" },
     { label: "Industries", href: "/industries" },
     { label: "Blog", href: "/blog" },

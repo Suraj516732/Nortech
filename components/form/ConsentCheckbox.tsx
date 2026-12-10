@@ -15,7 +15,7 @@ export function ConsentCheckbox({ id, registration, error, tone = "light" }: Con
   const light = tone === "light";
   return (
     <div>
-      <label htmlFor={id} className={`flex cursor-pointer items-start gap-3 text-[14px] leading-snug ${light ? "text-charcoal/80" : "text-white/85"}`}>
+      <label htmlFor={id} className={`flex cursor-pointer items-start gap-3 text-[13px] leading-snug sm:text-[14px] ${light ? "text-charcoal/80" : "text-white/85"}`}>
         <input
           id={id}
           type="checkbox"

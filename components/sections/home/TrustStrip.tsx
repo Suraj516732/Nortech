@@ -12,7 +12,7 @@ const ITEM =
   "flex h-14 items-center justify-center opacity-100 transition duration-300 md:h-20 md:opacity-60 md:grayscale md:hover:opacity-100 md:hover:grayscale-0";
 
 /** The logo set is repeated so a single copy is always wider than the screen and the loop never shows a gap. */
-const REPEATS = 3;
+const REPEATS = 2;
 
 /**
  * Clean client strip: a small caption and one row of drifting logos with faded edges.
@@ -34,7 +34,7 @@ export function TrustStrip({ spaceBelow = true }: { spaceBelow?: boolean }) {
         </h2>
       </div>
 
-      <Marquee label="Our clients" className="mt-8 md:mt-10" duration={75} mobileDuration={120}>
+      <Marquee label="Our clients" className="mt-8 md:mt-10" duration={80} mobileDuration={140}>
         {Array.from({ length: REPEATS }).flatMap((_, copy) =>
           clients.map((client) => (
             <li key={`${copy}-${client.name}`} className="px-3 md:px-8" aria-hidden={copy > 0 ? true : undefined}>

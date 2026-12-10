@@ -15,10 +15,12 @@ type PageHeroProps = {
   children?: React.ReactNode;
   /** Optional visual on the right (e.g. product pack shot) instead of a background photo. */
   aside?: React.ReactNode;
+  /** Extra classes on the H1 (e.g. wider max-width so a long title can sit on two lines). */
+  titleClassName?: string;
 };
 
 /** Charcoal hero for inner pages: photo + overlay, breadcrumbs. */
-export function PageHero({ eyebrow, title, lead, image, crumbs, children, aside }: PageHeroProps) {
+export function PageHero({ eyebrow, title, lead, image, crumbs, children, aside, titleClassName = "" }: PageHeroProps) {
   const trail = [{ label: "Home", href: "/" }, ...crumbs];
   return (
     <section className="on-dark relative isolate overflow-hidden bg-charcoal text-white">
@@ -54,13 +56,17 @@ export function PageHero({ eyebrow, title, lead, image, crumbs, children, aside 
             </ol>
           </nav>
           <p className="eyebrow mt-8 text-white/75 sm:mt-10">{eyebrow}</p>
-          <h1 className="mt-4 max-w-[16ch] text-[clamp(30px,7.2vw,88px)] leading-[1.05] font-bold tracking-[-0.02em] sm:mt-5 sm:text-display sm:leading-[var(--text-display--line-height)] sm:tracking-[var(--text-display--letter-spacing)]">
+          <h1
+            className={`mt-4 max-w-[16ch] text-[clamp(30px,7.2vw,88px)] leading-[1.05] font-bold tracking-[-0.02em] sm:mt-5 sm:text-display sm:leading-[var(--text-display--line-height)] sm:tracking-[var(--text-display--letter-spacing)] ${titleClassName}`}
+          >
             {title}
           </h1>
           {lead ? (
             <p className="mt-5 max-w-[56ch] text-[15px] leading-[1.5] text-white/80 sm:mt-7 sm:text-lead">{lead}</p>
           ) : null}
-          {children ? <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">{children}</div> : null}
+          {children ? (
+            <div className="mt-8 flex flex-col items-start gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">{children}</div>
+          ) : null}
           {aside ? (
             <div className="relative mx-auto mt-10 w-full max-w-[260px] scale-90 sm:max-w-[300px] sm:scale-100 lg:hidden">
               {aside}

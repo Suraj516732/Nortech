@@ -5,8 +5,9 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Icon } from "@/components/ui/Icon";
-import { IsoBadge } from "@/components/ui/IsoBadge";
+import { IsoSeal } from "@/components/ui/IsoSeal";
 import { StatsSection } from "@/components/sections/home/StatsSection";
+import { LabEquipment } from "@/components/sections/quality/LabEquipment";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { qualityChecks } from "@/data/quality";
 import { certifications } from "@/data/certifications";
@@ -31,33 +32,49 @@ export default function QualityPage() {
     <PageTransition>
       <PageHero
         eyebrow="Quality"
-        title="Checked against your order before it ships."
+        title={
+          <>
+            Checked against your order
+            <br />
+            before it ships.
+          </>
+        }
+        titleClassName="max-w-[26ch]"
         lead="Chemistry, size and packing checked on every consignment — under ISO-certified systems."
         image={{ src: "/images/about/quality-check-dispatch.jpg", alt: "Indian quality inspector checking dispatch records at the plant" }}
         crumbs={[{ label: "Quality" }]}
       >
-        <ButtonLink href={quoteHref} size="lg">
+        <ButtonLink href={quoteHref} className="!h-10 !gap-2 !px-4 !text-[13px] sm:!h-12 sm:!px-6 sm:!text-[15px] [&_svg]:!size-3.5 sm:[&_svg]:!size-[18px]">
           Request a Quote
         </ButtonLink>
       </PageHero>
 
-      <section aria-labelledby="checks-title" className="on-light section-y bg-white">
+      <section aria-labelledby="checks-title" className="on-light section-y bg-tint">
         <div className="container-x">
-          <SectionHeading id="checks-title" eyebrow="Three checks" title="What we check, every time." />
-          <ol className="mt-14 grid gap-10 border-t border-charcoal/10 pt-12 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-charcoal/10">
+          <SectionHeading
+            id="checks-title"
+            eyebrow="Three checks"
+            title="What we check, every time."
+            titleClassName="text-[26px] leading-tight sm:text-h2"
+          />
+          <ol className="mt-8 grid gap-3 sm:mt-12 sm:gap-5 lg:mt-14 lg:grid-cols-3 lg:gap-6">
             {qualityChecks.map((check, i) => (
-              <Reveal as="li" key={check.title} index={i} className="lg:px-10 lg:first:pl-0 lg:last:pr-0">
-                <article className="flex h-full flex-col">
-                  <div className="flex items-center justify-between">
-                    <span className="grid size-14 place-items-center rounded-tile bg-scarlet text-white">
-                      <Icon name={check.icon} className="size-7" strokeWidth={1.4} />
+              <Reveal as="li" key={check.title} index={i}>
+                <article className="flex h-full flex-col rounded-[14px] border border-charcoal/[0.06] bg-white p-5 shadow-[0_12px_32px_-28px_rgb(20_20_20/0.35)] sm:rounded-card sm:p-7 lg:p-8">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="grid size-11 place-items-center rounded-[10px] bg-scarlet text-white sm:size-14 sm:rounded-tile">
+                      <Icon name={check.icon} className="size-5 sm:size-7" strokeWidth={1.4} />
                     </span>
-                    <span className="font-display text-[48px] leading-none font-bold text-charcoal/12">
+                    <span className="font-display text-[36px] leading-none font-bold text-charcoal/[0.1] sm:text-[48px]">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
-                  <h3 className="mt-8 font-display text-h4 font-bold">{check.title}</h3>
-                  <p className="mt-3 max-w-[36ch] text-charcoal/75">{check.text}</p>
+                  <h3 className="mt-5 font-display text-[18px] leading-snug font-bold tracking-[-0.02em] sm:mt-7 sm:text-h4">
+                    {check.title}
+                  </h3>
+                  <p className="mt-2.5 max-w-[36ch] text-[13px] leading-[1.5] text-charcoal/70 sm:mt-3 sm:text-[15px] sm:text-charcoal/75">
+                    {check.text}
+                  </p>
                 </article>
               </Reveal>
             ))}
@@ -65,37 +82,73 @@ export default function QualityPage() {
         </div>
       </section>
 
+      <LabEquipment />
+
       <section aria-labelledby="certs-title" className="on-dark section-y relative isolate overflow-hidden bg-charcoal text-white">
-        <div className="container-x grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <div>
-            <SectionHeading
-              id="certs-title"
-              tone="dark"
-              eyebrow="Certifications"
-              title="Certified systems behind every order."
-              lead="Copies of our certificates are available on request with your enquiry."
-            />
-            <Reveal className="relative mt-12 aspect-[4/3] overflow-hidden rounded-card">
-              <div className="duotone absolute inset-0">
-                <Image src="/images/about/team-floor.jpg" alt="Engineers in safety gear on the plant floor" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
-              </div>
+        <div className="container-x">
+          <SectionHeading
+            id="certs-title"
+            tone="dark"
+            eyebrow="Certifications"
+            title="Certified systems behind every order."
+            lead="Copies of our certificates are available on request with your enquiry."
+            titleClassName="text-[26px] leading-tight sm:text-h2"
+            leadClassName="text-[14px] leading-[1.5] sm:text-lead"
+          />
+
+          {/* Image + ISO cards share one top edge so nothing sits higher/lower. */}
+          <div className="mt-8 grid gap-6 sm:mt-10 lg:mt-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-stretch lg:gap-10 xl:gap-14">
+            <Reveal className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-charcoal/40 sm:rounded-card lg:aspect-auto lg:min-h-[28rem]">
+              <Image
+                src="/images/quality/lab-certificate-review.jpg"
+                alt="Quality engineer reviewing a material test certificate in the metallurgy lab"
+                fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover object-[center_20%]"
+              />
             </Reveal>
-          </div>
-          <ul className="grid content-start gap-4">
-            {certifications.map((cert, i) => (
-              <Reveal as="li" key={cert.standard} index={i}>
-                <article className="rounded-card border border-white/10 bg-white/[0.03] p-8">
-                  <IsoBadge cert={cert} tone="dark" size="lg" showScope />
-                  <p className="mt-5 max-w-[52ch] text-white/75">{certDetail[cert.standard]}</p>
-                </article>
+
+            <ul className="grid gap-3 sm:gap-3.5">
+              {certifications.map((cert, i) => (
+                <Reveal as="li" key={cert.standard} index={i}>
+                  <article className="group relative overflow-hidden rounded-[16px] border border-white/[0.1] bg-gradient-to-br from-white/[0.08] to-white/[0.02] p-4 pl-5 transition-colors duration-300 hover:border-white/20 hover:from-white/[0.1] sm:rounded-card sm:p-5 sm:pl-6">
+                    <span aria-hidden="true" className="absolute inset-y-4 left-0 w-[3px] rounded-full bg-scarlet sm:inset-y-5" />
+                    <div className="flex items-start gap-3.5 sm:gap-5">
+                      <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-charcoal shadow-[0_8px_24px_-12px_rgb(0_0_0/0.55)] sm:size-[58px]">
+                        <IsoSeal className="size-10 sm:size-12" />
+                      </span>
+                      <div className="min-w-0 flex-1 pt-0.5">
+                        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                          <span className="font-mono text-[11px] font-semibold tracking-[0.08em] text-scarlet/90 sm:text-[12px]">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <h3 className="font-display text-[18px] leading-none font-bold tracking-[-0.02em] text-white sm:text-[22px]">
+                            {cert.standard}
+                            <span className="text-white/45">:{cert.year}</span>
+                          </h3>
+                        </div>
+                        <p className="mt-1.5 text-[12px] font-medium tracking-[0.04em] text-white/55 uppercase sm:mt-2 sm:text-[13px]">
+                          {cert.scope}
+                        </p>
+                        <p className="mt-2.5 max-w-[48ch] text-[13px] leading-snug text-white/72 sm:mt-3 sm:text-[15px] sm:leading-normal">
+                          {certDetail[cert.standard]}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+              <Reveal as="li" index={3}>
+                <ButtonLink
+                  href="/contact?intent=quote#quote"
+                  variant="outlineLight"
+                  className="mt-1 !h-10 !px-4 !text-[13px] sm:mt-2 sm:!h-12 sm:!px-6 sm:!text-[15px]"
+                >
+                  Request certificate copies
+                </ButtonLink>
               </Reveal>
-            ))}
-            <Reveal as="li" index={3}>
-              <ButtonLink href="/contact?intent=quote#quote" variant="outlineLight" className="mt-4">
-                Request certificate copies
-              </ButtonLink>
-            </Reveal>
-          </ul>
+            </ul>
+          </div>
         </div>
       </section>
 

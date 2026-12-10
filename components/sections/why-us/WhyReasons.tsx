@@ -91,7 +91,7 @@ function FadeRule({
   );
 }
 
-/** Five reasons — light scarlet fade rails that run in from both sides when the block enters view. */
+/** Five reasons — mobile cards; desktop keeps the scarlet fade-rail grid. */
 export function WhyReasons() {
   const reduce = Boolean(useReducedMotion());
   const rootRef = useRef<HTMLDivElement>(null);
@@ -100,43 +100,62 @@ export function WhyReasons() {
   const bottom = whyReasons.slice(3);
 
   return (
-    <div ref={rootRef} className="mt-14">
-      <div className="relative h-[1.5px] w-full">
-        <FadeRule active={inView} delay={0} className="inset-0" />
-      </div>
-
-      <ol className="relative grid md:grid-cols-2 lg:grid-cols-3">
-        {top.map((reason, i) => (
-          <ReasonItem
-            key={reason.number}
-            reason={reason}
-            index={i}
-            reduce={reduce}
-            active={inView}
-            showRightRule={i < top.length - 1}
-          />
+    <div ref={rootRef}>
+      {/* Mobile: compact cards */}
+      <ol className="mt-8 grid gap-3 md:hidden">
+        {whyReasons.map((reason) => (
+          <li key={reason.number}>
+            <article className="rounded-[14px] border border-charcoal/[0.08] bg-tint px-4 py-4">
+              <p className="font-display text-[12px] font-bold tracking-[0.14em] text-scarlet uppercase">{reason.number}</p>
+              <span aria-hidden="true" className="mt-2.5 block h-0.5 w-9 bg-scarlet/45" />
+              <h3 className="mt-3 font-display text-[18px] leading-snug font-bold tracking-[-0.02em] text-charcoal">
+                {reason.title}
+              </h3>
+              <p className="mt-2 text-[13px] leading-[1.5] text-charcoal/70">{reason.text}</p>
+            </article>
+          </li>
         ))}
       </ol>
 
-      <div className="relative h-[1.5px] w-full">
-        <FadeRule active={inView} delay={0.12} className="inset-0" />
-      </div>
+      {/* Tablet / laptop: original rail layout */}
+      <div className="mt-14 hidden md:block">
+        <div className="relative h-[1.5px] w-full">
+          <FadeRule active={inView} delay={0} className="inset-0" />
+        </div>
 
-      <ol className="relative mx-auto grid md:grid-cols-2 lg:max-w-[66.666%]">
-        {bottom.map((reason, i) => (
-          <ReasonItem
-            key={reason.number}
-            reason={reason}
-            index={i + 3}
-            reduce={reduce}
-            active={inView}
-            showRightRule={i === 0}
-          />
-        ))}
-      </ol>
+        <ol className="relative grid md:grid-cols-2 lg:grid-cols-3">
+          {top.map((reason, i) => (
+            <ReasonItem
+              key={reason.number}
+              reason={reason}
+              index={i}
+              reduce={reduce}
+              active={inView}
+              showRightRule={i < top.length - 1}
+            />
+          ))}
+        </ol>
 
-      <div className="relative h-[1.5px] w-full">
-        <FadeRule active={inView} delay={0.22} className="inset-0" />
+        <div className="relative h-[1.5px] w-full">
+          <FadeRule active={inView} delay={0.12} className="inset-0" />
+        </div>
+
+        <ol className="relative mx-auto grid md:grid-cols-2 lg:max-w-[66.666%]">
+          {bottom.map((reason, i) => (
+            <ReasonItem
+              key={reason.number}
+              reason={reason}
+              index={i + 3}
+              reduce={reduce}
+              active={inView}
+              showRightRule={i === 0}
+            />
+          ))}
+        </ol>
+
+        <div className="relative h-[1.5px] w-full">
+          <FadeRule active={inView} delay={0.22} className="inset-0" />
+        </div>
       </div>
     </div>
   );

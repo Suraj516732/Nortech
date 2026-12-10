@@ -22,7 +22,7 @@ export function FieldShell({ id, label, required, hint, error, tone = "light", c
   const muted = tone === "light" ? "text-charcoal/70" : "text-white/80";
   return (
     <div className={`flex flex-col ${className}`}>
-      <label htmlFor={id} className={`text-[15px] font-semibold ${tone === "light" ? "text-charcoal" : "text-white"}`}>
+      <label htmlFor={id} className={`text-[13px] font-semibold sm:text-[15px] ${tone === "light" ? "text-charcoal" : "text-white"}`}>
         {label}
         {required ? (
           <span className={tone === "light" ? "text-scarlet" : "text-white"} aria-hidden="true">
@@ -34,11 +34,11 @@ export function FieldShell({ id, label, required, hint, error, tone = "light", c
         )}
       </label>
       {hint ? (
-        <p id={`${id}-hint`} className={`mt-1 text-sm ${muted}`}>
+        <p id={`${id}-hint`} className={`mt-1 text-[12px] sm:text-sm ${muted}`}>
           {hint}
         </p>
       ) : null}
-      <div className="mt-2">{children}</div>
+      <div className="mt-1.5 sm:mt-2">{children}</div>
       {error ? (
         <p
           id={`${id}-error`}
@@ -54,11 +54,11 @@ export function FieldShell({ id, label, required, hint, error, tone = "light", c
 
 export function controlClasses(invalid: boolean, tone: Tone = "light") {
   const base =
-    "block w-full rounded-control border bg-white px-3.5 text-[15px] text-charcoal placeholder:text-charcoal/45 transition-colors duration-200 focus:outline-2 focus:outline-offset-2 sm:px-4 sm:text-base";
+    "block w-full rounded-control border bg-white px-3 text-[14px] text-charcoal placeholder:text-charcoal/45 transition-colors duration-200 focus:outline-2 focus:outline-offset-2 sm:px-4 sm:text-[15px] md:text-base";
   if (tone === "scarlet") {
-    return `${base} h-12 border-white/0 focus:outline-white sm:h-14 ${invalid ? "outline-2 outline-white" : ""}`;
+    return `${base} h-11 border-white/0 focus:outline-white sm:h-12 md:h-14 ${invalid ? "outline-2 outline-white" : ""}`;
   }
-  return `${base} h-12 focus:border-charcoal focus:outline-scarlet sm:h-14 ${invalid ? "border-scarlet" : "border-charcoal/25 hover:border-charcoal/50"}`;
+  return `${base} h-11 focus:border-charcoal focus:outline-scarlet sm:h-12 md:h-14 ${invalid ? "border-scarlet" : "border-charcoal/25 hover:border-charcoal/50"}`;
 }
 
 type InputProps = React.InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean; tone?: Tone };
@@ -79,7 +79,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
     <textarea
       ref={ref}
       aria-invalid={invalid || undefined}
-      className={`${controlClasses(invalid, tone).replace("h-12", "").replace("sm:h-14", "")} min-h-28 resize-y py-3 sm:min-h-36 sm:py-3.5 ${className}`}
+      className={`${controlClasses(invalid, tone).replace("h-11", "").replace("sm:h-12", "").replace("md:h-14", "")} min-h-24 resize-y py-2.5 sm:min-h-28 sm:py-3 md:min-h-36 md:py-3.5 ${className}`}
       {...rest}
     />
   );

@@ -36,10 +36,18 @@ export default function WhyUsPage() {
         image={{ src: "/images/about/team-floor.jpg", alt: "Production floor at the NORTECH plant" }}
         crumbs={[{ label: "Why NORTECH" }]}
       >
-        <ButtonLink href={quoteHref} size="lg">
+        <ButtonLink
+          href={quoteHref}
+          className="!h-10 !gap-2 !px-4 !text-[13px] sm:!h-12 sm:!px-6 sm:!text-[15px] [&_svg]:!size-3.5 sm:[&_svg]:!size-[18px]"
+        >
           Request a Quote
         </ButtonLink>
-        <ButtonLink href="/products" variant="outlineLight" icon={null} size="lg">
+        <ButtonLink
+          href="/products"
+          variant="outlineLight"
+          icon={null}
+          className="!h-10 !px-4 !text-[13px] sm:!h-12 sm:!px-6 sm:!text-[15px]"
+        >
           View products
         </ButtonLink>
       </PageHero>

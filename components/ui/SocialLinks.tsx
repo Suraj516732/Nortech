@@ -17,7 +17,7 @@ export function SocialLinks({ tone = "onDark", className = "", label = "Social m
       : "border-charcoal/12 bg-charcoal/[0.03] hover:border-charcoal/25 hover:bg-charcoal/[0.06]";
 
   return (
-    <ul aria-label={label} className={`flex flex-wrap items-center gap-2.5 ${className}`}>
+    <ul aria-label={label} className={`flex flex-wrap items-center gap-2 sm:gap-2.5 ${className}`}>
       {socialLinks.map((item) => (
         <li key={item.label}>
           <a
@@ -25,9 +25,9 @@ export function SocialLinks({ tone = "onDark", className = "", label = "Social m
             target="_blank"
             rel="noopener noreferrer"
             aria-label={item.label}
-            className={`grid size-10 place-items-center rounded-control border transition-colors duration-300 ${shell}`}
+            className={`grid size-8 place-items-center rounded-control border transition-colors duration-300 sm:size-10 ${shell}`}
           >
-            <SocialBrandIcon name={item.icon} className="size-[17px]" tone={tone} />
+            <SocialBrandIcon name={item.icon} className="size-3.5 sm:size-[17px]" tone={tone} />
           </a>
         </li>
       ))}

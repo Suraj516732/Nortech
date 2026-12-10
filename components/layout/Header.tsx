@@ -30,7 +30,6 @@ const SOLID_AFTER = 40;
  */
 export function Header() {
   const pathname = usePathname();
-  const lenis = useLenis();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
@@ -45,6 +44,21 @@ export function Header() {
   const [menuTop, setMenuTop] = useState(88);
   const reduceMotion = useReducedMotion();
 
+  const syncScrolled = useCallback((y: number) => {
+    const next = y > SOLID_AFTER;
+    setScrolled((prev) => (prev === next ? prev : next));
+  }, []);
+
+  // Lenis drives scroll — keep the solid header in lockstep with smooth scrolling (no window.scrollY lag).
+  const lenis = useLenis(
+    useCallback(
+      (instance) => {
+        syncScrolled(instance.scroll);
+      },
+      [syncScrolled],
+    ),
+  );
+
   // Close menus on navigation (state adjusted during render, not in an effect).
   if (lastPath !== pathname) {
     setLastPath(pathname);
@@ -53,11 +67,11 @@ export function Header() {
   }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > SOLID_AFTER);
+    const onScroll = () => syncScrolled(window.scrollY);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [syncScrolled]);
 
   const closeMenu = useCallback((returnFocus: boolean) => {
     setMenuOpen(false);
@@ -180,16 +194,14 @@ export function Header() {
 
   const chrome = (
     <header
-      className={`${solid ? "on-light" : "on-dark"} z-50 transition-[background-color,box-shadow] duration-300 ${
-        "relative"
-      } ${
+      className={`${solid ? "on-light" : "on-dark"} relative z-50 transition-[background-color,box-shadow] duration-500 ease-out max-lg:duration-[420ms] max-lg:ease-[cubic-bezier(0.22,1,0.36,1)] lg:duration-300 lg:ease-precise ${
         menuOpen
           ? "bg-white shadow-[0_1px_0_rgb(20_20_20/0.08)]"
           : solid && scrolled
             ? "bg-white shadow-[0_1px_0_rgb(20_20_20/0.08),0_12px_28px_-20px_rgb(20_20_20/0.3)]"
             : solid
               ? "bg-white"
-              : "bg-transparent"
+              : "bg-white/0"
       }`}
       style={{ viewTransitionName: "site-header" }}
       ref={headerRef}
@@ -198,11 +210,12 @@ export function Header() {
         <Link
           href="/"
           aria-label="NORTECH Ferro Alloys, home"
-          className={`pr-5 xl:pr-6 transition-[padding] duration-300 ease-precise ${scrolled ? "py-3" : "py-5"}`}
+          className={`pr-5 xl:pr-6 py-3.5 lg:transition-[padding] lg:duration-300 lg:ease-precise ${scrolled ? "lg:py-3" : "lg:py-5"}`}
           onClick={onLogoClick}
         >
+          {/* Mobile: fixed logo size — resizing mid-scroll caused the laggy header morph. */}
           <span className="flex lg:hidden">
-            <HeaderLogo height={scrolled ? 28 : 32} overHero={!solid} withDark />
+            <HeaderLogo height={30} overHero={!solid} withDark />
           </span>
           <span className="hidden lg:flex">
             <HeaderLogo height={scrolled ? 38 : 44} overHero={!solid} withDark />
@@ -254,8 +267,8 @@ export function Header() {
           <span className="hidden min-[420px]:block">
             <ButtonLink
               href={quoteHref}
-              className={`px-4 text-[14px] sm:px-6 sm:text-[15px] transition-[height] duration-300 ease-precise ${
-                scrolled ? "h-10!" : "h-11!"
+              className={`px-4 text-[14px] sm:px-6 sm:text-[15px] h-11! lg:transition-[height] lg:duration-300 lg:ease-precise ${
+                scrolled ? "lg:h-10!" : "lg:h-11!"
               }`}
               onClick={onQuoteClick}
             >
@@ -269,9 +282,9 @@ export function Header() {
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((value) => !value)}
-            className={`grid place-items-center rounded-control border transition-[colors,width,height] duration-300 ease-precise lg:hidden ${
-              scrolled ? "size-9" : "size-10"
-            } ${solid ? "border-charcoal/15 text-charcoal" : "border-white/30 text-white"}`}
+            className={`grid size-10 place-items-center rounded-control border transition-colors duration-500 ease-out max-lg:duration-[420ms] lg:duration-300 lg:ease-precise lg:hidden ${
+              solid ? "border-charcoal/15 text-charcoal" : "border-white/30 text-white"
+            }`}
           >
             <Icon name={menuOpen ? "close" : "menu"} className="size-5" strokeWidth={1.8} />
           </button>
@@ -382,13 +395,15 @@ export function Header() {
 
 /** Both logo variants stay mounted and cross-fade, so the state change never swaps an image mid-scroll. */
 function HeaderLogo({ height, overHero, withDark }: { height: number; overHero: boolean; withDark: boolean }) {
+  const fade =
+    "inline-flex transition-opacity duration-500 ease-out max-lg:duration-[420ms] max-lg:ease-[cubic-bezier(0.22,1,0.36,1)] lg:duration-300";
   return (
     <span className="relative inline-flex">
-      <span className={`inline-flex transition-opacity duration-300 ${overHero ? "opacity-0" : "opacity-100"}`}>
+      <span className={`${fade} ${overHero ? "opacity-0" : "opacity-100"}`}>
         <Logo height={height} priority={!withDark} />
       </span>
       {withDark ? (
-        <span aria-hidden="true" className={`absolute inset-0 inline-flex transition-opacity duration-300 ${overHero ? "opacity-100" : "opacity-0"}`}>
+        <span aria-hidden="true" className={`absolute inset-0 ${fade} ${overHero ? "opacity-100" : "opacity-0"}`}>
           <Logo tone="onDarkAccent" height={height} alt="" priority />
         </span>
       ) : null}

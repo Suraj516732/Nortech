@@ -74,17 +74,31 @@ export default function WhyUsPage() {
             title={site.tagline}
             lead="The difference shows up in control, traceability and who picks up the phone."
             tone="dark"
+            leadClassName="text-[14px] leading-[1.5] sm:text-lead"
           />
-          <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="mt-10 grid gap-8 sm:mt-14 sm:gap-10 lg:grid-cols-2 lg:gap-16">
             {whyContrast.map((column, i) => (
               <Reveal key={column.label} index={i} variant="scale" className={i === 1 ? "lg:border-l lg:border-white/15 lg:pl-16" : ""}>
-                <h3 className={`text-[12px] font-semibold tracking-[0.14em] uppercase ${i === 1 ? "text-scarlet" : "text-white/55"}`}>
+                <h3
+                  className={`text-[11px] font-semibold tracking-[0.14em] uppercase sm:text-[12px] ${
+                    i === 1 ? "text-scarlet" : "text-white/55"
+                  }`}
+                >
                   {column.label}
                 </h3>
-                <ul className="mt-6 grid gap-4">
+                <ul className="mt-4 grid gap-3 sm:mt-6 sm:gap-4">
                   {column.points.map((point, j) => (
-                    <Reveal as="li" key={point} index={j} delay={0.15 + i * 0.08} className="flex gap-3 text-[17px] leading-relaxed text-white/80">
-                      <span className={`mt-2 size-1.5 shrink-0 rounded-full ${i === 1 ? "bg-scarlet" : "bg-white/40"}`} aria-hidden="true" />
+                    <Reveal
+                      as="li"
+                      key={point}
+                      index={j}
+                      delay={0.15 + i * 0.08}
+                      className="flex gap-2.5 text-[14px] leading-snug text-white/78 sm:gap-3 sm:text-[17px] sm:leading-relaxed sm:text-white/80"
+                    >
+                      <span
+                        className={`mt-1.5 size-1.5 shrink-0 rounded-full sm:mt-2 ${i === 1 ? "bg-scarlet" : "bg-white/40"}`}
+                        aria-hidden="true"
+                      />
                       {point}
                     </Reveal>
                   ))}

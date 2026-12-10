@@ -118,11 +118,11 @@ export function AboutStory({ timeline }: AboutStoryProps) {
           >
             <motion.div className="absolute -inset-y-12 inset-x-0" style={{ y: photoY }}>
               <Image
-                src="/images/process/crushing-sizing.jpg"
-                alt="Foundry worker in protective gear beside a furnace"
+                src="/images/about/story-foundry-pour.jpg"
+                alt="Foundry worker pouring molten metal in full protective gear"
                 fill
                 sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
+                className="object-cover object-[center_20%]"
               />
             </motion.div>
           </motion.div>

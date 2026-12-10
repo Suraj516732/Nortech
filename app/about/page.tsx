@@ -1,10 +1,9 @@
-import Image from "next/image";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { PageHero } from "@/components/ui/PageHero";
 import { ButtonLink } from "@/components/ui/Button";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { AboutPurpose } from "@/components/sections/about/AboutPurpose";
 import { AboutStory } from "@/components/sections/about/AboutStory";
+import { AboutTeam } from "@/components/sections/about/AboutTeam";
 import { AboutValues } from "@/components/sections/about/AboutValues";
 import { TrustStrip } from "@/components/sections/home/TrustStrip";
 import { CertificationsSection } from "@/components/sections/CertificationsSection";
@@ -62,31 +61,7 @@ export default function AboutPage() {
       <StatsSection />
       <TrustStrip />
 
-      {showTeam ? (
-        <section aria-labelledby="team-title" className="on-light bg-tint py-10 sm:py-20 lg:py-[120px]">
-          <div className="container-x">
-            <SectionHeading
-              id="team-title"
-              eyebrow="Talk to our team"
-              title="The people you will speak to."
-              titleClassName="text-[clamp(24px,6.2vw,56px)] leading-[1.08] tracking-[-0.015em] sm:text-h2"
-            />
-            <ul className="mt-8 grid gap-4 sm:mt-12 sm:gap-6 sm:grid-cols-2 lg:max-w-[880px]">
-              {leadership.map((leader) => (
-                <li key={leader.name} className="overflow-hidden rounded-card bg-white">
-                  <div className="relative aspect-[4/5] max-h-[320px] sm:max-h-none">
-                    <Image src={leader.photo!} alt={leader.name} fill sizes="(min-width: 640px) 40vw, 100vw" className="object-cover" />
-                  </div>
-                  <div className="p-4 sm:p-6">
-                    <p className="font-display text-[20px] font-bold sm:text-h4">{leader.name}</p>
-                    <p className="text-[14px] text-charcoal/75 sm:text-[16px]">{leader.role}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      ) : null}
+      {showTeam ? <AboutTeam leaders={leadership} /> : null}
 
       <CtaBand withForm={false} />
     </PageTransition>

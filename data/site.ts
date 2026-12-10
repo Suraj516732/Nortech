@@ -95,15 +95,38 @@ export const stats: Stat[] = [
   { value: 50, suffix: "+", label: "Clients served" },
 ];
 
-export type Leader = { name: string; role: string; photo?: string };
+export type Leader = { name: string; role: string; photo?: string; linkedin?: string };
 
 /**
  * Shown as a "Talk to our team" block only when every leader has a photo in /public/team.
  * Add `photo: "/team/<file>.jpg"` once approved portraits exist.
  */
 export const leadership: Leader[] = [
-  { name: "Puneet Gupta", role: "Director" },
-  { name: "Radhika Gupta", role: "Business Development Consultant" },
+  {
+    name: "Rajendra Gupta",
+    role: "Managing Director",
+    photo: "/team/rajendra-gupta-v2.jpg",
+    // Personal profile not found publicly — falls back to company page until a profile URL is supplied.
+    linkedin: "https://www.linkedin.com/company/nortech-group/",
+  },
+  {
+    name: "Manish Gupta",
+    role: "Director",
+    photo: "/team/manish-gupta-v2.jpg",
+    linkedin: "https://www.linkedin.com/in/manish-gupta-b3a6b2300",
+  },
+  {
+    name: "Puneet Gupta",
+    role: "Director",
+    photo: "/team/puneet-gupta-v2.jpg",
+    linkedin: "https://www.linkedin.com/in/puneet-gupta-9b381830a",
+  },
+  {
+    name: "Radhika Gupta",
+    role: "Business Development Consultant",
+    photo: "/team/radhika-gupta-v2.jpg",
+    linkedin: "https://www.linkedin.com/in/radhikagupta31",
+  },
 ];
 
 export const footerLinks = {

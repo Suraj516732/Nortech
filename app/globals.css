@@ -258,15 +258,13 @@
   }
 }
 
-/* Mobile: clip sideways overflow. Reveal is static on mobile (no opacity/transform). */
+/* Mobile: clip sideways overflow. Scrub is opacity+y only (no scale) via MobileSiteScrub. */
 @media (max-width: 767px) {
   #main {
     overflow-x: clip;
   }
   [data-reveal] {
     max-width: 100%;
-    opacity: 1 !important;
-    transform: none !important;
   }
 }
 
@@ -274,6 +272,7 @@
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+    visibility: visible !important;
   }
 }
 

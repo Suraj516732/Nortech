@@ -24,14 +24,14 @@ export function AboutPurpose() {
     <section
       ref={rootRef}
       aria-labelledby="purpose-title"
-      className="on-dark section-y relative isolate overflow-hidden bg-charcoal text-white"
+      className="on-dark relative isolate overflow-hidden bg-charcoal py-10 text-white sm:py-20 lg:py-[120px]"
     >
       <BrandPattern tone="light" opacity={0.04} className="-z-10" />
       <h2 id="purpose-title" className="sr-only">
         Mission and vision
       </h2>
 
-      <div className="container-x relative grid gap-14 lg:grid-cols-2 lg:gap-0">
+      <div className="container-x relative grid gap-8 sm:gap-14 lg:grid-cols-2 lg:gap-0">
         {/* Vertical fade rail between columns — draws top → bottom */}
         <span
           aria-hidden="true"
@@ -54,11 +54,11 @@ export function AboutPurpose() {
             transition={{ duration: 0.75, ease: EASE, delay: reduce ? 0 : 0.1 + i * 0.16 }}
             className={`relative max-w-[40ch] ${i === 1 ? "lg:pl-16 xl:pl-20" : "lg:pr-16 xl:pr-20"}`}
           >
-            <div className="flex items-center gap-4">
-              <span className="font-display text-[13px] font-bold tracking-[0.14em] text-scarlet uppercase">
+            <div className="flex items-center gap-3 sm:gap-4">
+              <span className="font-display text-[12px] font-bold tracking-[0.14em] text-scarlet uppercase sm:text-[13px]">
                 {item.number}
               </span>
-              <span className="relative h-px flex-1 max-w-[72px] overflow-hidden">
+              <span className="relative h-px max-w-[56px] flex-1 overflow-hidden sm:max-w-[72px]">
                 <motion.span
                   className="absolute inset-0 origin-left bg-scarlet/70"
                   initial={false}
@@ -68,8 +68,10 @@ export function AboutPurpose() {
               </span>
             </div>
 
-            <p className="mt-5 text-[12px] font-semibold tracking-[0.16em] text-white/55 uppercase">{item.label}</p>
-            <p className="mt-4 font-display text-[clamp(26px,2.8vw,36px)] leading-[1.2] font-medium tracking-[-0.015em] text-white">
+            <p className="mt-3 text-[11px] font-semibold tracking-[0.16em] text-white/55 uppercase sm:mt-5 sm:text-[12px]">
+              {item.label}
+            </p>
+            <p className="mt-2.5 font-display text-[20px] leading-[1.25] font-medium tracking-[-0.015em] text-white sm:mt-4 sm:text-[clamp(26px,2.8vw,36px)] sm:leading-[1.2]">
               {item.text}
             </p>
           </motion.article>

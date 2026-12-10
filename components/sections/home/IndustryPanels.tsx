@@ -93,11 +93,11 @@ export function IndustryPanels({ items, initial = 0 }: { items: Industry[]; init
               className="absolute inset-0 z-10 cursor-pointer rounded-[inherit] focus-visible:outline-none"
             />
 
-            {/* Mobile / tablet collapsed bar: number + title in a clean row */}
+            {/* Mobile / tablet collapsed bar — fully hidden when open so the expanded NumberTag doesn’t double up */}
             <div
               aria-hidden="true"
-              className={`pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[4.5rem] items-center gap-3 px-4 transition-opacity duration-300 xl:hidden ${
-                isActive ? "opacity-0" : "opacity-100"
+              className={`pointer-events-none absolute inset-x-0 top-0 z-20 h-[4.5rem] items-center gap-3 px-4 xl:hidden ${
+                isActive ? "hidden" : "flex"
               }`}
             >
               <NumberTag>{industry.number}</NumberTag>
@@ -107,10 +107,10 @@ export function IndustryPanels({ items, initial = 0 }: { items: Industry[]; init
               </span>
             </div>
 
-            {/* Desktop-only chrome for collapsed / expanded panels */}
-            <NumberTag className="pointer-events-none absolute top-5 left-4 z-20 hidden xl:inline-flex xl:left-6">
-              {industry.number}
-            </NumberTag>
+            {/* Desktop-only chrome — visibility on a wrapper so NumberTag’s inline-flex can’t override `hidden` */}
+            <span className="pointer-events-none absolute top-5 left-4 z-20 hidden xl:left-6 xl:block">
+              <NumberTag>{industry.number}</NumberTag>
+            </span>
             <span
               aria-hidden="true"
               className={`pointer-events-none absolute top-4 right-4 z-20 hidden size-9 place-items-center rounded-full border border-white/30 text-white transition-[background-color,border-color] duration-500 ${EASE} group-data-[active=true]/panel:border-scarlet group-data-[active=true]/panel:bg-scarlet xl:grid xl:right-5`}
@@ -131,11 +131,9 @@ export function IndustryPanels({ items, initial = 0 }: { items: Industry[]; init
               aria-labelledby={titleId}
               className="pointer-events-none absolute inset-x-4 bottom-4 z-20 group-data-[active=true]/panel:pointer-events-auto sm:inset-x-5 sm:bottom-5 xl:inset-x-auto xl:left-8 xl:bottom-8 xl:w-[clamp(340px,30vw,480px)]"
             >
-              <NumberTag
-                className={`mb-3 xl:hidden ${reveal("group-data-[active=true]/panel:delay-[120ms]")}`}
-              >
-                {industry.number}
-              </NumberTag>
+              <div className={`mb-3 xl:hidden ${reveal("group-data-[active=true]/panel:delay-[120ms]")}`}>
+                <NumberTag>{industry.number}</NumberTag>
+              </div>
               <h3
                 id={titleId}
                 className={`font-display text-[28px] leading-[1.05] font-bold text-white sm:text-[32px] xl:text-[clamp(32px,3vw,44px)] ${reveal("group-data-[active=true]/panel:delay-[180ms]")}`}

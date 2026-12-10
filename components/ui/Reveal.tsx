@@ -37,9 +37,9 @@ const tags = {
 } as const;
 
 /**
- * Desktop: fade + rise once in view.
- * Mobile / reduced-motion: static markup — Lenis + whileInView left blocks at
- * opacity 0 (ghost gaps, clipped Quality steps). No transform, no fade.
+ * Desktop: fade + rise once in view (Framer).
+ * Mobile: plain `[data-reveal]` shell — MobileSiteScrub owns the scroll scrub
+ * (opacity + y only). Reduced-motion: static, always visible.
  * FAQ keeps its own isolated scrub in FaqExplorer.
  */
 export function Reveal({
@@ -51,12 +51,12 @@ export function Reveal({
   variant = "up",
 }: RevealProps) {
   const reduce = Boolean(useReducedMotion());
-  // Assume mobile until proven otherwise so first paint is never opacity 0.
-  const [allowMotion, setAllowMotion] = useState(false);
+  // Assume mobile until proven otherwise so Framer never paints opacity 0 on phones.
+  const [desktopMotion, setDesktopMotion] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
-    const sync = () => setAllowMotion(mq.matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const sync = () => setDesktopMotion(mq.matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     sync();
     mq.addEventListener("change", sync);
     const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -67,7 +67,7 @@ export function Reveal({
     };
   }, []);
 
-  if (reduce || !allowMotion) {
+  if (reduce || !desktopMotion) {
     const Tag = tags[as];
     return (
       <Tag data-reveal="" className={className}>

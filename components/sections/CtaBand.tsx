@@ -65,8 +65,12 @@ export function CtaBand({ withForm = true, lead = "Tell us the product, grade an
             </p>
           </Reveal>
           {!withForm ? (
-            <Reveal index={3} className="mt-8 sm:mt-10">
-              <ButtonLink href={quoteHref} variant="white" size="lg">
+            <Reveal index={3} className="mt-6 sm:mt-10">
+              <ButtonLink
+                href={quoteHref}
+                variant="white"
+                className="!h-11 !gap-2 !px-5 !text-[14px] sm:!h-12 sm:!px-6 sm:!text-[15px] md:!h-14 md:!px-8 md:!text-base [&_svg]:!size-4 sm:[&_svg]:!size-[18px]"
+              >
                 Request a Quote
               </ButtonLink>
             </Reveal>

@@ -44,10 +44,10 @@ export default function AboutPage() {
         image={{ src: "/images/about/foundry.jpg", alt: "Foundry worker pouring molten metal into moulds" }}
         crumbs={[{ label: "About" }]}
       >
-        <ButtonLink href={quoteHref} size="lg">
+        <ButtonLink href={quoteHref} className="!h-11 !gap-2 !px-5 !text-[14px] sm:!h-12 sm:!px-6 sm:!text-[15px] [&_svg]:!size-4">
           Request a Quote
         </ButtonLink>
-        <ButtonLink href="/why-us" variant="outlineLight" icon={null} size="lg">
+        <ButtonLink href="/why-us" variant="outlineLight" icon={null} className="!h-11 !px-5 !text-[14px] sm:!h-12 sm:!px-6 sm:!text-[15px]">
           Why NORTECH
         </ButtonLink>
       </PageHero>
@@ -63,18 +63,23 @@ export default function AboutPage() {
       <TrustStrip />
 
       {showTeam ? (
-        <section aria-labelledby="team-title" className="on-light section-y bg-tint">
+        <section aria-labelledby="team-title" className="on-light bg-tint py-10 sm:py-20 lg:py-[120px]">
           <div className="container-x">
-            <SectionHeading id="team-title" eyebrow="Talk to our team" title="The people you will speak to." />
-            <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:max-w-[880px]">
+            <SectionHeading
+              id="team-title"
+              eyebrow="Talk to our team"
+              title="The people you will speak to."
+              titleClassName="text-[clamp(24px,6.2vw,56px)] leading-[1.08] tracking-[-0.015em] sm:text-h2"
+            />
+            <ul className="mt-8 grid gap-4 sm:mt-12 sm:gap-6 sm:grid-cols-2 lg:max-w-[880px]">
               {leadership.map((leader) => (
                 <li key={leader.name} className="overflow-hidden rounded-card bg-white">
-                  <div className="relative aspect-[4/5]">
+                  <div className="relative aspect-[4/5] max-h-[320px] sm:max-h-none">
                     <Image src={leader.photo!} alt={leader.name} fill sizes="(min-width: 640px) 40vw, 100vw" className="object-cover" />
                   </div>
-                  <div className="p-6">
-                    <p className="font-display text-h4 font-bold">{leader.name}</p>
-                    <p className="text-charcoal/75">{leader.role}</p>
+                  <div className="p-4 sm:p-6">
+                    <p className="font-display text-[20px] font-bold sm:text-h4">{leader.name}</p>
+                    <p className="text-[14px] text-charcoal/75 sm:text-[16px]">{leader.role}</p>
                   </div>
                 </li>
               ))}

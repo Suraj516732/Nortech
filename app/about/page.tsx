@@ -40,7 +40,10 @@ export default function AboutPage() {
         eyebrow="About NORTECH"
         title="Local roots. Global reach."
         lead={`Founded in ${site.foundedYear} under the ${site.parentGroup}. We manufacture noble ferro alloys in Kanpur for steel, iron, automotive and engineering — in India and worldwide.`}
-        image={{ src: "/images/about/foundry.jpg", alt: "Foundry worker pouring molten metal into moulds" }}
+        image={{
+          src: "/images/about/team-plant-hero.jpg",
+          alt: "NORTECH leadership with plant team on the shop floor",
+        }}
         crumbs={[{ label: "About" }]}
       >
         <ButtonLink href={quoteHref} className="!h-11 !gap-2 !px-5 !text-[14px] sm:!h-12 sm:!px-6 sm:!text-[15px] [&_svg]:!size-4">

@@ -108,6 +108,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={organizationJsonLd} />
       </head>
       <body>
+        {/* Cold-load cover: DOM node (not an <html> attr) so hydration cannot strip it and leave a stuck black screen. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var r=window.matchMedia("(prefers-reduced-motion: reduce)").matches;var s=sessionStorage.getItem("nortech-intro-seen");if(location.pathname!=="/"||r||s)return;var d=document.createElement("div");d.id="nortech-brand-boot";d.setAttribute("aria-hidden","true");d.style.cssText="position:fixed;inset:0;z-index:200;height:100dvh;min-height:100dvh;background:#141414;pointer-events:none;";document.body.appendChild(d);}catch(e){}})();`,
+          }}
+        />
         <a
           href="#main"
           className="sr-only z-[100] rounded-control bg-charcoal px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"

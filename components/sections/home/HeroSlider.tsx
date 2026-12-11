@@ -4,6 +4,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { BrandPattern } from "@/components/brand/BrandPattern";
+import { useBrandIntro } from "@/components/layout/BrandIntroContext";
 import { ButtonLink } from "@/components/ui/Button";
 import { heroSlides } from "@/data/hero";
 import { HeroArrows, HeroPause, SLIDE_MS } from "./HeroControls";
@@ -49,11 +50,12 @@ export function HeroSlider() {
   const [userPaused, setUserPaused] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
   const reduce = usePrefersReducedMotion();
+  const { active: introActive, revealHero } = useBrandIntro();
   const touchX = useRef<number | null>(null);
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
 
   const animated = !reduce;
-  const running = animated && !userPaused && !hovered && !tabHidden;
+  const running = animated && !userPaused && !hovered && !tabHidden && revealHero && !introActive;
   const go = useCallback((next: number) => setIndex(((next % count) + count) % count), [count]);
   const slide = slides[index];
 
@@ -92,10 +94,18 @@ export function HeroSlider() {
   }, [animated, userPaused, tabHidden, index, slides]);
 
   return (
-    <section
+    <motion.section
       aria-roledescription="carousel"
       aria-label="NORTECH products"
       className="on-dark relative isolate flex min-h-[max(560px,min(100svh,880px))] flex-col overflow-x-clip overflow-y-hidden bg-charcoal text-white sm:min-h-[max(640px,min(100svh,880px))]"
+      initial={false}
+      animate={
+        reduce || revealHero
+          ? { opacity: 1, scale: 1 }
+          : { opacity: 0.001, scale: 1.04 }
+      }
+      transition={{ duration: 0.95, ease: EASE }}
+      style={{ transformOrigin: "center center" }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocusCapture={() => setHovered(true)}
@@ -224,26 +234,31 @@ export function HeroSlider() {
               transition={{ duration: 0.25, ease: EASE }}
             >
               <h2 className="text-h2 font-bold text-white md:text-[length:clamp(40px,5.2vw,72px)]">
-                <RevealWords text={slide.headline} />
+                {revealHero || reduce ? <RevealWords text={slide.headline} /> : slide.headline}
               </h2>
               <motion.p
                 className="mx-auto mt-5 max-w-[52ch] text-[15px] leading-[1.55] text-white/80 md:mt-6 md:text-[clamp(17px,1.4vw,20px)] md:leading-[1.6]"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: EASE, delay: 0.35 }}
+                initial={false}
+                animate={revealHero || reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+                transition={{ duration: 0.6, ease: EASE, delay: revealHero ? 0.2 : 0 }}
               >
                 {slide.support}
               </motion.p>
             </motion.div>
           </AnimatePresence>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center sm:gap-4 md:mt-10">
+          <motion.div
+            className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center sm:gap-4 md:mt-10"
+            initial={false}
+            animate={revealHero || reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+            transition={{ duration: 0.55, ease: EASE, delay: revealHero ? 0.32 : 0 }}
+          >
             <ButtonLink href={slide.quoteHref} className="h-[52px]! w-full px-7 sm:w-auto">
               Request a Quote
             </ButtonLink>
             <ButtonLink href="/products" variant="outlineLight" icon={null} className="h-[52px]! w-full border-white/40 px-7 sm:w-auto">
               Explore Products
             </ButtonLink>
-          </div>
+          </motion.div>
         </div>
       </div>
 
@@ -254,6 +269,6 @@ export function HeroSlider() {
       <div className="container-x relative flex justify-center pb-4 md:pb-8">
         <HeroPause animated={animated} userPaused={userPaused} onToggle={() => setUserPaused((value) => !value)} />
       </div>
-    </section>
+    </motion.section>
   );
 }

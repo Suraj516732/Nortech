@@ -2,6 +2,7 @@
 
 import { MotionConfig } from "framer-motion";
 import { ReactLenis } from "lenis/react";
+import { BrandIntro } from "@/components/layout/BrandIntro";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { MobileSiteScrub } from "@/components/motion/MobileSiteScrub";
 import { ScrollTriggerBridge } from "@/components/motion/ScrollTriggerBridge";
@@ -13,6 +14,7 @@ import { ScrollTriggerBridge } from "@/components/motion/ScrollTriggerBridge";
  * - Respects prefers-reduced-motion (Lenis turns itself off).
  * - MobileSiteScrub: FAQ-style opacity+y scrub on mobile [data-reveal] (no scale).
  * - ScrollTriggerBridge: keeps Lenis and ScrollTrigger on one clock.
+ * - BrandIntro: first-visit home splash (cold load of `/` only).
  */
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -30,10 +32,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
       }}
     >
       <MotionConfig reducedMotion="user">
-        <ScrollTriggerBridge />
-        <MobileSiteScrub />
-        {children}
-        <CookieConsent />
+        <BrandIntro>
+          <ScrollTriggerBridge />
+          <MobileSiteScrub />
+          {children}
+          <CookieConsent />
+        </BrandIntro>
       </MotionConfig>
     </ReactLenis>
   );

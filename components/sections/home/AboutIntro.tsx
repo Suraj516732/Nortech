@@ -43,7 +43,7 @@ export function AboutIntro() {
             </Reveal>
             <Reveal index={2}>
               <p className="mt-5 max-w-[46ch] text-[16px] leading-[1.55] text-charcoal/80 sm:mt-7 sm:text-[18px] sm:leading-[1.6] md:text-[20px]">
-                Part of the {site.parentGroup}. Noble ferro alloys for steel, iron, automotive and engineering — made in Kanpur, shipped worldwide.
+                Part of the {site.parentGroup}. A ferro molybdenum manufacturer in Kanpur — also FeSiMg and NORMESH for steel, iron, automotive and engineering, shipped worldwide.
               </p>
             </Reveal>
 

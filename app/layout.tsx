@@ -23,7 +23,7 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const defaultTitle = "NORTECH Ferro Alloys | Ferro molybdenum, FeSiMg & NORMESH inoculants manufacturer";
+const defaultTitle = "Ferro Molybdenum Manufacturer | NORTECH Ferro Alloys, Kanpur";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

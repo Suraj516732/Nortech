@@ -10,11 +10,11 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nofal.in",
   tagline: "We Manufacture, Not Just Supply.",
   description:
-    "NORTECH Ferro Alloys manufactures ferro molybdenum for steelmakers and ferro silicon magnesium and NORMESH inoculants for foundries. Kanpur, India. Since 1990.",
+    "NORTECH is a ferro molybdenum manufacturer in Kanpur, India — also producing ferro silicon magnesium and NORMESH inoculants for steelmakers and foundries. Since 1990.",
   foundedYear: 1990,
   parentGroup: "S.P. Group",
   summary:
-    "NORTECH Ferro Alloys Pvt. Ltd. was founded in 1990 under the S.P. Group. From our head office in Kanpur we manufacture noble ferro alloys for the steel, iron, automotive and engineering industries, in India and worldwide.",
+    "NORTECH Ferro Alloys Pvt. Ltd. was founded in 1990 under the S.P. Group. From our head office in Kanpur we are a ferro molybdenum manufacturer supplying noble ferro alloys for the steel, iron, automotive and engineering industries, in India and worldwide.",
   mission:
     "Reliable ferroalloys that improve industrial performance, backed by long-term partnerships.",
   vision:

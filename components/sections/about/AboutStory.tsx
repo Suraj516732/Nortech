@@ -63,8 +63,8 @@ export function AboutStory({ timeline }: AboutStoryProps) {
           />
 
           <p className="mt-5 max-w-[52ch] text-[15px] leading-[1.55] text-charcoal/80 sm:mt-7 sm:text-lead">
-            Part of the {site.parentGroup}. For more than 30 years we have made noble ferro alloys in Kanpur for the iron
-            and steel industry.
+            Part of the {site.parentGroup}. For more than 30 years we have been a ferro molybdenum manufacturer in Kanpur,
+            supplying noble ferro alloys to the iron and steel industry.
           </p>
           <p className="mt-3.5 max-w-[52ch] text-[14px] leading-[1.55] text-charcoal/75 max-md:hidden sm:mt-5 sm:text-[16px]">
             Consistent grades, process discipline and a direct line to the plant team — built for repeat supply, not

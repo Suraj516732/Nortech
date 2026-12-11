@@ -108,7 +108,7 @@ export function ProductsBento() {
                 <span className="text-scarlet">One manufacturer.</span>
               </>
             }
-            lead="Ferro molybdenum for steelmakers. Nodularisers and inoculants for foundries — each with defined grades, sizes and packing."
+            lead="Ferro molybdenum manufacturer for steelmakers. Nodularisers and inoculants for foundries — each with defined grades, sizes and packing."
             leadClassName="text-[15px] leading-[1.5] sm:text-[17px] sm:leading-[1.55] md:text-lead"
           />
           <Reveal className="shrink-0 lg:pb-3">

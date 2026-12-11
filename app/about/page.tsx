@@ -16,7 +16,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "About us",
   description:
-    "Founded in 1990 under the S.P. Group and headquartered in Kanpur, NORTECH manufactures noble ferro alloys for steel, iron, automotive and engineering industries worldwide.",
+    "Founded in 1990 under the S.P. Group in Kanpur, NORTECH is a ferro molybdenum manufacturer — also producing FeSiMg and NORMESH inoculants for steel, iron, automotive and engineering industries worldwide.",
   path: "/about",
 });
 
@@ -44,11 +44,11 @@ export default function AboutPage() {
         lead={
           <>
             <span className="md:hidden">
-              Founded in {site.foundedYear} under the {site.parentGroup}.
+              Ferro molybdenum manufacturer in Kanpur since {site.foundedYear}.
             </span>
             <span className="max-md:hidden">
-              Founded in {site.foundedYear} under the {site.parentGroup}. We manufacture noble ferro alloys in
-              Kanpur for steel, iron, automotive and engineering — in India and worldwide.
+              Founded in {site.foundedYear} under the {site.parentGroup}. NORTECH is a ferro molybdenum manufacturer
+              in Kanpur — also FeSiMg and NORMESH for steel, iron, automotive and engineering, in India and worldwide.
             </span>
           </>
         }

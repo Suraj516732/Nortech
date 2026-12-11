@@ -51,6 +51,8 @@ npm run deploy
 
 You get a URL like `https://nortech-admin.sanity.studio`. Bookmark it; that is the permanent admin panel.
 
+**Live Studio (deployed):** https://nortech-admin.sanity.studio
+
 **Option B — your own host (Vercel / Netlify)**
 
 - Root directory: `admin`

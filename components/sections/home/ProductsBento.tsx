@@ -5,6 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { TextLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { productHref, products, type Product } from "@/data/products";
+import { DARK_IMAGE_BLUR } from "@/lib/image-blur";
 
 function TileArrow() {
   return (
@@ -33,6 +34,9 @@ function FeatureTile({ product }: { product: Product }) {
         alt={product.image.materialAlt}
         fill
         sizes="(min-width: 1024px) 45vw, 100vw"
+        quality={65}
+        placeholder="blur"
+        blurDataURL={DARK_IMAGE_BLUR}
         className="object-cover object-center transition-transform duration-700 ease-precise group-hover:scale-[1.04]"
       />
       <div
@@ -62,6 +66,9 @@ function SideTile({ product }: { product: Product }) {
         alt={product.image.materialAlt}
         fill
         sizes="(min-width: 1024px) 22vw, 100vw"
+        quality={65}
+        placeholder="blur"
+        blurDataURL={DARK_IMAGE_BLUR}
         className="object-cover object-center transition-transform duration-700 ease-precise group-hover:scale-[1.04]"
       />
       <div
@@ -86,10 +93,11 @@ export function ProductsBento() {
     <section aria-labelledby="products-title" className="on-dark section-y relative isolate overflow-hidden bg-charcoal text-white">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <Image
-          src="/images/products/coal-texture.jpg"
+          src="/images/products/coal-texture.webp"
           alt=""
           fill
           sizes="100vw"
+          quality={60}
           loading="lazy"
           className="object-cover opacity-30"
         />

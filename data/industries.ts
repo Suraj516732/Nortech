@@ -1,9 +1,9 @@
 import type { StaticImageData } from "next/image";
-import steelImage from "@/public/images/industries/steel.jpg";
-import ironImage from "@/public/images/industries/iron.jpg";
-import foundriesImage from "@/public/images/industries/foundries.jpg";
-import automotiveImage from "@/public/images/industries/automotive.jpg";
-import engineeringImage from "@/public/images/industries/engineering.jpg";
+import steelImage from "@/public/images/industries/steel.webp";
+import ironImage from "@/public/images/industries/iron.webp";
+import foundriesImage from "@/public/images/industries/foundries.webp";
+import automotiveImage from "@/public/images/industries/automotive.webp";
+import engineeringImage from "@/public/images/industries/engineering.webp";
 
 export type IndustryProduct = { label: string; href: string };
 

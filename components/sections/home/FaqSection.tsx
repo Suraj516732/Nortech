@@ -54,7 +54,7 @@ export function FaqSection() {
                   aria-hidden="true"
                   className="pointer-events-none absolute -right-14 -bottom-16 -z-10 h-64 w-80 opacity-40 [mask-image:radial-gradient(closest-side,#000,transparent)]"
                 >
-                  <Image src="/images/products/coal-texture.jpg" alt="" fill sizes="320px" className="object-cover" />
+                  <Image src="/images/products/coal-texture.webp" alt="" fill sizes="320px" quality={60} className="object-cover" />
                 </span>
 
                 <span className="grid size-9 place-items-center rounded-tile bg-scarlet text-white sm:size-12">

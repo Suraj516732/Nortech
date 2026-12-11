@@ -6,6 +6,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { site } from "@/data/site";
 import { IsoSeal } from "@/components/ui/IsoSeal";
 import { certifications } from "@/data/certifications";
+import { DARK_IMAGE_BLUR } from "@/lib/image-blur";
 
 const facts: { icon: IconName; label: string; value: string }[] = [
   { icon: "clock", label: "Established", value: `Since ${site.foundedYear}` },
@@ -94,10 +95,13 @@ export function AboutIntro() {
             <Reveal index={1} className="relative">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-charcoal lg:aspect-[6/5] lg:[clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)]">
                 <Image
-                  src="/images/about/foundry.jpg"
+                  src="/images/about/foundry.webp"
                   alt="NORTECH plant workers in hard hats reviewing paperwork beside ferroalloy bags on the plant floor"
                   fill
                   sizes="(min-width: 1024px) 45vw, 100vw"
+                  quality={65}
+                  placeholder="blur"
+                  blurDataURL={DARK_IMAGE_BLUR}
                   className="object-cover"
                 />
               </div>

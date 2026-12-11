@@ -25,6 +25,7 @@ export function IndustryMedia({ industry, sizes, imageClassName = "", priority =
           alt={industry.imageAlt}
           fill
           sizes={sizes}
+          quality={65}
           priority={priority}
           loading={priority ? "eager" : "lazy"}
           placeholder="blur"

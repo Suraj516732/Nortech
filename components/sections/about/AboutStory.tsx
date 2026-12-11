@@ -171,7 +171,7 @@ export function AboutStory({ timeline }: AboutStoryProps) {
             >
               <motion.div className="absolute -inset-y-12 inset-x-0" style={{ y: photoY }}>
                 <Image
-                  src="/images/about/story-foundry-pour.jpg"
+                  src="/images/about/story-foundry-pour.webp"
                   alt="Foundry worker pouring molten metal in full protective gear"
                   fill
                   sizes="(min-width: 1024px) 45vw, 100vw"

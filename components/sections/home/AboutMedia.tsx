@@ -55,7 +55,7 @@ export function AboutMedia() {
         <Wipe shown={shown} delay={0} radius={16} reduce={reduce}>
           <div className="group relative aspect-[4/5] overflow-hidden rounded-[16px] bg-charcoal">
             <Image
-              src="/images/about/foundry.jpg"
+              src="/images/about/foundry.webp"
               alt="Foundry worker pouring molten metal into moulds at the NORTECH plant"
               fill
               sizes="(min-width: 1024px) 40vw, 84vw"

@@ -38,7 +38,7 @@ export function AboutTeam({ leaders }: AboutTeamProps) {
           />
         </motion.div>
 
-        <ul className="mt-8 grid gap-4 sm:mt-12 sm:gap-6 sm:grid-cols-2 lg:max-w-[960px] xl:grid-cols-4 xl:max-w-none">
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-6 lg:max-w-[960px] xl:grid-cols-4 xl:max-w-none">
           {leaders.map((leader, i) => (
             <motion.li
               key={leader.name}
@@ -48,7 +48,7 @@ export function AboutTeam({ leaders }: AboutTeamProps) {
               whileHover={reduce ? undefined : { y: -6 }}
               className="group overflow-hidden rounded-card bg-white shadow-[0_16px_40px_-32px_rgb(20_20_20/0.45)]"
             >
-              <div className="relative aspect-[4/5] max-h-[320px] overflow-hidden sm:max-h-none">
+              <div className="relative aspect-[3/4] w-full overflow-hidden md:aspect-[4/5]">
                 <motion.div
                   className="absolute inset-0"
                   initial={false}
@@ -59,26 +59,47 @@ export function AboutTeam({ leaders }: AboutTeamProps) {
                     src={leader.photo!}
                     alt={leader.name}
                     fill
-                    sizes="(min-width: 640px) 40vw, 100vw"
+                    sizes="(min-width: 1280px) 22vw, (min-width: 640px) 40vw, 50vw"
                     className="object-cover object-[center_15%] transition-transform duration-700 ease-precise group-hover:scale-[1.04] max-md:group-hover:scale-100"
                   />
                 </motion.div>
               </div>
 
-              <div className="relative px-4 pt-1 pb-4 sm:px-6 sm:pb-6">
+              <div className="relative px-3 pt-1 pb-3 md:px-6 md:pb-6">
                 <motion.span
                   aria-hidden="true"
-                  className="mb-3 block h-0.5 origin-left bg-scarlet/55 sm:mb-4"
+                  className="mb-2 block h-0.5 origin-left bg-scarlet/55 md:mb-4"
                   initial={false}
                   animate={reduce || inView ? { scaleX: 1, width: 40 } : { scaleX: 0, width: 40 }}
                   transition={{ duration: 0.6, ease: EASE, delay: reduce ? 0 : 0.42 + i * 0.14 }}
                 />
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-col items-start gap-2 md:flex-row md:items-start md:justify-between md:gap-3">
                   <div className="min-w-0">
-                    <p className="font-display text-[20px] font-bold transition-colors duration-300 group-hover:text-scarlet sm:text-h4">
+                    <p className="font-display text-[15px] font-bold transition-colors duration-300 group-hover:text-scarlet md:text-h4">
                       {leader.name}
                     </p>
-                    <p className="mt-1 text-[14px] text-charcoal/75 sm:text-[16px]">{leader.role}</p>
+                    <p className="mt-0.5 text-[12px] text-charcoal/75 md:mt-1 md:text-[16px]">{leader.role}</p>
+                    {leader.responsibility ? (
+                      <p className="mt-2 text-[13px] leading-snug text-charcoal/65 max-md:hidden md:text-[14px]">
+                        {leader.responsibility}
+                      </p>
+                    ) : (
+                      <p className="mt-2 border border-dashed border-charcoal/15 px-2 py-1.5 text-[12px] leading-snug text-charcoal/40 max-md:hidden md:text-[13px]">
+                        Responsibility — to confirm
+                      </p>
+                    )}
+                    {leader.email ? (
+                      <a
+                        href={`mailto:${leader.email}`}
+                        className="mt-2 inline-block text-[13px] font-semibold text-scarlet underline-offset-4 hover:underline max-md:hidden md:text-[14px]"
+                      >
+                        {leader.email}
+                      </a>
+                    ) : (
+                      <p className="mt-2 border border-dashed border-charcoal/15 px-2 py-1.5 text-[12px] leading-snug text-charcoal/40 max-md:hidden md:text-[13px]">
+                        Email — to confirm
+                      </p>
+                    )}
                   </div>
                   {leader.linkedin ? (
                     <a
@@ -86,9 +107,9 @@ export function AboutTeam({ leaders }: AboutTeamProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${leader.name} on LinkedIn`}
-                      className="grid size-9 shrink-0 place-items-center rounded-[8px] border border-charcoal/12 bg-white transition-colors hover:border-[#0A66C2]/40 hover:bg-[#0A66C2]/[0.06] sm:size-10"
+                      className="grid size-7 shrink-0 place-items-center rounded-[6px] border border-charcoal/12 bg-white transition-colors hover:border-[#0A66C2]/40 hover:bg-[#0A66C2]/[0.06] md:size-10 md:rounded-[8px]"
                     >
-                      <SocialBrandIcon name="linkedin" className="size-[18px] sm:size-5" tone="onLight" />
+                      <SocialBrandIcon name="linkedin" className="size-3.5 md:size-5" tone="onLight" />
                     </a>
                   ) : null}
                 </div>

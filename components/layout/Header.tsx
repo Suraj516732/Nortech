@@ -328,8 +328,10 @@ export function Header() {
         inert={!menuOpen}
         aria-hidden={!menuOpen}
         style={{ top: menuTop, height: `calc(100dvh - ${menuTop}px)` }}
-        className={`fixed inset-y-0 right-0 z-[49] w-full max-w-full overflow-y-auto border-t border-charcoal/10 bg-white shadow-[-24px_0_48px_-28px_rgb(20_20_20/0.35)] will-change-transform lg:hidden ${drawerTransition} transition-transform ${
-          menuOpen ? "translate-x-0" : "pointer-events-none translate-x-full"
+        className={`fixed inset-y-0 right-0 z-[49] w-full max-w-full overflow-y-auto border-t border-charcoal/10 bg-white will-change-transform lg:hidden ${drawerTransition} transition-[transform,box-shadow,visibility] ${
+          menuOpen
+            ? "visible translate-x-0 shadow-[-24px_0_48px_-28px_rgb(20_20_20/0.35)]"
+            : "pointer-events-none invisible translate-x-[calc(100%+24px)] shadow-none"
         }`}
         data-lenis-prevent=""
       >

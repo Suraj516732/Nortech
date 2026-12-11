@@ -33,7 +33,7 @@ export function BackToTop() {
       aria-label="Back to top"
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
-      className={`on-dark grid size-10 place-items-center rounded-full bg-charcoal text-white shadow-[0_10px_24px_-8px_rgb(20_20_20/0.5)] ring-1 ring-white/15 transition-[opacity,transform] duration-300 ease-precise hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-white md:size-14 md:shadow-[0_12px_32px_-8px_rgb(20_20_20/0.55)] ${
+      className={`on-dark hidden size-10 place-items-center rounded-full bg-charcoal text-white shadow-[0_10px_24px_-8px_rgb(20_20_20/0.5)] ring-1 ring-white/15 transition-[opacity,transform] duration-300 ease-precise hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-white md:grid md:size-14 md:shadow-[0_12px_32px_-8px_rgb(20_20_20/0.55)] ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >

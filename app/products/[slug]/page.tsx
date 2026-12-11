@@ -4,16 +4,19 @@ import { PageTransition } from "@/components/layout/PageTransition";
 import { PageHero } from "@/components/ui/PageHero";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { ReadMore } from "@/components/ui/ReadMore";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { SpecTable } from "@/components/ui/SpecTable";
 import { Accordion } from "@/components/ui/Accordion";
 import { Icon } from "@/components/ui/Icon";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { BrandElement } from "@/components/brand/BrandElement";
 import { ProductCard } from "@/components/sections/ProductCard";
+import { ProductPackApps } from "@/components/sections/product/ProductPackApps";
+import { ProductSpecs } from "@/components/sections/product/ProductSpecs";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { faqJsonLd } from "@/components/sections/home/FaqSection";
 import { datasheetHref, getProduct, productHref, products, quoteHrefFor } from "@/data/products";
+import { capitaliseAudience, featureIcon } from "@/lib/product-ui";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -33,38 +36,40 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   });
 }
 
+/** Mobile-only section rhythm (48px). Tablet/desktop keep `.section-y`. */
+const sectionPad = "section-y max-md:[padding-block:48px]";
+
 export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) notFound();
 
   const related = products.filter((item) => item.key !== product.key);
-  const glance = [
-    { label: "For", value: product.audience.replace("For ", "") },
-    { label: "Grades", value: product.specs ? product.specs.rows.map((row) => row.grade).join(", ") : "On request" },
-    { label: "Packing", value: product.packing ? product.packing.join(" · ") : "On request" },
-    { label: "Minimum order", value: site.moq.label },
-  ];
+  const audienceLabel = capitaliseAudience(product.audience);
+  const [overviewFirst, ...overviewRest] = product.description;
 
   return (
     <PageTransition>
       <PageHero
+        productLayout
         eyebrow={`${product.audience} · ${product.symbol ?? product.name}`}
         title={product.name}
         lead={product.summary}
-        image={{ src: product.image.hero, alt: "" }}
         crumbs={[{ label: "Products", href: "/products" }, { label: product.name }]}
         aside={
-          <div className="relative mx-auto flex h-[440px] w-[340px] items-end justify-center">
-            <div className="absolute inset-x-6 bottom-0 h-3/4 bg-gradient-to-t from-scarlet/45 to-transparent blur-2xl" aria-hidden="true" />
+          <div className="relative mx-auto flex w-full max-w-[min(100%,420px)] items-end justify-center max-md:h-[240px] max-md:max-w-none md:aspect-[3/4]">
             <Image
               src={product.image.bag}
               alt={product.image.alt}
               width={370}
               height={537}
               priority
-              sizes="300px"
-              className="relative h-[420px] w-auto drop-shadow-[0_40px_40px_rgb(0_0_0/0.6)]"
+              sizes="(min-width: 1024px) 420px, 70vw"
+              className="relative h-full max-h-[240px] w-auto object-contain drop-shadow-[0_28px_40px_rgb(0_0_0/0.45)] md:h-[92%] md:max-h-none"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-[2%] left-1/2 h-3 w-[58%] -translate-x-1/2 rounded-[100%] bg-black/45 blur-md md:h-4"
             />
           </div>
         }
@@ -77,12 +82,28 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </ButtonLink>
       </PageHero>
 
-      {/* Overview */}
-      <section aria-labelledby="overview-title" className="on-light section-y bg-white">
-        <div className="container-x grid gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
+      {/* Overview — sticky glance stays inside this section only */}
+      <section aria-labelledby="overview-title" className={`on-light bg-white ${sectionPad}`}>
+        <div className="container-x grid items-start gap-14 max-md:gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
           <div>
             <SectionHeading id="overview-title" eyebrow="Overview" title={`What ${product.symbol ?? product.name} does.`} />
-            <div className="mt-8 grid max-w-[64ch] gap-5 text-lead text-charcoal/80">
+            {/* Mobile: first paragraph + Read more */}
+            <div className="mt-6 max-w-[64ch] text-lead text-charcoal/80 md:hidden">
+              <ReadMore
+                preview={<p>{overviewFirst}</p>}
+                rest={
+                  overviewRest.length ? (
+                    <div className="mt-5 grid gap-5">
+                      {overviewRest.map((paragraph) => (
+                        <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+                      ))}
+                    </div>
+                  ) : null
+                }
+              />
+            </div>
+            {/* Tablet / desktop: full copy */}
+            <div className="mt-8 hidden max-w-[64ch] gap-5 text-lead text-charcoal/80 md:grid">
               {product.description.map((paragraph, i) => (
                 <Reveal key={paragraph.slice(0, 24)} index={i + 2}>
                   <p>{paragraph}</p>
@@ -90,41 +111,128 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
               ))}
             </div>
           </div>
-          <Reveal className="self-start">
-            <aside aria-label="At a glance" className="rounded-card border-t-2 border-scarlet bg-tint p-8">
-              <h2 className="font-display text-h4 font-bold">At a glance</h2>
-              <dl className="mt-6 grid gap-5">
-                {glance.map((row) => (
-                  <div key={row.label} className="grid gap-1 border-b border-charcoal/10 pb-5 last:border-0 last:pb-0">
-                    <dt className="text-label font-semibold tracking-[0.14em] text-charcoal/70 uppercase">{row.label}</dt>
-                    <dd className="font-semibold">{row.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <ButtonLink href={datasheetHref(product)} variant="outlineDark" icon="download" className="mt-8 w-full">
-                Request datasheet
-              </ButtonLink>
-            </aside>
-          </Reveal>
+          <aside
+            aria-label="At a glance"
+            className="rounded-card border-t-2 border-scarlet bg-tint p-5 md:p-8 lg:sticky lg:top-28 lg:self-start"
+          >
+            <h2 className="font-display text-h4 font-bold">At a glance</h2>
+            {/* Mobile glance layout */}
+            <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 md:hidden">
+              <div className="grid gap-1 border-b border-charcoal/10 pb-4">
+                <dt className="text-label font-semibold tracking-[0.14em] text-charcoal/70 uppercase">For</dt>
+                <dd className="text-[14px] font-semibold">{audienceLabel}</dd>
+              </div>
+              <div className="grid gap-1 border-b border-charcoal/10 pb-4">
+                <dt className="text-label font-semibold tracking-[0.14em] text-charcoal/70 uppercase">Grades</dt>
+                <dd className="text-[14px] font-semibold">
+                  {product.specs ? product.specs.rows.map((row) => row.grade).join(", ") : "On request"}
+                </dd>
+              </div>
+              <div className="col-span-2 grid gap-1 border-b border-charcoal/10 pb-4">
+                <dt className="text-label font-semibold tracking-[0.14em] text-charcoal/70 uppercase">Packing</dt>
+                <dd className="text-[14px] font-semibold">
+                  {product.packing ? (
+                    <ul className="grid gap-1.5">
+                      {product.packing.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    "On request"
+                  )}
+                </dd>
+              </div>
+              <div className="grid gap-1">
+                <dt className="text-label font-semibold tracking-[0.14em] text-charcoal/70 uppercase">Minimum order</dt>
+                <dd className="text-[14px] font-semibold">{site.moq.label}</dd>
+              </div>
+              {product.leadTime ? (
+                <div className="grid gap-1">
+                  <dt className="text-label font-semibold tracking-[0.14em] text-charcoal/70 uppercase">Lead time</dt>
+                  <dd className="text-[14px] font-semibold">{product.leadTime}</dd>
+                </div>
+              ) : null}
+            </dl>
+            {/* Tablet / desktop glance — unchanged stack */}
+            <dl className="mt-6 hidden gap-5 md:grid">
+              <div className="grid gap-1 border-b border-charcoal/10 pb-5">
+                <dt className="text-label font-semibold tracking-[0.14em] text-charcoal/70 uppercase">For</dt>
+                <dd className="font-semibold">{audienceLabel}</dd>
+              </div>
+              <div className="grid gap-1 border-b border-charcoal/10 pb-5">
+                <dt className="text-label font-semibold tracking-[0.14em] text-charcoal/70 uppercase">Grades</dt>
+                <dd className="font-semibold">
+                  {product.specs ? product.specs.rows.map((row) => row.grade).join(", ") : "On request"}
+                </dd>
+              </div>
+              <div className="grid gap-1 border-b border-charcoal/10 pb-5">
+                <dt className="text-label font-semibold tracking-[0.14em] text-charcoal/70 uppercase">Packing</dt>
+                <dd className="font-semibold">
+                  {product.packing ? (
+                    <ul className="grid gap-1.5">
+                      {product.packing.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    "On request"
+                  )}
+                </dd>
+              </div>
+              {product.leadTime ? (
+                <div className="grid gap-1 border-b border-charcoal/10 pb-5">
+                  <dt className="text-label font-semibold tracking-[0.14em] text-charcoal/70 uppercase">Lead time</dt>
+                  <dd className="font-semibold">{product.leadTime}</dd>
+                </div>
+              ) : null}
+              <div className="grid gap-1">
+                <dt className="text-label font-semibold tracking-[0.14em] text-charcoal/70 uppercase">Minimum order</dt>
+                <dd className="font-semibold">{site.moq.label}</dd>
+              </div>
+            </dl>
+            <ButtonLink href={datasheetHref(product)} variant="outlineDark" icon="download" className="mt-6 w-full md:mt-8">
+              Request datasheet
+            </ButtonLink>
+          </aside>
         </div>
       </section>
 
       {/* Features */}
-      <section aria-labelledby="features-title" className="on-dark section-y relative isolate overflow-hidden bg-charcoal text-white">
+      <section
+        aria-labelledby="features-title"
+        className={`on-dark relative isolate overflow-hidden bg-charcoal text-white ${sectionPad}`}
+      >
         <BrandElement
-          className="pointer-events-none absolute -bottom-40 -left-40 -z-10 w-[520px]"
+          className="pointer-events-none absolute -bottom-40 -left-40 -z-10 w-[520px] max-md:hidden"
           colorClass="text-scarlet"
           style={{ opacity: 0.18 }}
         />
         <div className="container-x">
           <SectionHeading id="features-title" tone="dark" eyebrow="Key features" title="Why buyers specify it." />
-          <ol className="mt-14 grid gap-5 md:grid-cols-3">
+          <ol className="mt-8 grid gap-3 md:mt-14 md:grid-cols-3 md:gap-5">
             {product.features.map((feature, i) => (
               <Reveal as="li" key={feature.title} index={i}>
-                <article className="h-full rounded-card border border-white/10 bg-white/[0.03] p-8">
-                  <p className="font-display text-[56px] leading-none font-bold text-white/25">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="mt-8 font-display text-h4 font-bold">{feature.title}</h3>
-                  <p className="mt-3 text-white/75">{feature.text}</p>
+                <article className="group relative h-full overflow-hidden rounded-card border border-white/10 bg-white/[0.03] p-4 md:p-8">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-scarlet transition-transform duration-500 ease-precise group-hover:scale-x-100 motion-reduce:scale-x-100 motion-reduce:transition-none max-md:hidden"
+                  />
+                  {/* Mobile: compact horizontal row */}
+                  <div className="flex items-start gap-3.5 md:block">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-[10px] border border-scarlet/35 text-scarlet md:size-12 md:rounded-[12px]">
+                      <Icon
+                        name={featureIcon(feature.title, product.path)}
+                        className="size-5 md:size-6"
+                        strokeWidth={1.6}
+                      />
+                    </span>
+                    <div className="min-w-0 md:mt-8">
+                      <h3 className="font-display text-[17px] leading-snug font-bold md:text-h4">{feature.title}</h3>
+                      <p className="mt-1.5 text-[14px] leading-snug text-white/75 md:mt-3 md:text-[16px] md:leading-normal">
+                        {feature.text}
+                      </p>
+                    </div>
+                  </div>
                 </article>
               </Reveal>
             ))}
@@ -133,26 +241,26 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       </section>
 
       {/* Specifications */}
-      <section aria-labelledby="specs-title" className="on-light section-y bg-white">
+      <section aria-labelledby="specs-title" className={`on-light bg-white ${sectionPad}`}>
         <div className="container-x">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-6 max-md:gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
             <SectionHeading
               id="specs-title"
               eyebrow="Specifications"
               title="Grades and chemistry."
               lead={product.specs ? "Typical composition by grade. Ask for the full datasheet with sizing." : undefined}
             />
-            <Reveal className="shrink-0 lg:pb-3">
+            <Reveal className="shrink-0 max-md:hidden lg:pb-3">
               <ButtonLink href={datasheetHref(product)} icon="download">
                 Request datasheet
               </ButtonLink>
             </Reveal>
           </div>
-          <Reveal className="mt-12">
+          <Reveal className="mt-8 md:mt-12">
             {product.specs ? (
-              <SpecTable data={product.specs} caption={`${product.name} grades and chemical composition`} />
+              <ProductSpecs data={product.specs} caption={`${product.name} grades and chemical composition`} />
             ) : (
-              <div className="rounded-card border border-charcoal/10 bg-tint p-10">
+              <div className="rounded-card border border-charcoal/10 bg-tint p-10 max-md:p-5">
                 <p className="max-w-[52ch] text-lead">
                   Grades and sizes are matched to your process. Request the datasheet and our team will send the current
                   specification.
@@ -163,52 +271,20 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </div>
       </section>
 
-      {/* Packing and applications */}
-      <section aria-label="Packing and applications" className="on-light section-y bg-tint">
-        <div className="container-x grid gap-6 md:grid-cols-2">
-          {product.packing ? (
-            <Reveal>
-              <article className="h-full rounded-card bg-white p-8 md:p-10">
-                <span className="grid size-14 place-items-center rounded-tile bg-charcoal text-white">
-                  <Icon name="package" className="size-7" strokeWidth={1.4} />
-                </span>
-                <h2 className="mt-6 font-display text-h3 font-bold">Packing</h2>
-                <ul className="mt-6 grid gap-3">
-                  {product.packing.map((item) => (
-                    <li key={item} className="flex items-center gap-3">
-                      <Icon name="check" className="size-5 text-scarlet" strokeWidth={2} />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                {product.packingNote ? <p className="mt-5 text-charcoal/70">{product.packingNote}</p> : null}
-              </article>
-            </Reveal>
-          ) : null}
-          <Reveal index={1}>
-            <article className="h-full rounded-card bg-white p-8 md:p-10">
-              <span className="grid size-14 place-items-center rounded-tile bg-charcoal text-white">
-                <Icon name={product.path === "steel" ? "steel" : "foundries"} className="size-7" strokeWidth={1.4} />
-              </span>
-              <h2 className="mt-6 font-display text-h3 font-bold">Applications</h2>
-              <ul className="mt-6 grid gap-3">
-                {product.applications.map((item) => (
-                  <li key={item} className="flex items-center gap-3">
-                    <Icon name="check" className="size-5 text-scarlet" strokeWidth={2} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </Reveal>
-        </div>
-      </section>
+      <ProductPackApps product={product} />
 
       {/* FAQ */}
-      <section aria-labelledby="product-faq-title" className="on-light section-y bg-white">
-        <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <SectionHeading id="product-faq-title" eyebrow="FAQ" title={`${product.symbol ?? product.name} questions.`} />
-          <Reveal>
+      <section aria-labelledby="product-faq-title" className={`on-light bg-white ${sectionPad}`}>
+        <div className="container-x">
+          <Reveal className="mx-auto max-w-[720px] text-center max-md:mx-0 max-md:max-w-none max-md:text-left">
+            <SectionHeading
+              id="product-faq-title"
+              eyebrow="FAQ"
+              title={`${product.symbol ?? product.name} questions.`}
+              className="mx-auto max-md:mx-0"
+            />
+          </Reveal>
+          <Reveal index={1} className="mx-auto mt-8 max-w-[820px] max-md:mt-8 sm:mt-14">
             <Accordion items={product.faqs} />
           </Reveal>
         </div>
@@ -216,10 +292,13 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       </section>
 
       {/* Related */}
-      <section aria-labelledby="related-title" className="on-dark section-y relative isolate overflow-hidden bg-charcoal text-white">
+      <section
+        aria-labelledby="related-title"
+        className={`on-dark relative isolate overflow-hidden bg-charcoal text-white ${sectionPad}`}
+      >
         <div className="container-x">
           <SectionHeading id="related-title" tone="dark" eyebrow="Also from NORTECH" title="Other products." />
-          <ul className="mt-12 grid gap-6 md:grid-cols-2">
+          <ul className="mt-8 grid gap-6 md:mt-12 md:grid-cols-2">
             {related.map((item, i) => (
               <Reveal as="li" key={item.key} index={i}>
                 <ProductCard product={item} tone="dark" />
@@ -229,7 +308,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </div>
       </section>
 
-      <CtaBand lead={`Tell us the ${product.symbol ?? product.name} grade, size and quantity you need. We manufacture to your order.`} />
+      <div className="max-md:pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:pb-0">
+        <CtaBand lead={`Tell us the ${product.symbol ?? product.name} grade, size and quantity you need. We manufacture to your order.`} />
+      </div>
 
       <JsonLd
         data={{

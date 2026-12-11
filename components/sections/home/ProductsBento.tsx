@@ -29,14 +29,15 @@ function FeatureTile({ product }: { product: Product }) {
       href={productHref(product)}
       className="group relative isolate flex h-full min-h-[220px] flex-col justify-end overflow-hidden rounded-card bg-tint sm:min-h-[360px] md:min-h-[460px] lg:min-h-[700px]"
     >
+      <span className="absolute inset-0 -z-20 bg-[#1C1C1C]" aria-hidden="true" />
       <Image
-        src="/images/products/packaging-range.jpg"
-        alt="NORTECH ferro molybdenum packed in branded steel drum and bags"
+        src={product.image.bag}
+        alt={product.image.alt}
         fill
         sizes="(min-width: 1024px) 45vw, 100vw"
-        className="-z-20 object-cover object-[50%_40%] transition-transform duration-[1200ms] ease-precise group-hover:scale-[1.05]"
+        className="-z-20 object-contain object-[center_42%] p-6 transition-transform duration-[1200ms] ease-precise group-hover:scale-[1.04] sm:p-10 lg:p-14"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal via-charcoal/70 to-transparent" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal via-charcoal/55 to-transparent" />
       <TileArrow />
       <div className="p-5 sm:p-7 md:p-10">
         <div className="max-w-[40ch]">

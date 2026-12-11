@@ -30,6 +30,12 @@ export type IconName =
   | "engineering"
   | "globe"
   | "shield"
+  | "award"
+  | "leaf"
+  | "hard-hat"
+  | "drum"
+  | "jumbo-bag"
+  | "gunny-bag"
   | "download"
   | "pause"
   | "play";
@@ -210,6 +216,47 @@ const PATHS: Record<IconName, React.ReactNode> = {
     <>
       <path d="M12 3 5 6v6c0 4.4 3 7.7 7 9 4-1.3 7-4.6 7-9V6l-7-3Z" />
       <path d="m9 12 2 2 4-4" />
+    </>
+  ),
+  award: (
+    <>
+      <circle cx="12" cy="9" r="5.5" />
+      <path d="M9.2 13.8 8 21l4-2.2L16 21l-1.2-7.2" />
+    </>
+  ),
+  leaf: (
+    <>
+      <path d="M5 19C5 11 11 5 19 5c0 8-6 14-14 14Z" />
+      <path d="M5 19c4-4 7-8 9.5-12.5" />
+    </>
+  ),
+  "hard-hat": (
+    <>
+      <path d="M4 15.5h16" />
+      <path d="M5.5 15.5V13a6.5 6.5 0 0 1 13 0v2.5" />
+      <path d="M10.5 7.2V5.5h3v1.7" />
+      <path d="M3.5 18h17" />
+    </>
+  ),
+  drum: (
+    <>
+      <ellipse cx="12" cy="5.5" rx="7" ry="2.4" />
+      <path d="M5 5.5v13c0 1.3 3.1 2.4 7 2.4s7-1.1 7-2.4v-13" />
+      <path d="M5 10c0 1.3 3.1 2.4 7 2.4s7-1.1 7-2.4M5 14.5c0 1.3 3.1 2.4 7 2.4s7-1.1 7-2.4" />
+    </>
+  ),
+  "jumbo-bag": (
+    <>
+      <path d="M7 9.5h10l1.2 11.2H5.8L7 9.5Z" />
+      <path d="M8.2 9.5 9.5 4.5h5L15.8 9.5" />
+      <path d="M9.5 4.5V3M14.5 4.5V3M12 4.5V3" />
+    </>
+  ),
+  "gunny-bag": (
+    <>
+      <path d="M7.5 8.5h9l1 12.2H6.5L7.5 8.5Z" />
+      <path d="M8.5 8.5c0-2 1.5-3.5 3.5-3.5s3.5 1.5 3.5 3.5" />
+      <path d="M8 13.5h8M8 17h8" strokeOpacity="0.7" />
     </>
   ),
   download: <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />,

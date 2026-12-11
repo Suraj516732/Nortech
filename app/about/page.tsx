@@ -1,6 +1,7 @@
 import { PageTransition } from "@/components/layout/PageTransition";
 import { PageHero } from "@/components/ui/PageHero";
 import { ButtonLink } from "@/components/ui/Button";
+import { AboutPlant } from "@/components/sections/about/AboutPlant";
 import { AboutPurpose } from "@/components/sections/about/AboutPurpose";
 import { AboutStory } from "@/components/sections/about/AboutStory";
 import { AboutTeam } from "@/components/sections/about/AboutTeam";
@@ -39,22 +40,44 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About NORTECH"
         title="Local roots. Global reach."
-        lead={`Founded in ${site.foundedYear} under the ${site.parentGroup}. We manufacture noble ferro alloys in Kanpur for steel, iron, automotive and engineering — in India and worldwide.`}
+        titleClassName="max-md:!text-[36px] max-md:leading-[1.08]"
+        lead={
+          <>
+            <span className="md:hidden">
+              Founded in {site.foundedYear} under the {site.parentGroup}.
+            </span>
+            <span className="max-md:hidden">
+              Founded in {site.foundedYear} under the {site.parentGroup}. We manufacture noble ferro alloys in
+              Kanpur for steel, iron, automotive and engineering — in India and worldwide.
+            </span>
+          </>
+        }
         image={{
-          src: "/images/about/team-plant-hero.jpg",
+          src: "/images/about/team-plant-hero-v2.jpg",
           alt: "NORTECH leadership with plant team on the shop floor",
         }}
+        overlay="split"
         crumbs={[{ label: "About" }]}
       >
-        <ButtonLink href={quoteHref} className="!h-11 !gap-2 !px-5 !text-[14px] sm:!h-12 sm:!px-6 sm:!text-[15px] [&_svg]:!size-4">
+        <ButtonLink
+          href={quoteHref}
+          className="max-md:!h-10 max-md:!gap-1.5 max-md:!px-4 max-md:!text-[13px] max-md:[&_svg]:!size-3.5 !h-11 !gap-2 !px-5 !text-[14px] sm:!h-12 sm:!px-6 sm:!text-[15px] [&_svg]:!size-4"
+        >
           Request a Quote
         </ButtonLink>
-        <ButtonLink href="/why-us" variant="outlineLight" icon={null} className="!h-11 !px-5 !text-[14px] sm:!h-12 sm:!px-6 sm:!text-[15px]">
+        <ButtonLink
+          href="/why-us"
+          variant="outlineLight"
+          icon={null}
+          className="max-md:!h-10 max-md:!px-4 max-md:!text-[13px] !h-11 !px-5 !text-[14px] sm:!h-12 sm:!px-6 sm:!text-[15px]"
+        >
           Why NORTECH
         </ButtonLink>
       </PageHero>
 
       <AboutStory timeline={timeline} />
+
+      <AboutPlant />
 
       <AboutPurpose />
 

@@ -8,6 +8,7 @@ The public site (`../`) and this admin app are separate. You can deploy them on 
 
 1. Create a free account at [sanity.io/manage](https://www.sanity.io/manage) → **Create project** → name it `NORTECH`.
 2. Copy the **Project ID**.
+   - Live NORTECH project ID: `f8w807c3` (dataset: `production`).
 3. In this folder:
 
 ```bash

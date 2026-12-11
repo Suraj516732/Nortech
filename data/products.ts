@@ -48,7 +48,10 @@ export type Product = {
   image: {
     hero: string;
     bag: string;
+    /** Macro material texture (alloy / inoculant pile) for cards and section backdrops. */
+    material: string;
     alt: string;
+    materialAlt: string;
   };
 };
 
@@ -150,7 +153,9 @@ export const products: Product[] = [
     image: {
       hero: "/images/hero/femo.jpg",
       bag: "/images/products/bag-femo-v2.webp",
+      material: "/images/products/material-femo.jpg",
       alt: "NORTECH ferro molybdenum industrial bag with scarlet product band",
+      materialAlt: "Close-up of ferro molybdenum alloy chunks with metallic iridescence",
     },
   },
   {
@@ -235,7 +240,9 @@ export const products: Product[] = [
     image: {
       hero: "/images/hero/fesimg.jpg",
       bag: "/images/products/bag-fesimg-v2.webp",
+      material: "/images/products/material-fesimg.jpg",
       alt: "NORTECH ferro silicon magnesium bag with scarlet product band",
+      materialAlt: "Close-up of crushed ferro silicon magnesium granules on a dark background",
     },
   },
   {
@@ -318,7 +325,9 @@ export const products: Product[] = [
     image: {
       hero: "/images/hero/normesh.jpg",
       bag: "/images/products/bag-normesh-v2.webp",
+      material: "/images/products/material-normesh.jpg",
       alt: "NORTECH NORMESH inoculants bag with scarlet product band",
+      materialAlt: "Close-up of dark NORMESH inoculant grains",
     },
   },
 ];

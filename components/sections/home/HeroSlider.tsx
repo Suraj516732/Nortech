@@ -217,9 +217,9 @@ export function HeroSlider() {
       </div>
 
       {/* Text */}
-      <div className="container-x relative flex flex-1 items-center justify-center pt-[104px] pb-10 md:pt-[150px] md:pb-14">
+      <div className="container-x relative flex flex-1 items-end justify-center pt-[104px] pb-16 max-md:pb-20 md:items-center md:pt-[150px] md:pb-14">
         <div
-          className="mx-auto w-full max-w-[960px] text-center"
+          className="mx-auto w-full max-w-[960px] text-center max-md:mb-10"
           role="group"
           aria-roledescription="slide"
           aria-label={`${index + 1} of ${count}`}
@@ -233,11 +233,11 @@ export function HeroSlider() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25, ease: EASE }}
             >
-              <h2 className="text-h2 font-bold text-white md:text-[length:clamp(40px,5.2vw,72px)]">
+              <h2 className="text-[clamp(32px,8.4vw,40px)] leading-[1.08] font-bold tracking-[-0.02em] text-white md:text-[length:clamp(40px,5.2vw,72px)] md:leading-[var(--text-h2--line-height)] md:tracking-[var(--text-h2--letter-spacing)]">
                 {revealHero || reduce ? <RevealWords text={slide.headline} /> : slide.headline}
               </h2>
               <motion.p
-                className="mx-auto mt-5 max-w-[52ch] text-[15px] leading-[1.55] text-white/80 md:mt-6 md:text-[clamp(17px,1.4vw,20px)] md:leading-[1.6]"
+                className="mx-auto mt-3.5 max-w-[36ch] text-[13px] leading-[1.5] text-white/75 sm:mt-5 sm:max-w-[52ch] sm:text-[15px] sm:leading-[1.55] sm:text-white/80 md:mt-6 md:text-[clamp(17px,1.4vw,20px)] md:leading-[1.6]"
                 initial={false}
                 animate={revealHero || reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
                 transition={{ duration: 0.6, ease: EASE, delay: revealHero ? 0.2 : 0 }}
@@ -247,15 +247,23 @@ export function HeroSlider() {
             </motion.div>
           </AnimatePresence>
           <motion.div
-            className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center sm:gap-4 md:mt-10"
+            className="mx-auto mt-5 flex w-full max-w-[280px] flex-col gap-2 sm:mt-8 sm:max-w-none sm:flex-row sm:justify-center sm:gap-4 md:mt-10"
             initial={false}
             animate={revealHero || reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
             transition={{ duration: 0.55, ease: EASE, delay: revealHero ? 0.32 : 0 }}
           >
-            <ButtonLink href={slide.quoteHref} className="h-[52px]! w-full px-7 sm:w-auto">
+            <ButtonLink
+              href={slide.quoteHref}
+              className="h-10! w-full gap-1.5 px-4 text-[13px] sm:h-[52px]! sm:w-auto sm:gap-3 sm:px-7 sm:text-[15px] [&_svg]:size-4 sm:[&_svg]:size-[18px]"
+            >
               Request a Quote
             </ButtonLink>
-            <ButtonLink href="/products" variant="outlineLight" icon={null} className="h-[52px]! w-full border-white/40 px-7 sm:w-auto">
+            <ButtonLink
+              href="/products"
+              variant="outlineLight"
+              icon={null}
+              className="h-10! w-full border-white/40 px-4 text-[13px] sm:h-[52px]! sm:w-auto sm:px-7 sm:text-[15px]"
+            >
               Explore Products
             </ButtonLink>
           </motion.div>

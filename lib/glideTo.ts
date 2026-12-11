@@ -6,16 +6,22 @@ type ViewTransitionDocument = Document & {
   startViewTransition?: (update: () => void) => { finished: Promise<void> };
 };
 
+export type GlideOptions = {
+  /**
+   * Always one continuous eased scroll — no View Transition “dissolve”.
+   * Use for back-to-top and other controls that should feel smooth on mobile.
+   */
+  continuous?: boolean;
+};
+
 /**
- * Scrolls the page to `top` (document Y in px) without the lag of dragging the whole page past the screen.
+ * Scrolls the page to `top` (document Y in px).
  *
- * - Short trip (up to ~1.6 screens): one eased Lenis glide.
- * - Long trip (e.g. top of the home page to the quote band): the screens in between are never painted. The page
- *   dissolves to a spot about one screen short of the target (View Transitions API, a quick crossfade with no
- *   scrolling work), then glides the last stretch into place. Browsers without the API jump, then glide.
- * - Reduced motion: an instant jump.
+ * - Mobile / touch / `continuous`: one eased Lenis glide (no flash jump).
+ * - Desktop long trip: dissolve to near-target via View Transitions, then glide the last stretch.
+ * - Reduced motion: instant jump.
  */
-export function glideTo(lenis: Lenis | undefined, top: number) {
+export function glideTo(lenis: Lenis | undefined, top: number, options: GlideOptions = {}) {
   const target = Math.max(0, Math.round(top));
   const from = window.scrollY;
   const distance = Math.abs(target - from);
@@ -25,8 +31,14 @@ export function glideTo(lenis: Lenis | undefined, top: number) {
     if (lenis) lenis.scrollTo(to, { immediate: true, force: true });
     else window.scrollTo({ top: to, behavior: "auto" });
   };
+
   const glide = (to: number) => {
-    const duration = Math.min(1.5, Math.max(0.7, Math.abs(to - window.scrollY) / 1400));
+    const travel = Math.abs(to - window.scrollY);
+    // Mobile needs a touch longer ease so long trips don’t feel snappy or stalled.
+    const isMobile = window.matchMedia("(max-width: 1023px), (pointer: coarse)").matches;
+    const duration = isMobile
+      ? Math.min(1.85, Math.max(0.55, travel / 2000))
+      : Math.min(1.5, Math.max(0.7, travel / 1400));
     if (lenis) lenis.scrollTo(to, { duration, easing: easeInOutCubic, force: true });
     else window.scrollTo({ top: to, behavior: "smooth" });
   };
@@ -35,7 +47,13 @@ export function glideTo(lenis: Lenis | undefined, top: number) {
     jump(target);
     return;
   }
-  if (distance <= vh * 1.6) {
+
+  const preferContinuous =
+    options.continuous ||
+    window.matchMedia("(max-width: 1023px)").matches ||
+    window.matchMedia("(pointer: coarse)").matches;
+
+  if (preferContinuous || distance <= vh * 1.6) {
     glide(target);
     return;
   }

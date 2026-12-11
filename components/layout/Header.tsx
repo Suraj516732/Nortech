@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type Lenis from "lenis";
 import { useLenis } from "lenis/react";
 import { glideTo } from "@/lib/glideTo";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
@@ -52,7 +53,7 @@ export function Header() {
   // Lenis drives scroll — keep the solid header in lockstep with smooth scrolling (no window.scrollY lag).
   const lenis = useLenis(
     useCallback(
-      (instance) => {
+      (instance: Lenis) => {
         syncScrolled(instance.scroll);
       },
       [syncScrolled],
@@ -83,7 +84,10 @@ export function Header() {
     if (!menuOpen) return;
     lenis?.stop();
     document.body.classList.add("is-locked");
-    menuRef.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+    // Focus after the drawer starts sliding so the open doesn’t feel like a hard cut.
+    const focusTimer = window.setTimeout(() => {
+      menuRef.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus({ preventScroll: true });
+    }, 180);
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") return closeMenu(true);
@@ -106,6 +110,7 @@ export function Header() {
     document.addEventListener("keydown", onKey);
     mq.addEventListener("change", onChange);
     return () => {
+      window.clearTimeout(focusTimer);
       lenis?.start();
       document.body.classList.remove("is-locked");
       document.removeEventListener("keydown", onKey);
@@ -172,7 +177,7 @@ export function Header() {
   const onLogoClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (pathname !== "/") return;
     event.preventDefault();
-    glideTo(lenis, 0);
+    glideTo(lenis, 0, { continuous: true });
   };
 
   /** If this page has the scarlet quote band with the form, glide down to it; otherwise follow the link to the Contact page. */
@@ -206,16 +211,16 @@ export function Header() {
       style={{ viewTransitionName: "site-header" }}
       ref={headerRef}
     >
-      <div className="container-x flex items-center justify-between">
+      <div className="container-x flex items-center justify-between gap-3 max-lg:px-5">
         <Link
           href="/"
           aria-label="NORTECH Ferro Alloys, home"
-          className={`pr-5 xl:pr-6 py-3.5 lg:transition-[padding] lg:duration-300 lg:ease-precise ${scrolled ? "lg:py-3" : "lg:py-5"}`}
+          className={`shrink-0 pr-2 py-3.5 sm:pr-5 xl:pr-6 lg:transition-[padding] lg:duration-300 lg:ease-precise ${scrolled ? "lg:py-3" : "lg:py-5"}`}
           onClick={onLogoClick}
         >
           {/* Mobile: fixed logo size — resizing mid-scroll caused the laggy header morph. */}
           <span className="flex lg:hidden">
-            <HeaderLogo height={30} overHero={!solid} withDark />
+            <HeaderLogo height={28} overHero={!solid} withDark />
           </span>
           <span className="hidden lg:flex">
             <HeaderLogo height={scrolled ? 38 : 44} overHero={!solid} withDark />
@@ -263,8 +268,9 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
-          <span className="hidden min-[420px]:block">
+        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+          {/* Desktop only — many phones are ≥420px CSS wide, so a 420px show-rule looked like "mobile" on device. */}
+          <span className="hidden lg:block">
             <ButtonLink
               href={quoteHref}
               className={`px-4 text-[14px] sm:px-6 sm:text-[15px] h-11! lg:transition-[height] lg:duration-300 lg:ease-precise ${
@@ -282,7 +288,7 @@ export function Header() {
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((value) => !value)}
-            className={`grid size-10 place-items-center rounded-control border transition-colors duration-500 ease-out max-lg:duration-[420ms] lg:duration-300 lg:ease-precise lg:hidden ${
+            className={`grid size-11 place-items-center rounded-control border transition-colors duration-500 ease-out max-lg:duration-[420ms] lg:duration-300 lg:ease-precise lg:hidden ${
               solid ? "border-charcoal/15 text-charcoal" : "border-white/30 text-white"
             }`}
           >
@@ -293,9 +299,10 @@ export function Header() {
     </header>
   );
 
+  // Soft iOS-style slide — avoid toggling `visibility` mid-transition (that made open/close feel instant).
   const drawerTransition = reduceMotion
     ? "duration-0"
-    : "duration-[480ms] ease-[cubic-bezier(0.22,1,0.36,1)]";
+    : "duration-[560ms] ease-[cubic-bezier(0.32,0.72,0,1)]";
 
   // Every page opens with a dark hero, so the top bar + header float over it (out of flow, so nothing shifts when they change state).
   // Mobile drawer sits outside `transform-gpu` so `position: fixed` + slide stay viewport-true and don't hitch.
@@ -316,7 +323,7 @@ export function Header() {
         role="presentation"
         aria-hidden="true"
         onClick={() => closeMenu(false)}
-        className={`fixed inset-x-0 z-[48] bg-charcoal/40 lg:hidden ${drawerTransition} transition-opacity ${
+        className={`fixed inset-x-0 z-[48] bg-charcoal/45 lg:hidden ${drawerTransition} transition-opacity ${
           menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         style={{ top: menuTop, height: `calc(100dvh - ${menuTop}px)` }}
@@ -328,10 +335,10 @@ export function Header() {
         inert={!menuOpen}
         aria-hidden={!menuOpen}
         style={{ top: menuTop, height: `calc(100dvh - ${menuTop}px)` }}
-        className={`fixed inset-y-0 right-0 z-[49] w-full max-w-full overflow-y-auto border-t border-charcoal/10 bg-white will-change-transform lg:hidden ${drawerTransition} transition-[transform,box-shadow,visibility] ${
+        className={`fixed inset-y-0 right-0 z-[49] w-full max-w-full overflow-y-auto border-t border-charcoal/10 bg-white will-change-transform lg:hidden ${drawerTransition} transition-[transform,box-shadow] ${
           menuOpen
-            ? "visible translate-x-0 shadow-[-24px_0_48px_-28px_rgb(20_20_20/0.35)]"
-            : "pointer-events-none invisible translate-x-[calc(100%+24px)] shadow-none"
+            ? "translate-x-0 shadow-[-24px_0_48px_-28px_rgb(20_20_20/0.35)]"
+            : "pointer-events-none translate-x-full shadow-none"
         }`}
         data-lenis-prevent=""
       >
@@ -400,12 +407,17 @@ function HeaderLogo({ height, overHero, withDark }: { height: number; overHero: 
   const fade =
     "inline-flex transition-opacity duration-500 ease-out max-lg:duration-[420ms] max-lg:ease-[cubic-bezier(0.22,1,0.36,1)] lg:duration-300";
   return (
-    <span className="relative inline-flex">
-      <span className={`${fade} ${overHero ? "opacity-0" : "opacity-100"}`}>
-        <Logo height={height} priority={!withDark} />
+    <span className="relative inline-flex shrink-0">
+      {/* Charcoal lockup — solid / scrolled header */}
+      <span className={`${fade} ${overHero ? "pointer-events-none opacity-0" : "opacity-100"}`}>
+        <Logo height={height} priority />
       </span>
       {withDark ? (
-        <span aria-hidden="true" className={`absolute inset-0 ${fade} ${overHero ? "opacity-100" : "opacity-0"}`}>
+        /* White + scarlet — transparent header over the dark hero */
+        <span
+          aria-hidden="true"
+          className={`absolute inset-0 ${fade} ${overHero ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        >
           <Logo tone="onDarkAccent" height={height} alt="" priority />
         </span>
       ) : null}

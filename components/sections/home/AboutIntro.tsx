@@ -95,7 +95,7 @@ export function AboutIntro() {
               <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-charcoal lg:aspect-[6/5] lg:[clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)]">
                 <Image
                   src="/images/about/foundry.jpg"
-                  alt="Foundry worker pouring molten metal into moulds at the NORTECH plant"
+                  alt="NORTECH plant workers in hard hats reviewing paperwork beside ferroalloy bags on the plant floor"
                   fill
                   sizes="(min-width: 1024px) 45vw, 100vw"
                   className="object-cover"

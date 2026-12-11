@@ -12,20 +12,28 @@ export function ProductCard({ product, tone = "light" }: { product: Product; ton
         dark ? "border-white/10 bg-white/[0.04] text-white hover:border-white/25" : "border-charcoal/10 bg-white hover:border-charcoal/30"
       }`}
     >
-      <div className="on-dark relative isolate flex h-80 items-center justify-center overflow-hidden bg-charcoal sm:h-[22rem]">
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-scarlet/30 to-transparent" aria-hidden="true" />
-        <Image
-          src={product.image.bag}
-          alt={product.image.alt}
-          width={370}
-          height={537}
-          sizes="(min-width: 768px) 280px, 70vw"
-          className="relative h-[85%] w-auto object-contain drop-shadow-[0_24px_30px_rgb(0_0_0/0.55)] transition-transform duration-700 ease-precise group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-[8%] left-1/2 h-3 w-[45%] -translate-x-1/2 rounded-[100%] bg-black/40 blur-md"
-        />
+      <div className="on-dark relative isolate flex h-80 flex-col overflow-hidden bg-charcoal sm:h-[22rem]">
+        <div className="relative min-h-0 flex-1 overflow-hidden">
+          <Image
+            src={product.image.material}
+            alt=""
+            fill
+            sizes="(min-width: 768px) 33vw, 90vw"
+            className="object-cover object-center transition-transform duration-700 ease-precise group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/45 to-transparent" aria-hidden="true" />
+          <div className="absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-scarlet/20 to-transparent" aria-hidden="true" />
+          <div className="relative z-10 flex h-full items-end justify-center px-4 pb-3 pt-10">
+            <Image
+              src={product.image.bag}
+              alt={product.image.alt}
+              width={370}
+              height={537}
+              sizes="(min-width: 768px) 280px, 70vw"
+              className="h-[88%] w-auto max-w-[75%] object-contain object-bottom drop-shadow-[0_24px_30px_rgb(0_0_0/0.55)] transition-transform duration-700 ease-precise group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            />
+          </div>
+        </div>
       </div>
       <div className="flex flex-1 flex-col p-7">
         <p className={`eyebrow ${dark ? "text-white/75" : "text-charcoal/75"}`}>{product.audience}</p>

@@ -34,7 +34,7 @@ export function TrustStrip({ spaceBelow = true }: { spaceBelow?: boolean }) {
         </h2>
       </div>
 
-      <Marquee label="Our clients" className="mt-8 md:mt-10" duration={80} mobileDuration={140}>
+      <Marquee label="Our clients" className="mt-8 md:mt-10" duration={80} mobileDuration={55}>
         {Array.from({ length: REPEATS }).flatMap((_, copy) =>
           clients.map((client) => (
             <li key={`${copy}-${client.name}`} className="px-3 md:px-8" aria-hidden={copy > 0 ? true : undefined}>

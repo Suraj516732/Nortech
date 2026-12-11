@@ -54,8 +54,8 @@ export function BlogCard({ post, priority = false, featured = false, compact = f
 
   if (featured) {
     return (
-      <article className="group relative grid overflow-hidden rounded-card bg-white lg:grid-cols-[1.15fr_1fr]">
-        <div className="photo-overlay relative aspect-[16/10] overflow-hidden bg-charcoal lg:aspect-auto lg:min-h-[360px]">
+      <article className="group relative flex h-full flex-col overflow-hidden rounded-card bg-white">
+        <div className="photo-overlay relative aspect-[16/10] overflow-hidden bg-charcoal lg:aspect-[16/11] lg:min-h-[280px]">
           <Image
             src={post.image}
             alt={post.imageAlt}
@@ -68,19 +68,21 @@ export function BlogCard({ post, priority = false, featured = false, compact = f
             {post.category}
           </span>
         </div>
-        <div className="flex flex-col justify-center p-7 md:p-10 lg:p-12">
+        <div className="flex flex-1 flex-col p-7 md:p-8 lg:p-9">
           <p className="text-sm text-charcoal/65">
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             <span aria-hidden="true"> · </span>
             {post.readingMinutes} min read
           </p>
-          <h3 className="mt-4 font-display text-[clamp(26px,2.4vw,34px)] leading-[1.15] font-bold tracking-[-0.01em]">
+          <h3 className="mt-3 font-display text-[clamp(24px,2.2vw,32px)] leading-[1.15] font-bold tracking-[-0.01em]">
             <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 transition-colors duration-300 group-hover:text-scarlet">
               {post.title}
             </Link>
           </h3>
-          <p className="mt-4 max-w-[46ch] text-[17px] leading-relaxed text-charcoal/75">{post.excerpt}</p>
-          <span className="mt-8 inline-flex items-center gap-2 font-semibold" aria-hidden="true">
+          <p className="mt-3 line-clamp-3 max-w-[46ch] flex-1 text-[16px] leading-relaxed text-charcoal/75 lg:text-[17px]">
+            {post.excerpt}
+          </p>
+          <span className="mt-6 inline-flex items-center gap-2 font-semibold" aria-hidden="true">
             Read article
             <Icon name="arrow-right" className="size-[18px] text-scarlet transition-transform duration-300 group-hover:translate-x-1" />
           </span>

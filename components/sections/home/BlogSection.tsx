@@ -30,22 +30,26 @@ export async function BlogSection() {
 
       <BlogMobileStrip posts={latest} />
 
-      {/* Desktop / tablet: featured lead + supporting grid */}
+      {/* Desktop / tablet: lead + supporting column (fills width; no lone narrow card) */}
       <div className="container-x mt-14 hidden md:block">
-        <div className="grid gap-6">
+        {rest.length === 0 ? (
           <Reveal>
             <BlogCard post={lead} featured priority />
           </Reveal>
-          {rest.length > 0 ? (
-            <ul className={`grid gap-6 ${rest.length > 1 ? "md:grid-cols-2" : "md:max-w-[520px]"}`}>
+        ) : (
+          <div className="grid items-stretch gap-6 lg:grid-cols-12">
+            <Reveal className="lg:col-span-7">
+              <BlogCard post={lead} featured priority />
+            </Reveal>
+            <ul className="grid gap-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:content-stretch">
               {rest.map((post, i) => (
-                <Reveal as="li" key={post.slug} index={i + 1}>
+                <Reveal as="li" key={post.slug} index={i + 1} className="min-h-0 lg:flex lg:h-full">
                   <BlogCard post={post} />
                 </Reveal>
               ))}
             </ul>
-          ) : null}
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );

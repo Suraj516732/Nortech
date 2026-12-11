@@ -18,7 +18,7 @@ export function CtaBand({ withForm = true, lead = "Tell us the product, grade an
     <section
       id={withForm ? "quote-band" : undefined}
       aria-labelledby="cta-title"
-      className="on-scarlet relative isolate overflow-x-hidden bg-scarlet text-white"
+      className="on-scarlet relative isolate overflow-x-clip bg-scarlet text-white"
       style={{ backgroundColor: "#A21A1A" }}
     >
       {/* Keep pattern quiet — higher opacity washes #A21A1A toward pink. */}

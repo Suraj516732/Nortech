@@ -13,20 +13,29 @@ export const BRAND_BOOT_ID = "nortech-brand-boot";
 const EASE = [0.22, 1, 0.36, 1] as const;
 const EASE_SOFT = [0.16, 1, 0.3, 1] as const;
 
-/** ~2.6s total — enough for the brand to land before the hero opens. */
+/** Desktop ~2.6s. Mobile is shorter so the hero is usable sooner on cellular. */
 const LOGO_IN = 0.55;
 const LINE_DELAY = 0.28;
 const LINE_IN = 0.5;
 const HOLD_MS = 950;
+const HOLD_MS_MOBILE = 380;
 const LOGO_OUT = 0.38;
 const CURTAIN = 0.9;
+const CURTAIN_MOBILE = 0.55;
 const SAFETY_MS = 4200;
 
 type Phase = "idle" | "show" | "leave" | "done";
 
+function isMobileViewport() {
+  return window.matchMedia("(max-width: 767px)").matches;
+}
+
 function shouldPlayIntro(): boolean {
   try {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+    // Save-Data / slow network: skip splash so content paints immediately.
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (connection?.saveData) return false;
     if (sessionStorage.getItem(BRAND_INTRO_KEY)) return false;
   } catch {
     return false;
@@ -56,6 +65,7 @@ export function BrandIntro({ children }: { children: React.ReactNode }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [revealHero, setRevealHero] = useState(true);
   const [curtainsDone, setCurtainsDone] = useState(0);
+  const [curtainDuration, setCurtainDuration] = useState(CURTAIN);
   const lenis = useLenis();
 
   useEffect(() => {
@@ -67,15 +77,20 @@ export function BrandIntro({ children }: { children: React.ReactNode }) {
     }
 
     removeBootCover();
-    setRevealHero(false);
+    const mobile = isMobileViewport();
+    setCurtainDuration(mobile ? CURTAIN_MOBILE : CURTAIN);
+    // Mobile: keep hero under the curtains (no near-zero opacity) so LCP isn't delayed.
+    setRevealHero(mobile);
     setPhase("show");
     lenis?.stop();
     document.body.classList.add("is-locked");
     window.scrollTo(0, 0);
     lenis?.scrollTo(0, { immediate: true, force: true });
 
-    const leaveAt = LOGO_IN * 1000 + HOLD_MS;
-    const doneAt = leaveAt + CURTAIN * 1000 + 80;
+    const hold = mobile ? HOLD_MS_MOBILE : HOLD_MS;
+    const curtain = mobile ? CURTAIN_MOBILE : CURTAIN;
+    const leaveAt = LOGO_IN * 1000 + hold;
+    const doneAt = leaveAt + curtain * 1000 + 80;
 
     const tLeave = window.setTimeout(() => {
       setPhase("leave");
@@ -125,7 +140,7 @@ export function BrandIntro({ children }: { children: React.ReactNode }) {
             className="absolute inset-x-0 top-0 h-1/2 overflow-hidden bg-charcoal"
             initial={{ y: 0 }}
             animate={{ y: leaving ? "-101%" : 0 }}
-            transition={{ duration: CURTAIN, ease: EASE_SOFT }}
+            transition={{ duration: curtainDuration, ease: EASE_SOFT }}
             onAnimationComplete={() => {
               if (leaving) setCurtainsDone((n) => n + 1);
             }}
@@ -148,7 +163,7 @@ export function BrandIntro({ children }: { children: React.ReactNode }) {
             className="absolute inset-x-0 bottom-0 h-1/2 overflow-hidden bg-charcoal"
             initial={{ y: 0 }}
             animate={{ y: leaving ? "101%" : 0 }}
-            transition={{ duration: CURTAIN, ease: EASE_SOFT }}
+            transition={{ duration: curtainDuration, ease: EASE_SOFT }}
             onAnimationComplete={() => {
               if (leaving) setCurtainsDone((n) => n + 1);
             }}

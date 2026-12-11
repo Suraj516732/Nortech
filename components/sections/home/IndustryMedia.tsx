@@ -7,6 +7,8 @@ type IndustryMediaProps = {
   sizes: string;
   /** Extra classes for the photo itself (used for the panel zoom and desaturation). */
   imageClassName?: string;
+  /** When false, browser defers the decode until nearer viewport / expansion. */
+  priority?: boolean;
 };
 
 /**
@@ -14,7 +16,7 @@ type IndustryMediaProps = {
  * a ~10% scarlet tint for brand consistency and a charcoal gradient that keeps white text AA over any photo.
  * With no photo it falls back to charcoal + brand pattern + a large scarlet brand element.
  */
-export function IndustryMedia({ industry, sizes, imageClassName = "" }: IndustryMediaProps) {
+export function IndustryMedia({ industry, sizes, imageClassName = "", priority = false }: IndustryMediaProps) {
   return (
     <>
       {industry.image ? (
@@ -23,6 +25,8 @@ export function IndustryMedia({ industry, sizes, imageClassName = "" }: Industry
           alt={industry.imageAlt}
           fill
           sizes={sizes}
+          priority={priority}
+          loading={priority ? "eager" : "lazy"}
           placeholder="blur"
           className={`object-cover ${imageClassName}`}
           style={{ objectPosition: industry.imagePosition }}

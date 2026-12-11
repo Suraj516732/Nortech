@@ -24,6 +24,9 @@ export function MobileSiteScrub() {
 
     let ctx: gsap.Context | null = null;
     let retryTimer: ReturnType<typeof setTimeout> | null = null;
+    let rafId = 0;
+    let idleId: number | null = null;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
 
     const kill = () => {
       ctx?.revert();
@@ -48,7 +51,8 @@ export function MobileSiteScrub() {
           const i = Math.min(index % 5, 4);
           gsap.fromTo(
             el,
-            { autoAlpha: 0.18, y: 16 + i * 3 },
+            // Start brighter so mobile content doesn’t look “stuck loading”.
+            { autoAlpha: 0.55, y: 12 + i * 2 },
             {
               autoAlpha: 1,
               y: 0,
@@ -69,16 +73,29 @@ export function MobileSiteScrub() {
       ScrollTrigger.refresh();
     };
 
-    const id = window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(setup);
-    });
+    // Defer scrub until after first paint / idle so hero LCP isn’t competing with GSAP.
+    const start = () => {
+      rafId = window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(setup);
+      });
+    };
+
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(start, { timeout: 1200 });
+    } else {
+      timeoutId = setTimeout(start, 200);
+    }
 
     const onChange = () => setup();
     mobile.addEventListener("change", onChange);
     motionOk.addEventListener("change", onChange);
 
     return () => {
-      window.cancelAnimationFrame(id);
+      if (idleId !== null && "cancelIdleCallback" in window) {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== null) clearTimeout(timeoutId);
+      window.cancelAnimationFrame(rafId);
       if (retryTimer) clearTimeout(retryTimer);
       mobile.removeEventListener("change", onChange);
       motionOk.removeEventListener("change", onChange);

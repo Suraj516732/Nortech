@@ -85,7 +85,14 @@ export function ProductsBento() {
   return (
     <section aria-labelledby="products-title" className="on-dark section-y relative isolate overflow-hidden bg-charcoal text-white">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <Image src="/images/products/coal-texture.jpg" alt="" fill sizes="100vw" className="object-cover opacity-30" />
+        <Image
+          src="/images/products/coal-texture.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          loading="lazy"
+          className="object-cover opacity-30"
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal/80 to-charcoal" />
       </div>
       <div className="container-x">

@@ -34,14 +34,13 @@ export function CtaBand({ withForm = true, lead = "Tell us the product, grade an
       {/* User cutout — larger, shifted down to meet the footer */}
       <div className="pointer-events-none absolute right-0 bottom-0 z-[1] hidden w-[360px] translate-y-5 xl:block xl:right-[4%] xl:w-[440px] xl:translate-y-6">
         <Image
-          src="/images/brand/worker-mould.png"
+          src="/images/brand/worker-mould-final.webp"
           alt=""
           width={703}
           height={945}
           sizes="440px"
           className="block h-auto w-full origin-bottom object-contain object-bottom"
-          priority
-          unoptimized
+          loading="lazy"
         />
       </div>
 

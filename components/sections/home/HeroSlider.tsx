@@ -24,6 +24,19 @@ function usePrefersReducedMotion() {
   );
 }
 
+/** Desktop-only video — mobile keeps the poster still to avoid a 2MB download on cellular. */
+function useAllowHeroVideo() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia("(min-width: 768px)");
+      query.addEventListener("change", onChange);
+      return () => query.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia("(min-width: 768px)").matches,
+    () => false,
+  );
+}
+
 /** Masked word reveal: each word rises out of its own clip box, 70ms apart. */
 function RevealWords({ text }: { text: string }) {
   return text.split(" ").map((word, i) => (
@@ -50,14 +63,26 @@ export function HeroSlider() {
   const [userPaused, setUserPaused] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
   const reduce = usePrefersReducedMotion();
+  const allowVideo = useAllowHeroVideo();
   const { active: introActive, revealHero } = useBrandIntro();
   const touchX = useRef<number | null>(null);
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
+  const [mountedSlides, setMountedSlides] = useState(() => new Set([0]));
 
   const animated = !reduce;
   const running = animated && !userPaused && !hovered && !tabHidden && revealHero && !introActive;
   const go = useCallback((next: number) => setIndex(((next % count) + count) % count), [count]);
   const slide = slides[index];
+
+  // Mount slide media only when visited — first paint only loads slide 0.
+  useEffect(() => {
+    setMountedSlides((prev) => {
+      if (prev.has(index)) return prev;
+      const next = new Set(prev);
+      next.add(index);
+      return next;
+    });
+  }, [index]);
 
   // Autoplay: advance after SLIDE_MS. Restarts on every slide change and whenever it resumes from a pause.
   useEffect(() => {
@@ -73,8 +98,9 @@ export function HeroSlider() {
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
-  // Keep background videos in sync with the active slide and pause control.
+  // Keep background videos in sync with the active slide and pause control (desktop only).
   useEffect(() => {
+    if (!allowVideo) return;
     slides.forEach((item, i) => {
       const video = videoRefs.current[item.key];
       if (!video) return;
@@ -91,7 +117,7 @@ export function HeroSlider() {
         video.pause();
       }
     });
-  }, [animated, userPaused, tabHidden, index, slides]);
+  }, [allowVideo, animated, userPaused, tabHidden, index, slides]);
 
   return (
     <motion.section
@@ -131,11 +157,12 @@ export function HeroSlider() {
         1990
       </h1>
 
-      {/* Media: crossfade 800ms. Stills get a slow push-in; video slides stay locked (motion is in the footage). */}
+      {/* Media: crossfade 800ms. Only visited slides mount — first paint is slide 0 only. */}
       <div className="absolute inset-0 -z-30" aria-hidden="true">
         {slides.map((item, i) => {
           const active = i === index;
-          const hasVideo = Boolean(item.video) && animated;
+          if (!mountedSlides.has(i)) return null;
+          const showVideo = Boolean(item.video) && animated && allowVideo && active;
           return (
             <div key={item.key} className={`absolute inset-0 transition-opacity duration-[800ms] ease-precise ${active ? "opacity-100" : "opacity-0"}`}>
               <motion.div
@@ -149,24 +176,24 @@ export function HeroSlider() {
                   alt=""
                   fill
                   priority={i === 0}
+                  loading={i === 0 ? "eager" : "lazy"}
                   placeholder="blur"
                   sizes="100vw"
                   className="object-cover"
                   style={{ objectPosition: item.position }}
                 />
-                {item.video ? (
+                {item.video && allowVideo ? (
                   <video
                     ref={(node) => {
                       videoRefs.current[item.key] = node;
                     }}
-                    className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ${hasVideo ? "opacity-100" : "opacity-0"}`}
+                    className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ${showVideo ? "opacity-100" : "opacity-0"}`}
                     style={{ objectPosition: item.position }}
                     poster={item.image.src}
-                    autoPlay={i === 0}
                     muted
                     playsInline
                     loop
-                    preload={i === 0 ? "auto" : "metadata"}
+                    preload="metadata"
                     aria-hidden="true"
                   >
                     <source src={item.video} type="video/mp4" />

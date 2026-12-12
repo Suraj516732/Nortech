@@ -54,7 +54,7 @@ export function GlobalReachSection() {
             </div>
           </Reveal>
 
-          <Reveal index={4} className="mx-auto w-fit lg:mx-0 lg:justify-self-end">
+          <Reveal index={4} className="mx-auto w-fit max-md:mt-2 lg:mx-0 lg:justify-self-end">
             <CredentialsCard claims={claims} stats={stats} />
           </Reveal>
         </div>

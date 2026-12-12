@@ -280,6 +280,27 @@
   #main {
     overflow-x: clip;
   }
+  /* Clear tap feedback on buttons / CTAs / FABs — press should be obvious on phones. */
+  .tap-press,
+  button:not(:disabled),
+  a.tap-press,
+  [role="button"] {
+    -webkit-tap-highlight-color: rgb(162 26 26 / 0.22);
+    transition:
+      transform 0.16s var(--ease-precise),
+      filter 0.16s var(--ease-precise),
+      opacity 0.16s var(--ease-precise),
+      background-color 0.2s var(--ease-precise),
+      border-color 0.2s var(--ease-precise),
+      color 0.2s var(--ease-precise);
+  }
+  .tap-press:active,
+  button:not(:disabled):active,
+  a.tap-press:active,
+  [role="button"]:active {
+    transform: scale(0.96);
+    filter: brightness(0.88);
+  }
   /* No empty footer height for FABs — legal bar uses side padding instead. */
   footer {
     padding-bottom: 0;

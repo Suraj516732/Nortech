@@ -14,7 +14,7 @@ export function QuickActions() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with NORTECH on WhatsApp"
-        className="on-dark grid size-11 place-items-center rounded-full bg-charcoal text-white shadow-[0_10px_24px_-8px_rgb(20_20_20/0.5)] ring-1 ring-white/15 transition-transform duration-300 ease-precise hover:-translate-y-1 md:size-14 md:shadow-[0_12px_32px_-8px_rgb(20_20_20/0.55)]"
+        className="tap-press on-dark grid size-11 place-items-center rounded-full bg-charcoal text-white shadow-[0_10px_24px_-8px_rgb(20_20_20/0.5)] ring-1 ring-white/15 transition-transform duration-300 ease-precise touch-manipulation hover:-translate-y-1 md:size-14 md:shadow-[0_12px_32px_-8px_rgb(20_20_20/0.55)]"
       >
         <Icon name="whatsapp" className="size-5 text-[#25D366] md:size-7" strokeWidth={1.5} />
       </a>

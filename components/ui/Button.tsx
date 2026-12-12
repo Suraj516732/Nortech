@@ -17,7 +17,7 @@ const SIZES: Record<ButtonSize, string> = {
 };
 
 export function buttonClasses(variant: ButtonVariant = "primary", size: ButtonSize = "md", extra = "") {
-  return `group/btn inline-flex items-center justify-center gap-3 rounded-control font-sans font-semibold tracking-[0.01em] whitespace-nowrap transition-colors duration-300 ease-precise disabled:cursor-not-allowed disabled:opacity-60 ${VARIANTS[variant]} ${SIZES[size]} ${extra}`;
+  return `group/btn tap-press inline-flex items-center justify-center gap-3 rounded-control font-sans font-semibold tracking-[0.01em] whitespace-nowrap transition-[color,background-color,border-color,transform,filter,opacity] duration-300 ease-precise touch-manipulation disabled:cursor-not-allowed disabled:opacity-60 ${VARIANTS[variant]} ${SIZES[size]} ${extra}`;
 }
 
 type CommonProps = {
@@ -32,7 +32,7 @@ function Arrow({ icon }: { icon: IconName }) {
   return (
     <Icon
       name={icon}
-      className="size-[18px] transition-transform duration-300 ease-precise group-hover/btn:translate-x-1"
+      className="size-[18px] transition-transform duration-300 ease-precise group-hover/btn:translate-x-1 group-active/btn:translate-x-0.5"
       strokeWidth={1.8}
     />
   );
@@ -93,14 +93,14 @@ export function TextLink({ href, children, tone = "dark", className = "" }: Text
   return (
     <Link
       href={href}
-      className={`group/link inline-flex items-center gap-2 font-semibold underline-offset-[6px] hover:underline ${
+      className={`group/link tap-press inline-flex items-center gap-2 font-semibold underline-offset-[6px] touch-manipulation hover:underline active:opacity-70 ${
         tone === "dark" ? "text-charcoal decoration-scarlet" : "text-white decoration-white/60"
       } ${className}`}
     >
       <span>{children}</span>
       <Icon
         name="arrow-right"
-        className={`size-[18px] transition-transform duration-300 ease-precise group-hover/link:translate-x-1 ${tone === "dark" ? "text-scarlet" : "text-white"}`}
+        className={`size-[18px] transition-transform duration-300 ease-precise group-hover/link:translate-x-1 group-active/link:translate-x-0.5 ${tone === "dark" ? "text-scarlet" : "text-white"}`}
         strokeWidth={1.8}
       />
     </Link>

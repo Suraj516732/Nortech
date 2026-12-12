@@ -4,7 +4,7 @@ import { GlobalReachMap } from "@/components/sections/home/GlobalReachMap";
 import { Reveal } from "@/components/ui/Reveal";
 import { whyCredentials } from "@/data/whyUs";
 
-/** Full /why-us section: heading + map + scarlet credentials card. */
+/** Full /why-us section: heading + map + editorial credentials rail. */
 export function WhyCredentials() {
   const { lead, claims, stats } = whyCredentials;
 

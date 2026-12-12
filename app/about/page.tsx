@@ -29,8 +29,8 @@ const values = [
 
 const timeline = [
   { year: String(site.foundedYear), text: `NORTECH Ferro Alloys founded under the ${site.parentGroup}, headquartered in Kanpur.` },
-  { year: "30+ years", text: "Serving the iron and steel industry with noble ferro alloys." },
-  { year: "Today", text: "Ferro molybdenum, ferro silicon magnesium and NORMESH inoculants, supplied in India and worldwide." },
+  { year: "30+ years", text: "Ferro molybdenum manufacturer serving the iron and steel industry." },
+  { year: "Today", text: "Ferro molybdenum manufacturer — also FeSiMg and NORMESH inoculants, supplied in India and worldwide." },
 ];
 
 export default function AboutPage() {

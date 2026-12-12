@@ -50,13 +50,13 @@ export const whyContrast = [
 
 /** Tall credentials panel (home Global Reach + /why-us). Punchy rank lines — NORTECH products only. */
 export const whyCredentials = {
-  lead: "Our Kanpur plant is the hub. Material leaves here for steelmakers and foundries in India and overseas.",
+  lead: "NORTECH is a ferro molybdenum manufacturer in Kanpur. Material leaves our plant for steelmakers and foundries in India and overseas.",
   claims: [
     {
       icon: "steel" as const,
       rank: "1",
       title: "World's no. 1",
-      text: "Manufacturer of ferro molybdenum for steelmakers.",
+      text: "Ferro molybdenum manufacturer for steelmakers.",
     },
     {
       icon: "foundries" as const,

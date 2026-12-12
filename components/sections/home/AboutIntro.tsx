@@ -34,17 +34,18 @@ export function AboutIntro() {
             </Reveal>
             <Reveal index={1}>
               <h2 id="about-title" className="mt-4 text-h2 font-bold sm:mt-5">
-                Noble ferro alloys,
+                Ferro molybdenum
                 <br />
-                made in Kanpur
+                manufacturer
                 <span className="mt-2 block text-[1.28em] leading-[1.02] tracking-[-0.02em] text-scarlet sm:mt-3 sm:text-[1.7em] sm:leading-[1]">
-                  since {site.foundedYear}.
+                  in Kanpur since {site.foundedYear}.
                 </span>
               </h2>
             </Reveal>
             <Reveal index={2}>
               <p className="mt-5 max-w-[46ch] text-[16px] leading-[1.55] text-charcoal/80 sm:mt-7 sm:text-[18px] sm:leading-[1.6] md:text-[20px]">
-                Part of the {site.parentGroup}. A ferro molybdenum manufacturer in Kanpur — also FeSiMg and NORMESH for steel, iron, automotive and engineering, shipped worldwide.
+                Founded in {site.foundedYear} under the {site.parentGroup}. NORTECH is a ferro molybdenum manufacturer —
+                also producing FeSiMg and NORMESH inoculants for steel, iron, automotive and engineering, shipped worldwide.
               </p>
             </Reveal>
 

@@ -32,7 +32,7 @@ export default function WhyUsPage() {
       <PageHero
         eyebrow="Why NORTECH"
         title="Trusted supply for a clearer order."
-        lead="We manufacture noble ferro alloys in Kanpur, check them against your grade, and stay reachable until the material is at your plant."
+        lead="NORTECH is a ferro molybdenum manufacturer in Kanpur. We also make FeSiMg and NORMESH, check every order against your grade, and stay reachable until the material is at your plant."
         image={{ src: "/images/about/team-floor.webp", alt: "Production floor at the NORTECH plant" }}
         crumbs={[{ label: "Why NORTECH" }]}
       >

@@ -251,9 +251,18 @@
   .pause-on-hover:focus-within .animate-marquee {
     animation-play-state: paused;
   }
-  /* Mobile tap-to-pause on Marquee */
-  .animate-marquee.marquee-paused {
-    animation-play-state: paused;
+  /* Mobile: tap toggle owns play state — sticky :hover after tap must not keep it paused. */
+  @media (max-width: 767px) {
+    .pause-on-hover:hover .animate-marquee,
+    .pause-on-hover:focus-within .animate-marquee {
+      animation-play-state: unset;
+    }
+    [data-marquee-paused="true"] .animate-marquee {
+      animation-play-state: paused !important;
+    }
+    [data-marquee-paused="false"] .animate-marquee {
+      animation-play-state: running !important;
+    }
   }
   /* Duration must be set on the element — theme shorthand resolves --marquee-duration on :root (always 40s). */
   .animate-marquee {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type MarqueeProps = {
   children: React.ReactNode;
@@ -28,6 +28,7 @@ export function Marquee({
   mobileDuration,
   pauseOnHover = true,
 }: MarqueeProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -43,25 +44,33 @@ export function Marquee({
     return () => mq.removeEventListener("change", sync);
   }, []);
 
-  const style =
-    duration || mobileDuration
-      ? ({
-          ...(duration ? { ["--marquee-duration" as string]: `${duration}s` } : null),
-          ...(mobileDuration ? { ["--marquee-duration-sm" as string]: `${mobileDuration}s` } : null),
-          ...(paused ? { animationPlayState: "paused" } : null),
-        } as React.CSSProperties)
-      : paused
-        ? ({ animationPlayState: "paused" } as React.CSSProperties)
-        : undefined;
+  const style = {
+    ...(duration ? { ["--marquee-duration" as string]: `${duration}s` } : null),
+    ...(mobileDuration ? { ["--marquee-duration-sm" as string]: `${mobileDuration}s` } : null),
+    // Explicit running state so sticky mobile :hover/:focus cannot keep it paused after resume.
+    ...(isMobile ? { animationPlayState: paused ? ("paused" as const) : ("running" as const) } : null),
+    ...(!isMobile && paused ? { animationPlayState: "paused" as const } : null),
+  } as React.CSSProperties;
 
   const toggle = () => {
     if (!isMobile) return;
-    setPaused((value) => !value);
+    setPaused((value) => {
+      const next = !value;
+      // Clear sticky focus/hover from the tap so CSS pause rules never fight resume.
+      if (!next) {
+        queueMicrotask(() => {
+          rootRef.current?.blur();
+          (document.activeElement as HTMLElement | null)?.blur?.();
+        });
+      }
+      return next;
+    });
   };
 
   return (
     <div
-      className={`${pauseOnHover ? "pause-on-hover" : ""} relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_40px,#000_calc(100%-40px),transparent)] md:[mask-image:linear-gradient(90deg,transparent,#000_80px,#000_calc(100%-80px),transparent)] motion-reduce:[mask-image:none] ${
+      ref={rootRef}
+      className={`${pauseOnHover && !isMobile ? "pause-on-hover" : ""} relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_40px,#000_calc(100%-40px),transparent)] md:[mask-image:linear-gradient(90deg,transparent,#000_80px,#000_calc(100%-80px),transparent)] motion-reduce:[mask-image:none] ${
         isMobile ? "cursor-pointer select-none" : ""
       } ${className}`}
       role="region"
@@ -72,21 +81,10 @@ export function Marquee({
             : `${label}. Tap to pause.`
           : label
       }
-      aria-pressed={isMobile ? paused : undefined}
-      tabIndex={isMobile ? 0 : undefined}
+      data-marquee-paused={paused ? "true" : "false"}
       onClick={toggle}
-      onKeyDown={(event) => {
-        if (!isMobile) return;
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          toggle();
-        }
-      }}
     >
-      <div
-        className={`animate-marquee flex w-max motion-reduce:w-full ${paused ? "marquee-paused" : ""}`}
-        style={style}
-      >
+      <div className="animate-marquee flex w-max motion-reduce:w-full" style={style}>
         <ul className="flex shrink-0 items-center motion-reduce:flex-wrap motion-reduce:justify-start">{children}</ul>
         <ul className="flex shrink-0 items-center motion-reduce:hidden" aria-hidden="true">
           {children}

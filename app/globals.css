@@ -267,9 +267,9 @@
   #main {
     overflow-x: clip;
   }
-  /* FAB clearance on footer (not #main) so no white gap under the scarlet CTA */
+  /* No empty footer height for FABs — legal bar uses side padding instead. */
   footer {
-    padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: 0;
   }
   [data-reveal] {
     max-width: 100%;

@@ -108,13 +108,13 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Legal bar: its own tinted strip so it reads as a separate band, with room on the right for the floating buttons. */}
+      {/* Legal bar: right padding clears floating buttons without adding empty height under the footer. */}
       <div className="border-t border-white/15 bg-white/[0.05]">
-        <div className="container-x flex flex-col gap-3 py-5 text-[12px] text-white/70 sm:gap-4 sm:py-7 sm:text-sm md:flex-row md:items-center md:justify-between">
+        <div className="container-x flex flex-col gap-3 py-4 pr-16 text-[12px] text-white/70 max-md:pb-[max(1rem,env(safe-area-inset-bottom,0px))] sm:gap-4 sm:py-7 sm:pr-20 sm:text-sm md:flex-row md:items-center md:justify-between md:pr-20 min-[1360px]:pr-0">
           <p>
             © <CopyrightYear /> {site.legalName}
           </p>
-          <ul className="flex flex-wrap gap-x-4 gap-y-1.5 sm:gap-x-6 sm:gap-y-2 md:mr-16 min-[1360px]:mr-0">
+          <ul className="flex flex-wrap gap-x-4 gap-y-1.5 sm:gap-x-6 sm:gap-y-2">
             {footerLinks.legal.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="hover:text-white">

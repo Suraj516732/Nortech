@@ -146,29 +146,29 @@ export function QualityMedia({ activeStep }: MediaProps) {
           );
         })}
 
-        {/* ISO panel: glass card, always inside the photo bounds */}
+        {/* ISO panel: one row on mobile; glass card stays inside the photo bounds */}
         <motion.div
-          className="absolute inset-x-4 bottom-4 z-[3] rounded-[14px] border border-white/15 bg-charcoal/70 p-4 backdrop-blur-[14px] sm:inset-x-6 sm:bottom-6 sm:p-5"
+          className="absolute inset-x-3 bottom-3 z-[3] rounded-[12px] border border-white/15 bg-charcoal/70 px-2.5 py-3 backdrop-blur-[14px] sm:inset-x-6 sm:bottom-6 sm:rounded-[14px] sm:p-5"
           initial={parallax ? { opacity: 0, y: 24 } : false}
           animate={parallax ? (go ? { opacity: 1, y: 0 } : undefined) : undefined}
           transition={{ duration: 0.6, ease: EASE, delay: 0.4 }}
         >
-          <ul className="grid gap-3 md:grid-cols-3 md:gap-4">
+          <ul className="grid grid-cols-3 gap-1.5 sm:gap-4">
             {certifications.map((cert, i) => {
               const CertIcon = certIcons[i];
               return (
                 <motion.li
                   key={cert.standard}
-                  className="flex items-center gap-3 sm:flex-col sm:items-start sm:gap-2.5"
+                  className="flex min-w-0 flex-col items-center gap-1.5 text-center sm:items-start sm:gap-2.5 sm:text-left"
                   initial={parallax ? { opacity: 0, y: 8 } : false}
                   animate={parallax ? (go ? { opacity: 1, y: 0 } : undefined) : undefined}
                   transition={{ duration: 0.45, ease: EASE, delay: 0.55 + i * 0.08 }}
                 >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-scarlet text-white">
-                    <CertIcon className="size-5" />
+                  <span className="grid size-7 shrink-0 place-items-center rounded-[8px] bg-scarlet text-white sm:size-9 sm:rounded-[10px]">
+                    <CertIcon className="size-3.5 sm:size-5" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block font-display text-[16px] leading-tight font-medium text-white">
+                    <span className="block font-display text-[10px] leading-tight font-medium tracking-tight text-white sm:text-[16px]">
                       {cert.standard}:{cert.year}
                     </span>
                   </span>

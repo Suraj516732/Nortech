@@ -217,14 +217,14 @@ export function GlobalReachMap() {
             ref={(el) => {
               ringRefs.current[index] = el;
             }}
-            className="absolute -inset-1 rounded-full bg-scarlet/40"
+            className="absolute -inset-0.5 rounded-full bg-scarlet/40 sm:-inset-1"
             style={{ opacity: 0 }}
           />
           <span
             ref={(el) => {
               dotRefs.current[index] = el;
             }}
-            className="relative block size-2.5 rounded-full border-2 border-white bg-scarlet"
+            className="relative block size-1.5 rounded-full border border-white bg-scarlet sm:size-2.5 sm:border-2"
             style={{ transform: "scale(0)" }}
           />
         </span>

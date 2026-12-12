@@ -231,9 +231,9 @@ export function GlobalReachMap() {
       ))}
 
       <div className="absolute" style={{ left: pct(HUB.x, MAP_W), top: pct(HUB.y, MAP_H) }}>
-        <span className="absolute top-1/2 left-1/2 size-8 -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full bg-scarlet/40 motion-reduce:hidden" aria-hidden="true" />
-        <span className="absolute top-1/2 left-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-charcoal" aria-hidden="true" />
-        <span className="absolute bottom-[calc(50%+14px)] left-1/2 -translate-x-1/2 rounded-full bg-charcoal px-3 py-1.5 text-[13px] leading-none font-semibold whitespace-nowrap text-white">
+        <span className="absolute top-1/2 left-1/2 size-5 -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full bg-scarlet/40 motion-reduce:hidden sm:size-8" aria-hidden="true" />
+        <span className="absolute top-1/2 left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white bg-charcoal sm:size-3.5 sm:border-2" aria-hidden="true" />
+        <span className="absolute bottom-[calc(50%+10px)] left-1/2 -translate-x-1/2 rounded-full bg-charcoal px-2 py-1 text-[11px] leading-none font-semibold whitespace-nowrap text-white sm:bottom-[calc(50%+14px)] sm:px-3 sm:py-1.5 sm:text-[13px]">
           Kanpur
         </span>
       </div>

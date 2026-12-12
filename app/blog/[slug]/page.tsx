@@ -72,9 +72,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       />
 
       <article className="on-light bg-white">
-        <div className="container-x -mt-px pt-16 md:pt-20">
-          <Reveal className="photo-overlay relative aspect-[21/9] overflow-hidden bg-charcoal">
-            <Image src={post.image} alt={post.imageAlt} fill priority sizes="(min-width: 1360px) 1264px, 100vw" className="object-cover" />
+        <div className="container-x -mt-px pt-8 sm:pt-12 md:pt-20">
+          {/* Mobile 4:3 so product/event shots aren’t sliced by the desktop 21:9 crop. */}
+          <Reveal className="photo-overlay relative aspect-[4/3] overflow-hidden rounded-[12px] bg-charcoal sm:aspect-[16/9] sm:rounded-none lg:aspect-[21/9]">
+            <Image
+              src={post.image}
+              alt={post.imageAlt}
+              fill
+              priority
+              sizes="(min-width: 1360px) 1264px, 100vw"
+              quality={70}
+              className="object-cover object-center"
+            />
           </Reveal>
         </div>
         <div className="container-x grid gap-14 py-16 md:py-20 lg:grid-cols-[1fr_320px] lg:gap-20">

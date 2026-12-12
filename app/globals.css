@@ -251,6 +251,10 @@
   .pause-on-hover:focus-within .animate-marquee {
     animation-play-state: paused;
   }
+  /* Mobile tap-to-pause on Marquee */
+  .animate-marquee.marquee-paused {
+    animation-play-state: paused;
+  }
   /* Duration must be set on the element — theme shorthand resolves --marquee-duration on :root (always 40s). */
   .animate-marquee {
     animation-duration: var(--marquee-duration, 40s);

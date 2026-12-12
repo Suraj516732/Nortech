@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
 import { formatDate, type BlogPost } from "@/data/blog";
+import { DARK_IMAGE_BLUR } from "@/lib/image-blur";
 
 type BlogCardProps = {
   post: BlogPost;
@@ -23,6 +24,9 @@ export function BlogCard({ post, priority = false, featured = false, compact = f
             fill
             priority={priority}
             sizes="220px"
+            quality={65}
+            placeholder="blur"
+            blurDataURL={DARK_IMAGE_BLUR}
             className="object-cover transition-transform duration-[1200ms] ease-precise group-hover:scale-[1.05]"
           />
           <span className="on-scarlet absolute top-2.5 left-2.5 z-10 bg-scarlet px-2 py-1 text-[10px] font-semibold tracking-[0.1em] text-white uppercase">
@@ -62,6 +66,9 @@ export function BlogCard({ post, priority = false, featured = false, compact = f
             fill
             priority={priority}
             sizes="(min-width: 1024px) 55vw, 100vw"
+            quality={70}
+            placeholder="blur"
+            blurDataURL={DARK_IMAGE_BLUR}
             className="object-cover transition-transform duration-[1200ms] ease-precise group-hover:scale-[1.04]"
           />
           <span className="on-scarlet absolute top-4 left-4 z-10 bg-scarlet px-3 py-1.5 text-label font-semibold tracking-[0.12em] text-white uppercase">
@@ -100,6 +107,9 @@ export function BlogCard({ post, priority = false, featured = false, compact = f
           fill
           priority={priority}
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+          quality={65}
+          placeholder="blur"
+          blurDataURL={DARK_IMAGE_BLUR}
           className="object-cover transition-transform duration-[1200ms] ease-precise group-hover:scale-[1.05]"
         />
         <span className="on-scarlet absolute top-4 left-4 z-10 bg-scarlet px-3 py-1.5 text-label font-semibold tracking-[0.12em] text-white uppercase">

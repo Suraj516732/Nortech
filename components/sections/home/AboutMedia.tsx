@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Counter } from "@/components/ui/Counter";
+import { DARK_IMAGE_BLUR, LIGHT_IMAGE_BLUR } from "@/lib/image-blur";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -59,6 +60,9 @@ export function AboutMedia() {
               alt="Foundry worker pouring molten metal into moulds at the NORTECH plant"
               fill
               sizes="(min-width: 1024px) 40vw, 84vw"
+              quality={65}
+              placeholder="blur"
+              blurDataURL={DARK_IMAGE_BLUR}
               className={`object-cover transition-transform duration-700 ease-precise group-hover:scale-[1.03] ${GRADE}`}
             />
             <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-charcoal/12" />
@@ -75,10 +79,13 @@ export function AboutMedia() {
           <Wipe shown={shown} delay={0.15} radius={16} reduce={reduce}>
             <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] border-[8px] border-white bg-white">
               <Image
-                src="/images/about/team-floor.jpg"
+                src="/images/about/team-floor.webp"
                 alt="Engineers in hard hats and safety gear reviewing work on the NORTECH plant floor"
                 fill
                 sizes="(min-width: 1024px) 24vw, 46vw"
+                quality={65}
+                placeholder="blur"
+                blurDataURL={LIGHT_IMAGE_BLUR}
                 className={`object-cover ${GRADE}`}
               />
               <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-charcoal/12" />

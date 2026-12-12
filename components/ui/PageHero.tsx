@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Parallax } from "@/components/brand/Parallax";
 import { JsonLd } from "./JsonLd";
 import { site } from "@/data/site";
+import { DARK_IMAGE_BLUR } from "@/lib/image-blur";
 
 type Crumb = { label: string; href?: string };
 
@@ -55,8 +56,10 @@ export function PageHero({
             alt={image.alt}
             fill
             priority
-            quality={92}
+            quality={70}
             sizes="100vw"
+            placeholder="blur"
+            blurDataURL={DARK_IMAGE_BLUR}
             className="object-cover object-[center_26%]"
           />
           <div
@@ -78,8 +81,10 @@ export function PageHero({
               alt={image.alt}
               fill
               priority
-              quality={92}
+              quality={70}
               sizes="100vw"
+              placeholder="blur"
+              blurDataURL={DARK_IMAGE_BLUR}
               className={`object-cover ${split ? "object-[center_38%]" : ""}`}
             />
           </Parallax>

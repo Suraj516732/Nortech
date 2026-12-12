@@ -51,8 +51,8 @@ export function MobileSiteScrub() {
           const i = Math.min(index % 5, 4);
           gsap.fromTo(
             el,
-            // Start brighter so mobile content doesn’t look “stuck loading”.
-            { autoAlpha: 0.55, y: 12 + i * 2 },
+            // Keep near-full opacity — dimming made image sections look broken on slow 4G/5G.
+            { autoAlpha: 0.92, y: 10 + i * 1.5 },
             {
               autoAlpha: 1,
               y: 0,
@@ -61,7 +61,7 @@ export function MobileSiteScrub() {
                 trigger: el,
                 start: "top 108%",
                 end: "top 88%",
-                scrub: 0.45,
+                scrub: 0.35,
                 fastScrollEnd: true,
                 invalidateOnRefresh: true,
               },

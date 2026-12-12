@@ -151,7 +151,7 @@ export const products: Product[] = [
       },
     ],
     image: {
-      hero: "/images/hero/femo.jpg",
+      hero: "/images/hero/femo.webp",
       bag: "/images/products/bag-femo-v2.webp",
       material: "/images/products/material-femo.webp",
       alt: "NORTECH ferro molybdenum industrial bag with scarlet product band",
@@ -238,7 +238,7 @@ export const products: Product[] = [
       },
     ],
     image: {
-      hero: "/images/hero/fesimg.jpg",
+      hero: "/images/hero/fesimg.webp",
       bag: "/images/products/bag-fesimg-v2.webp",
       material: "/images/products/material-fesimg.webp",
       alt: "NORTECH ferro silicon magnesium bag with scarlet product band",
@@ -323,7 +323,7 @@ export const products: Product[] = [
       },
     ],
     image: {
-      hero: "/images/hero/normesh.jpg",
+      hero: "/images/hero/normesh.webp",
       bag: "/images/products/bag-normesh-v2.webp",
       material: "/images/products/material-normesh.webp",
       alt: "NORTECH NORMESH inoculants bag with scarlet product band",

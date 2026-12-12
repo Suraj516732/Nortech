@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { BrandElement } from "@/components/brand/BrandElement";
 import { certifications } from "@/data/certifications";
+import { DARK_IMAGE_BLUR } from "@/lib/image-blur";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -86,13 +87,15 @@ export function QualityMedia({ activeStep }: MediaProps) {
         >
           <div className="relative aspect-[4/5.6] w-full overflow-hidden rounded-[16px] bg-charcoal sm:aspect-[4/5]">
             <Image
-              src="/images/about/quality-check-dispatch.jpg"
+              src="/images/about/quality-check-dispatch.webp"
               alt="Indian quality inspector checking dispatch records on a clipboard beside ferroalloy bags at the plant"
               fill
               sizes="(min-width: 1024px) 45vw, 100vw"
+              quality={65}
+              placeholder="blur"
+              blurDataURL={DARK_IMAGE_BLUR}
               className="object-cover [filter:saturate(0.92)_contrast(1.05)]"
               style={{ objectPosition: "40% 25%" }}
-              unoptimized
             />
             {/* Bottom charcoal gradient, then a faint scarlet wash from the bottom-left corner */}
             <span

@@ -3,6 +3,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Icon } from "@/components/ui/Icon";
 import { site } from "@/data/site";
+import { DARK_IMAGE_BLUR } from "@/lib/image-blur";
 
 const labelFields = ["Batch no.", "Lot no.", "Date of packing", "Net weight"];
 
@@ -14,10 +15,13 @@ export function PackingSection() {
         <Reveal>
           <div className="relative aspect-[3/2] overflow-hidden rounded-card bg-tint">
             <Image
-              src="/images/products/packaging-range.jpg"
+              src="/images/products/packaging-range.webp"
               alt="NORTECH branded steel drum and product bags with batch labels"
               fill
               sizes="(min-width: 1024px) 52vw, 100vw"
+              quality={65}
+              placeholder="blur"
+              blurDataURL={DARK_IMAGE_BLUR}
               className="object-cover"
             />
           </div>

@@ -53,7 +53,8 @@ const POST_QUERY = `*[_type == "post" && published != false && slug.current == $
 
 function imageUrl(source: SanityImageSource): string {
   if (!sanityClient) return "";
-  return createImageUrlBuilder(sanityClient).image(source).width(1600).height(900).fit("crop").url();
+  // Keep CDN source small — Next still serves responsive sizes, but cold downloads stay light on mobile.
+  return createImageUrlBuilder(sanityClient).image(source).width(960).height(540).fit("crop").quality(70).url();
 }
 
 function mapBody(body: SanityBodyBlock[] | undefined): BlogBlock[] {

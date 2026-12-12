@@ -21,7 +21,7 @@ export default async function BlogPage() {
         eyebrow="Insights"
         title="From the plant and the market."
         lead="Notes on ferro alloys, foundry practice and the steel industry."
-        image={{ src: "/images/hero/normesh.jpg", alt: "Molten metal pouring in a dark foundry" }}
+        image={{ src: "/images/hero/normesh.webp", alt: "Molten metal pouring in a dark foundry" }}
         crumbs={[{ label: "Blog" }]}
       />
       <section aria-label="Articles" className="on-light section-y bg-tint">

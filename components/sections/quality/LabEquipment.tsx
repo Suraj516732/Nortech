@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { labInstruments } from "@/data/quality";
+import { LIGHT_IMAGE_BLUR } from "@/lib/image-blur";
 
 /**
  * Quality page — lab / QC instruments grid.
@@ -30,6 +31,9 @@ export function LabEquipment() {
                     alt={item.alt}
                     fill
                     sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 50vw"
+                    quality={65}
+                    placeholder="blur"
+                    blurDataURL={LIGHT_IMAGE_BLUR}
                     className="object-contain object-center p-3 sm:p-5"
                   />
                 </div>

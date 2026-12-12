@@ -41,7 +41,7 @@ export default function QualityPage() {
         }
         titleClassName="max-w-[26ch]"
         lead="Chemistry, size and packing checked on every consignment — under ISO-certified systems."
-        image={{ src: "/images/about/quality-check-dispatch.jpg", alt: "Indian quality inspector checking dispatch records at the plant" }}
+        image={{ src: "/images/about/quality-check-dispatch.webp", alt: "Indian quality inspector checking dispatch records at the plant" }}
         crumbs={[{ label: "Quality" }]}
       >
         <ButtonLink href={quoteHref} className="!h-10 !gap-2 !px-4 !text-[13px] sm:!h-12 sm:!px-6 sm:!text-[15px] [&_svg]:!size-3.5 sm:[&_svg]:!size-[18px]">
@@ -100,7 +100,7 @@ export default function QualityPage() {
           <div className="mt-8 grid gap-6 sm:mt-10 lg:mt-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-stretch lg:gap-10 xl:gap-14">
             <Reveal className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-charcoal/40 sm:rounded-card lg:aspect-auto lg:min-h-[28rem]">
               <Image
-                src="/images/quality/lab-certificate-review.jpg"
+                src="/images/quality/lab-certificate-review.webp"
                 alt="Quality engineer reviewing a material test certificate in the metallurgy lab"
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"

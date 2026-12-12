@@ -1,7 +1,7 @@
 import type { StaticImageData } from "next/image";
-import femoImage from "@/public/images/hero/femo.jpg";
-import fesimgImage from "@/public/images/hero/fesimg.jpg";
-import normeshImage from "@/public/images/hero/normesh.jpg";
+import femoImage from "@/public/images/hero/femo.webp";
+import fesimgImage from "@/public/images/hero/fesimg.webp";
+import normeshImage from "@/public/images/hero/normesh.webp";
 import { getProductByKey, productHref, quoteHrefFor, type ProductKey } from "./products";
 
 export type HeroSlide = {

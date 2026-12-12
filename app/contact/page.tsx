@@ -28,7 +28,7 @@ export default function ContactPage() {
         eyebrow="Contact"
         title="Request a quote."
         lead={`Tell us the product, grade and quantity. Minimum order ${site.moq.label}. Typical lead time ${site.leadTime}.`}
-        image={{ src: "/images/process/ingot.jpg", alt: "Ferro alloy ingot on the production floor" }}
+        image={{ src: "/images/process/ingot.webp", alt: "Ferro alloy ingot on the production floor" }}
         crumbs={[{ label: "Contact" }]}
       />
 

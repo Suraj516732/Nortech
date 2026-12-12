@@ -30,7 +30,7 @@ export const posts: BlogPost[] = [
     category: "Industry",
     date: "2025-05-20",
     readingMinutes: 4,
-    image: "/images/blog/cru-ferroalloys-europe-2025.jpg",
+    image: "/images/blog/cru-ferroalloys-europe-2025.webp",
     imageAlt: "Conference venue in Amsterdam for the CRU Ferroalloys Europe summit",
     body: [
       {
@@ -80,7 +80,7 @@ export const posts: BlogPost[] = [
     category: "Foundry",
     date: "2021-12-29",
     readingMinutes: 3,
-    image: "/images/blog/high-purity-inoculants.jpg",
+    image: "/images/blog/high-purity-inoculants.webp",
     imageAlt: "Molten iron being poured in a foundry",
     body: [
       {
@@ -135,7 +135,7 @@ export const posts: BlogPost[] = [
     category: "Steel",
     date: "2021-12-29",
     readingMinutes: 3,
-    image: "/images/blog/green-steel-india.jpg",
+    image: "/images/blog/green-steel-india.webp",
     imageAlt: "Industrial process plant with pipework",
     body: [
       {

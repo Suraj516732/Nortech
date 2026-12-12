@@ -77,7 +77,7 @@ export function IndustryPanels({ items, initial = 0 }: { items: Industry[]; init
             >
               <IndustryMedia
                 industry={industry}
-                sizes="100vw"
+                sizes="(max-width: 1279px) 100vw, 40vw"
                 priority={isActive && index === 0}
                 imageClassName={`scale-105 brightness-[.7] saturate-[.6] transition-[transform,filter] duration-700 ${EASE} motion-reduce:transition-none group-data-[active=true]/panel:scale-100 group-data-[active=true]/panel:brightness-100 group-data-[active=true]/panel:saturate-100`}
               />

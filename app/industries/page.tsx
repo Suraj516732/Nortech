@@ -30,7 +30,7 @@ export default function IndustriesPage() {
         }
         titleClassName="max-w-[26ch]"
         lead="Alloys for steel plants and foundries — and from there into automotive and engineering."
-        image={{ src: "/images/industries/industries-hero.jpg", alt: "Steel coils in a plant warehouse" }}
+        image={{ src: "/images/industries/industries-hero.webp", alt: "Steel coils in a plant warehouse" }}
         crumbs={[{ label: "Industries" }]}
       >
         <ButtonLink href={quoteHref} className="!h-10 !gap-2 !px-4 !text-[13px] sm:!h-12 sm:!px-6 sm:!text-[15px] [&_svg]:!size-3.5 sm:[&_svg]:!size-[18px]">

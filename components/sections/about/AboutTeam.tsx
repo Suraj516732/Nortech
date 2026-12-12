@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { SocialBrandIcon } from "@/components/ui/SocialBrandIcon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Leader } from "@/data/site";
+import { LIGHT_IMAGE_BLUR } from "@/lib/image-blur";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -15,19 +16,31 @@ type AboutTeamProps = {
 
 /**
  * Talk to our team — staggered card entrance, photo clip-up, scarlet rule draw,
- * desktop hover lift + soft image zoom. Mobile stays light (opacity/y only).
+ * desktop hover lift + soft image zoom. Mobile stays fully opaque (no blank cards).
  */
 export function AboutTeam({ leaders }: AboutTeamProps) {
   const reduce = Boolean(useReducedMotion());
   const rootRef = useRef<HTMLElement>(null);
   const inView = useInView(rootRef, { once: true, amount: 0.28 });
+  // Mobile: never start at opacity 0 — photos must paint as soon as bytes arrive.
+  const [desktopMotion, setDesktopMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const sync = () => setDesktopMotion(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  const animateIn = reduce || !desktopMotion || inView;
 
   return (
     <section ref={rootRef} aria-labelledby="team-title" className="on-light bg-tint py-10 sm:py-20 lg:py-[120px]">
       <div className="container-x">
         <motion.div
           initial={false}
-          animate={reduce || inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          animate={animateIn ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.65, ease: EASE }}
         >
           <SectionHeading
@@ -43,23 +56,34 @@ export function AboutTeam({ leaders }: AboutTeamProps) {
             <motion.li
               key={leader.name}
               initial={false}
-              animate={reduce || inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
-              transition={{ duration: 0.75, ease: EASE, delay: reduce ? 0 : 0.16 + i * 0.14 }}
-              whileHover={reduce ? undefined : { y: -6 }}
+              animate={animateIn ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
+              transition={{ duration: 0.75, ease: EASE, delay: reduce || !desktopMotion ? 0 : 0.16 + i * 0.14 }}
+              whileHover={reduce || !desktopMotion ? undefined : { y: -6 }}
               className="group overflow-hidden rounded-card bg-white shadow-[0_16px_40px_-32px_rgb(20_20_20/0.45)]"
             >
-              <div className="relative aspect-[3/4] w-full overflow-hidden md:aspect-[4/5]">
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#f3f3f3] md:aspect-[4/5]">
                 <motion.div
                   className="absolute inset-0"
                   initial={false}
-                  animate={reduce || inView ? { scale: 1, y: 0 } : { scale: 1.06, y: 16 }}
-                  transition={{ duration: 1.05, ease: EASE, delay: reduce ? 0 : 0.22 + i * 0.14 }}
+                  animate={
+                    animateIn
+                      ? { scale: 1, y: 0 }
+                      : { scale: 1.06, y: 16 }
+                  }
+                  transition={{
+                    duration: 1.05,
+                    ease: EASE,
+                    delay: reduce || !desktopMotion ? 0 : 0.22 + i * 0.14,
+                  }}
                 >
                   <Image
                     src={leader.photo!}
                     alt={leader.name}
                     fill
                     sizes="(min-width: 1280px) 22vw, (min-width: 640px) 40vw, 50vw"
+                    quality={65}
+                    placeholder="blur"
+                    blurDataURL={LIGHT_IMAGE_BLUR}
                     className="object-cover object-[center_15%] transition-transform duration-700 ease-precise group-hover:scale-[1.04] max-md:group-hover:scale-100"
                   />
                 </motion.div>
@@ -70,8 +94,12 @@ export function AboutTeam({ leaders }: AboutTeamProps) {
                   aria-hidden="true"
                   className="mb-2 block h-0.5 origin-left bg-scarlet/55 md:mb-4"
                   initial={false}
-                  animate={reduce || inView ? { scaleX: 1, width: 40 } : { scaleX: 0, width: 40 }}
-                  transition={{ duration: 0.6, ease: EASE, delay: reduce ? 0 : 0.42 + i * 0.14 }}
+                  animate={animateIn ? { scaleX: 1, width: 40 } : { scaleX: 0, width: 40 }}
+                  transition={{
+                    duration: 0.6,
+                    ease: EASE,
+                    delay: reduce || !desktopMotion ? 0 : 0.42 + i * 0.14,
+                  }}
                 />
                 <div className="flex flex-col items-start gap-2 md:flex-row md:items-start md:justify-between md:gap-3">
                   <div className="min-w-0">

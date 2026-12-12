@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { plantSlots } from "@/data/plant";
+import { DARK_IMAGE_BLUR } from "@/lib/image-blur";
 
 /** About — Our plant photo grid. Empty slots stay clearly marked until real photos are supplied. */
 export function AboutPlant() {
@@ -28,6 +29,9 @@ export function AboutPlant() {
                       alt={slot.alt ?? `${slot.label} at the NORTECH plant`}
                       fill
                       sizes="(min-width: 1024px) 22vw, 50vw"
+                      quality={65}
+                      placeholder="blur"
+                      blurDataURL={DARK_IMAGE_BLUR}
                       className="object-cover object-center"
                     />
                   ) : (

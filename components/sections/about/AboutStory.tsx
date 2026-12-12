@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { BrandElement } from "@/components/brand/BrandElement";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/data/site";
 
@@ -45,7 +44,6 @@ export function AboutStory({ timeline }: AboutStoryProps) {
     offset: ["start end", "end start"],
   });
   const photoY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-28, 28]);
-  const brandOpacity = useTransform(scrollYProgress, [0, 0.4, 1], reduce ? [0.08, 0.08, 0.08] : [0.04, 0.1, 0.06]);
 
   const go = shown || reduce;
   const n = timeline.length;
@@ -146,13 +144,6 @@ export function AboutStory({ timeline }: AboutStoryProps) {
 
         {/* Photo — full-width 4:3 above timeline on mobile */}
         <div ref={photoRef} className="relative order-1 md:order-2">
-          <motion.div
-            style={{ opacity: brandOpacity }}
-            className="pointer-events-none absolute -top-10 -right-10 w-3/4 max-md:hidden"
-          >
-            <BrandElement className="w-full" colorClass="text-scarlet" />
-          </motion.div>
-
           <div className="photo-overlay relative aspect-[4/3] overflow-hidden rounded-card md:aspect-[4/5]">
             <motion.div
               className="absolute inset-0"

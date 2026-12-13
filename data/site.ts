@@ -87,12 +87,10 @@ export const quoteHref = "/contact#quote";
 
 export type Stat = { value: number; suffix: string; label: string };
 
-/** Figures published on the current nofal.in home page. */
+/** Home numbers strip — years/clients live on the credentials rail, so not repeated here. */
 export const stats: Stat[] = [
   { value: 100, suffix: "%", label: "Quality assurance" },
-  { value: 30, suffix: "+", label: "Years of experience" },
   { value: 150, suffix: "+", label: "On-time deliveries" },
-  { value: 50, suffix: "+", label: "Clients served" },
 ];
 
 export type Leader = {

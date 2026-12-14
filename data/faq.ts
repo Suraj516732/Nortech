@@ -61,4 +61,20 @@ export const faqs: FaqItem[] = [
       "NORTECH offers three packing options — 50 kg gunny bags, 100 kg steel drums and 1 MT jumbo bags. Foundry products are also available in 25 kg bags.",
     link: { label: "See products and packing", href: "/products" },
   },
+  {
+    id: "manufacturer",
+    category: "products",
+    question: "Are you a manufacturer or a trader?",
+    answer:
+      "NORTECH is a ferro molybdenum manufacturer in Kanpur. We also manufacture ferro silicon magnesium and NORMESH inoculants — we make the material in our plant, we do not only trade it.",
+    link: { label: "Why buyers choose us", href: "/why-us" },
+  },
+  {
+    id: "quality-checks",
+    category: "quality",
+    question: "How do you check quality before dispatch?",
+    answer:
+      "Chemistry, size and packing are verified against your order before a consignment leaves the plant. Packs are labelled with batch, lot, packing date and net weight.",
+    link: { label: "See our quality process", href: "/quality" },
+  },
 ];

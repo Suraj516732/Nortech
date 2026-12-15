@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink, buttonClasses } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { site } from "@/data/site";
+import { capacity, site } from "@/data/site";
 import { IsoSeal } from "@/components/ui/IsoSeal";
 import { certificationHref, certifications } from "@/data/certifications";
 import { DARK_IMAGE_BLUR } from "@/lib/image-blur";
@@ -11,7 +11,11 @@ import { DARK_IMAGE_BLUR } from "@/lib/image-blur";
 const facts: { icon: IconName; label: string; value: string }[] = [
   { icon: "clock", label: "Established", value: `Since ${site.foundedYear}` },
   { icon: "pin", label: "Head office", value: "Kanpur, India" },
-  { icon: "globe", label: "Reach", value: "Supplying worldwide" },
+  {
+    icon: "package",
+    label: "Capacity",
+    value: `${capacity.monthly.display} ${capacity.monthly.unit} / month`,
+  },
 ];
 
 const statements = [

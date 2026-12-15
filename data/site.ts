@@ -4,6 +4,12 @@
  * Open questions live in /docs/content-todo.md, never on the page.
  */
 
+/** Plant output — confirmed with NORTECH (monthly band; annual matches ~12×). */
+export const capacity = {
+  monthly: { display: "200–300", unit: "MT", label: "Per month" },
+  annual: { display: "2,500–3,500", unit: "MT", label: "Per annum" },
+} as const;
+
 export const site = {
   name: "NORTECH",
   legalName: "NORTECH Ferro Alloys Pvt. Ltd.",
@@ -55,6 +61,7 @@ export const site = {
   },
   moq: { value: 100, unit: "kg", label: "100 kg" },
   leadTime: "7–10 working days",
+  capacity,
 } as const;
 
 /** Footer / top-bar social row. Icons live in `Icon`. Only LinkedIn for now — add others when ready. */
@@ -81,12 +88,24 @@ export const mainNav: NavItem[] = [
 
 export const quoteHref = "/contact#quote";
 
-export type Stat = { value: number; suffix: string; label: string };
+export type Stat =
+  | { type?: "counter"; value: number; suffix: string; label: string }
+  | { type: "text"; value: string; unit?: string; label: string };
 
-/** Home numbers strip — years/clients live on the credentials rail, so not repeated here. */
+/** Home / About / Quality numbers strip — production capacity is the buyer-facing proof. */
 export const stats: Stat[] = [
-  { value: 100, suffix: "%", label: "Quality assurance" },
-  { value: 150, suffix: "+", label: "On-time deliveries" },
+  {
+    type: "text",
+    value: capacity.monthly.display,
+    unit: capacity.monthly.unit,
+    label: "Production capacity / month",
+  },
+  {
+    type: "text",
+    value: capacity.annual.display,
+    unit: capacity.annual.unit,
+    label: "Production capacity / year",
+  },
 ];
 
 export type Leader = {

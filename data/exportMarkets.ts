@@ -7,8 +7,8 @@ export const MAP_H = 666;
 export const HUB = { x: 708, y: 392 }; // Kanpur, India
 
 /**
- * PLACEHOLDER export markets. Replace with the confirmed list of countries
- * (name and the x/y position inside the map viewBox).
+ * Export destination pins (viewBox coords). Map land fill emphasises India + Europe + UAE
+ * (main supply regions); pins still show the wider market list.
  */
 export const EXPORT_MARKETS: { name: string; x: number; y: number }[] = [
   { name: "Germany", x: 505, y: 296 },

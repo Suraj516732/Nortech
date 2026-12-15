@@ -28,7 +28,8 @@ export function GlobalReachSection() {
         </Reveal>
         <Reveal index={2}>
           <p className="mt-5 max-w-[48ch] text-[16px] leading-[1.55] text-charcoal/80 sm:mt-6 sm:text-[18px] sm:leading-[1.6] md:text-[19px]">
-            From our Kanpur plant we supply steel, iron, automotive and engineering buyers in India and overseas.
+            From our Kanpur plant we supply steel, iron, automotive and engineering buyers in India and overseas —
+            with strong supply into Europe and the UAE.
           </p>
         </Reveal>
 

@@ -148,7 +148,7 @@ export function GlobalReachMap() {
     <div ref={rootRef} className="relative">
       <Image
         src="/images/map/world.svg"
-        alt="World map with India highlighted. NORTECH manufactures in Kanpur, India."
+        alt="World map highlighting India, Europe and the UAE — NORTECH’s main supply regions from Kanpur."
         width={MAP_W}
         height={MAP_H}
         unoptimized

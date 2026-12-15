@@ -57,13 +57,9 @@ export const site = {
   leadTime: "7–10 working days",
 } as const;
 
-/** Footer / top-bar social row. Icons live in `Icon`. */
+/** Footer / top-bar social row. Icons live in `Icon`. Only LinkedIn for now — add others when ready. */
 export const socialLinks = [
   { label: "LinkedIn", icon: "linkedin" as const, href: site.social.linkedin },
-  { label: "Instagram", icon: "instagram" as const, href: site.social.instagram },
-  { label: "YouTube", icon: "youtube" as const, href: site.social.youtube },
-  { label: "X", icon: "twitter" as const, href: site.social.twitter },
-  { label: "Facebook", icon: "facebook" as const, href: site.social.facebook },
 ] as const;
 
 export type NavItem = {

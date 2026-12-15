@@ -63,13 +63,7 @@ const organizationJsonLd = {
   parentOrganization: { "@type": "Organization", name: site.parentGroup },
   email: site.contact.email,
   telephone: site.contact.phone.replace(/\s/g, ""),
-  sameAs: [
-    site.social.linkedin,
-    site.social.instagram,
-    site.social.youtube,
-    site.social.twitter,
-    site.social.facebook,
-  ],
+  sameAs: [site.social.linkedin],
   hasCredential: certifications.map((cert) => ({
     "@type": "EducationalOccupationalCredential",
     name: `${cert.standard}:${cert.year}`,

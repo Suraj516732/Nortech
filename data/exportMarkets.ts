@@ -4,11 +4,15 @@
  */
 export const MAP_W = 1010;
 export const MAP_H = 666;
+
+/** Primary hub — export arcs still fly from Kanpur. */
 export const HUB = { x: 708, y: 392 }; // Kanpur, India
 
+/** NORTECH manufacturing units — listed under the map (pins stay Kanpur-only to keep India readable). */
+export const PLANT_CITIES = ["Kanpur", "Delhi", "Mumbai", "Ahmedabad", "Agra"] as const;
+
 /**
- * Export destination pins (viewBox coords). Map land fill emphasises India + Europe + UAE
- * (main supply regions); pins still show the wider market list.
+ * Export destination pins (viewBox coords).
  */
 export const EXPORT_MARKETS: { name: string; x: number; y: number }[] = [
   { name: "Germany", x: 505, y: 296 },

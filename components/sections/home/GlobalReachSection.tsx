@@ -3,7 +3,7 @@ import { CredentialsCard } from "@/components/sections/CredentialsCard";
 import { GlobalReachMap } from "@/components/sections/home/GlobalReachMap";
 import { Marquee } from "@/components/ui/Marquee";
 import { Reveal } from "@/components/ui/Reveal";
-import { EXPORT_MARKETS } from "@/data/exportMarkets";
+import { EXPORT_MARKETS, PLANT_CITIES } from "@/data/exportMarkets";
 import { whyCredentials } from "@/data/whyUs";
 
 /** The names are repeated so one copy is always wider than the screen and the loop never shows a gap. */
@@ -28,8 +28,7 @@ export function GlobalReachSection() {
         </Reveal>
         <Reveal index={2}>
           <p className="mt-5 max-w-[48ch] text-[16px] leading-[1.55] text-charcoal/80 sm:mt-6 sm:text-[18px] sm:leading-[1.6] md:text-[19px]">
-            From our Kanpur plant we supply steel, iron, automotive and engineering buyers in India and overseas —
-            with strong supply into Europe and the UAE.
+            From our plants across India we supply steel, iron, automotive and engineering buyers at home and overseas.
           </p>
         </Reveal>
 
@@ -38,7 +37,22 @@ export function GlobalReachSection() {
             <div className="mx-auto w-full max-w-[760px] lg:mx-0 lg:max-w-none">
               <GlobalReachMap />
             </div>
-            <div className="mt-5 sm:mt-8">
+
+            <div className="mt-6 border-t border-charcoal/10 pt-5 text-center sm:mt-8 sm:pt-6">
+              <p className="text-[11px] font-semibold tracking-[0.14em] text-scarlet uppercase sm:text-[12px]">
+                Manufacturing units
+              </p>
+              <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-1 gap-y-2 sm:mt-3.5 sm:gap-x-0">
+                {PLANT_CITIES.map((city, i) => (
+                  <li key={city} className="flex items-center text-[14px] font-semibold text-charcoal sm:text-[15px]">
+                    {i > 0 ? <span className="mx-2.5 text-charcoal/25 sm:mx-3" aria-hidden="true">·</span> : null}
+                    {city}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-5 sm:mt-7">
               <Marquee label="Export markets" className="py-0" mobileDuration={90}>
                 {Array.from({ length: REPEATS }).flatMap((_, copy) =>
                   EXPORT_MARKETS.map((market) => (

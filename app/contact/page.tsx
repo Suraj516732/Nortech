@@ -49,10 +49,10 @@ export default function ContactPage() {
             </div>
 
             {/* Contact details: one horizontal band under the form, same width */}
-            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              <div className="on-dark relative isolate overflow-hidden rounded-card bg-charcoal p-5 text-white sm:p-6 lg:p-8">
+            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:items-stretch">
+              <div className="on-dark relative isolate flex h-full flex-col overflow-hidden rounded-card bg-charcoal p-5 text-white sm:p-6 lg:p-8">
                 <h2 className="font-display text-[20px] font-bold sm:text-h4">Talk to us directly</h2>
-                <ul className="mt-4 grid gap-2 sm:mt-5 sm:gap-2.5">
+                <ul className="mt-4 flex flex-1 flex-col justify-end gap-2 sm:mt-5 sm:gap-2.5">
                   {channels.map((channel) => (
                     <li key={channel.label}>
                       <a
@@ -76,38 +76,48 @@ export default function ContactPage() {
                 </ul>
               </div>
 
-              <div className="rounded-card bg-white p-5 sm:p-6 lg:p-8">
-                <div className="flex items-start gap-3 sm:gap-4">
+              <div className="flex h-full flex-col rounded-card bg-white p-5 sm:p-6 lg:p-8">
+                <div className="flex items-center gap-3 sm:gap-4">
                   <span className="grid size-9 shrink-0 place-items-center rounded-tile bg-scarlet text-white sm:size-11">
                     <Icon name="pin" className="size-4 sm:size-5" />
                   </span>
-                  <address className="not-italic">
-                    <span className="block font-display text-[20px] font-bold sm:text-h4">{site.contact.address.label}</span>
-                    <span className="mt-1 block text-[13px] text-charcoal/80 sm:text-[16px]">{site.legalName}</span>
-                    {site.contact.address.lines.map((line) => (
-                      <span key={line} className="block text-[13px] leading-snug text-charcoal/80 sm:text-[16px]">
-                        {line}
-                      </span>
-                    ))}
-                  </address>
+                  <span className="font-display text-[20px] font-bold sm:text-h4">{site.contact.address.label}</span>
                 </div>
+                <address className="mt-3 not-italic text-[13px] leading-[1.45] text-charcoal/80 sm:mt-3.5 sm:text-[15px] sm:leading-[1.5]">
+                  <span className="block">{site.legalName}</span>
+                  <span className="mt-0.5 block">
+                    {site.contact.address.lines.join(", ")}
+                  </span>
+                </address>
                 <a
                   href={site.contact.address.mapHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 text-[13px] font-semibold text-scarlet underline-offset-4 hover:underline sm:mt-6 sm:text-[15px]"
+                  className="mt-3.5 inline-flex items-center gap-2 text-[13px] font-semibold text-scarlet underline-offset-4 hover:underline sm:mt-4 sm:text-[15px]"
                 >
                   Open in Google Maps
                   <Icon name="arrow-right" className="size-3.5 sm:size-4" />
                 </a>
+                <div className="mt-auto flex min-h-[128px] flex-1 flex-col pt-3.5 sm:min-h-[140px] sm:pt-4">
+                  <div className="relative min-h-[128px] flex-1 overflow-hidden rounded-tile border border-charcoal/10 bg-tint sm:min-h-[140px]">
+                    <iframe
+                      title="NORTECH head office on Google Maps"
+                      src={site.contact.address.mapEmbedSrc}
+                      className="absolute inset-0 h-full w-full border-0 grayscale-[0.15] contrast-[1.02]"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      allowFullScreen
+                    />
+                  </div>
+                </div>
               </div>
 
-              <div className="rounded-card bg-white p-5 sm:col-span-2 sm:p-6 lg:col-span-1 lg:p-8">
+              <div className="flex h-full flex-col rounded-card bg-white p-5 sm:col-span-2 sm:p-6 lg:col-span-1 lg:p-8">
                 <div className="flex items-center gap-3">
                   <Icon name="clock" className="size-4 text-scarlet sm:size-5" />
                   <h3 className="font-display text-[20px] font-bold sm:text-h4">Working hours</h3>
                 </div>
-                <dl className="mt-3.5 grid gap-1.5 sm:mt-4 sm:gap-2">
+                <dl className="mt-3.5 grid gap-2 sm:mt-4 sm:gap-2.5">
                   {site.contact.hours.map((row) => (
                     <div key={row.days} className="flex justify-between gap-6 text-[13px] sm:text-[16px]">
                       <dt className="text-charcoal/75">{row.days}</dt>
@@ -115,6 +125,20 @@ export default function ContactPage() {
                     </div>
                   ))}
                 </dl>
+
+                <div className="mt-5 flex flex-1 flex-col justify-center gap-3 rounded-tile bg-tint px-3.5 py-4 sm:mt-6 sm:gap-3.5 sm:px-4 sm:py-5">
+                  <div className="flex items-baseline justify-between gap-3 text-[13px] sm:text-[15px]">
+                    <span className="text-charcoal/70">Minimum order</span>
+                    <span className="font-semibold text-charcoal">{site.moq.label}</span>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3 text-[13px] sm:text-[15px]">
+                    <span className="text-charcoal/70">Typical lead time</span>
+                    <span className="font-semibold text-charcoal">{site.leadTime}</span>
+                  </div>
+                  <p className="border-t border-charcoal/10 pt-3 text-[12px] leading-snug text-charcoal/65 sm:text-[13px]">
+                    Call or WhatsApp in working hours for the fastest reply on grade and quantity.
+                  </p>
+                </div>
 
                 <ul
                   className="mt-5 grid grid-cols-3 gap-2 border-t border-charcoal/10 pt-5"
@@ -143,34 +167,6 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Mobile only — same white card language as address / hours above */}
-            <div className="mt-6 rounded-card bg-white p-4 md:hidden">
-              <div className="flex items-center justify-between gap-3">
-                <p className="eyebrow text-charcoal/60">Find us</p>
-                <a
-                  href={site.contact.address.mapHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-scarlet"
-                >
-                  Directions
-                  <Icon name="arrow-up-right" className="size-3.5" />
-                </a>
-              </div>
-              <div className="relative mt-3 aspect-[5/3] overflow-hidden rounded-tile border border-charcoal/10 bg-tint">
-                <iframe
-                  title="NORTECH head office on Google Maps"
-                  src={site.contact.address.mapEmbedSrc}
-                  className="absolute inset-0 h-full w-full border-0 grayscale-[0.15] contrast-[1.02]"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                />
-              </div>
-              <p className="mt-3 text-[13px] leading-snug text-charcoal/70">
-                {site.contact.address.lines.join(", ")}
-              </p>
-            </div>
           </div>
         </div>
       </section>

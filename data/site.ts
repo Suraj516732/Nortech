@@ -35,7 +35,7 @@ export const site = {
       country: "IN",
       mapHref:
         "https://www.google.com/maps/search/?api=1&query=C-38%2C+Site+1%2C+Panki+Industrial+Area%2C+Kanpur+208022",
-      /** iframe src for contact page map (mobile). No API key — place query embed. */
+      /** iframe src for contact Head office card embed. No API key — place query embed. */
       mapEmbedSrc:
         "https://maps.google.com/maps?q=C-38%2C+Site+1%2C+Panki+Industrial+Area%2C+Kanpur+208022&z=15&output=embed",
     },

@@ -21,6 +21,19 @@ export type Certification = {
   validUntil?: string;
 };
 
+/** About page section where certificate scans / PDFs live. */
+export const CERTIFICATIONS_HREF = "/about#certifications";
+
+export function certificationId(standard: string) {
+  return standard.toLowerCase().replace(/\s+/g, "-");
+}
+
+/** Deep-link to a specific cert on About (activates that card in CertificationsSection). */
+export function certificationHref(cert?: Pick<Certification, "standard">) {
+  if (!cert) return CERTIFICATIONS_HREF;
+  return `/about#${certificationId(cert.standard)}`;
+}
+
 /** Listed on the current nofal.in header and in the brand guidelines website mockup. */
 export const certifications: Certification[] = [
   {

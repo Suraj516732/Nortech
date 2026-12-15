@@ -1,11 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { certifications, type Certification } from "@/data/certifications";
+import { certificationId, certifications, type Certification } from "@/data/certifications";
+
+function activeIndexFromHash() {
+  if (typeof window === "undefined") return 0;
+  const hash = window.location.hash.replace(/^#/, "");
+  if (!hash || hash === "certifications") return 0;
+  const index = certifications.findIndex((cert) => certificationId(cert.standard) === hash);
+  return index >= 0 ? index : 0;
+}
 
 const FAN = [-6, 0, 6] as const;
 
@@ -76,11 +84,33 @@ function CertMeta({ cert, showPdfLink = true }: { cert: Certification; showPdfLi
 export function CertificationsSection() {
   const reduce = Boolean(useReducedMotion());
   const uid = useId();
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(activeIndexFromHash);
   const duration = reduce ? 0 : 0.3;
 
+  // ISO badges elsewhere deep-link here (#iso-9001) — select that card when the hash lands.
+  useEffect(() => {
+    const sync = () => setActive(activeIndexFromHash());
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
   return (
-    <section aria-labelledby="certifications-title" className="on-light bg-tint py-10 sm:py-20 lg:py-[120px]">
+    <section
+      id="certifications"
+      aria-labelledby="certifications-title"
+      className="on-light scroll-mt-28 bg-tint py-10 sm:py-20 lg:scroll-mt-32 lg:py-[120px]"
+    >
+      {/* One unique anchor per cert so /about#iso-9001 scrolls here and activates that card. */}
+      <div aria-hidden="true" className="relative h-0">
+        {certifications.map((cert) => (
+          <span
+            key={cert.standard}
+            id={certificationId(cert.standard)}
+            className="absolute top-0 left-0 scroll-mt-28 lg:scroll-mt-32"
+          />
+        ))}
+      </div>
       <div className="container-x">
         <SectionHeading
           id="certifications-title"

@@ -1,10 +1,11 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { PageHero } from "@/components/ui/PageHero";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { QuoteForm } from "@/components/form/QuoteForm";
 import { QuoteFormFromParams } from "@/components/form/QuoteFormFromParams";
-import { certifications } from "@/data/certifications";
+import { certificationHref, certifications } from "@/data/certifications";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -145,22 +146,28 @@ export default function ContactPage() {
                   aria-label="Certifications"
                 >
                   {certifications.map((cert) => (
-                    <li key={cert.standard} className="flex flex-col items-center gap-1.5 text-center">
-                      <svg viewBox="0 0 24 24" className="size-6 shrink-0 text-charcoal" aria-hidden="true" fill="none">
-                        <circle cx="12" cy="12" r="10.5" stroke="currentColor" strokeOpacity="0.35" />
-                        <circle cx="12" cy="12" r="7.5" fill="#a21a1a" />
-                        <path
-                          d="m8.8 12.2 2.1 2.1 4.3-4.4"
-                          stroke="#fff"
-                          strokeWidth="1.6"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                      <span className="text-[11px] leading-tight font-semibold tracking-[-0.01em] text-charcoal">
-                        {cert.standard.replace("ISO ", "")}
-                        <span className="block font-medium text-charcoal/55">:{cert.year}</span>
-                      </span>
+                    <li key={cert.standard}>
+                      <Link
+                        href={certificationHref(cert)}
+                        className="flex flex-col items-center gap-1.5 text-center outline-none transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scarlet"
+                        aria-label={`View ${cert.standard}:${cert.year} on About`}
+                      >
+                        <svg viewBox="0 0 24 24" className="size-6 shrink-0 text-charcoal" aria-hidden="true" fill="none">
+                          <circle cx="12" cy="12" r="10.5" stroke="currentColor" strokeOpacity="0.35" />
+                          <circle cx="12" cy="12" r="7.5" fill="#a21a1a" />
+                          <path
+                            d="m8.8 12.2 2.1 2.1 4.3-4.4"
+                            stroke="#fff"
+                            strokeWidth="1.6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                        <span className="text-[11px] leading-tight font-semibold tracking-[-0.01em] text-charcoal">
+                          {cert.standard.replace("ISO ", "")}
+                          <span className="block font-medium text-charcoal/55">:{cert.year}</span>
+                        </span>
+                      </Link>
                     </li>
                   ))}
                 </ul>

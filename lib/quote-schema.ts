@@ -6,6 +6,17 @@ export const INTENT_VALUES = ["quote", "datasheet"] as const;
 export const HONEYPOT_FIELD = "website";
 export const MOQ_KG = 100;
 
+/** Quote form quantity ranges (MOQ 100 kg). Stored as the label string. */
+export const QUANTITY_RANGES = [
+  { value: "100 – 500 kg", label: "100 – 500 kg" },
+  { value: "500 kg – 1 MT", label: "500 kg – 1 MT" },
+  { value: "1 – 5 MT", label: "1 – 5 MT" },
+  { value: "5 – 10 MT", label: "5 – 10 MT" },
+  { value: "10 MT and above", label: "10 MT and above" },
+] as const;
+
+export const QUANTITY_RANGE_VALUES = QUANTITY_RANGES.map((row) => row.value);
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[+()\-.\s\d]{6,25}$/;
 
@@ -38,7 +49,7 @@ export const quoteSchema = z
     country: z.string().trim().min(2, "Enter your country.").max(80, "Keep the country under 80 characters."),
     product,
     grade: z.string().trim().max(80, "Keep the grade under 80 characters."),
-    quantity: z.string().trim().max(12, "Enter a shorter quantity."),
+    quantity: z.string().trim().max(40, "Enter a shorter quantity."),
     unit: z.enum(UNIT_VALUES),
     packing: z.string().trim().max(60),
     message,
@@ -48,10 +59,16 @@ export const quoteSchema = z
   .superRefine((data, ctx) => {
     if (data.quantity === "") {
       if (data.intent === "quote") {
-        ctx.addIssue({ code: "custom", path: ["quantity"], message: "Enter the quantity you need." });
+        ctx.addIssue({
+          code: "custom",
+          path: ["quantity"],
+          message: "Choose a quantity range, or enter an exact amount.",
+        });
       }
       return;
     }
+    if ((QUANTITY_RANGE_VALUES as readonly string[]).includes(data.quantity)) return;
+
     const value = Number(data.quantity.replace(/,/g, ""));
     if (!Number.isFinite(value) || value <= 0) {
       ctx.addIssue({ code: "custom", path: ["quantity"], message: "Enter the quantity as a number." });
@@ -62,6 +79,11 @@ export const quoteSchema = z
       ctx.addIssue({ code: "custom", path: ["quantity"], message: `Minimum order quantity is ${MOQ_KG} kg.` });
     }
   });
+
+/** True when quantity is a preset range label (not a typed number). */
+export function isQuantityRange(quantity: string) {
+  return (QUANTITY_RANGE_VALUES as readonly string[]).includes(quantity);
+}
 
 export const quickQuoteSchema = z.object({
   variant: z.literal("quick"),

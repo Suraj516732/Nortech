@@ -1,4 +1,5 @@
 import type { QuoteData, QuickQuoteData } from "@/lib/quote-schema";
+import { isQuantityRange } from "@/lib/quote-schema";
 import { getProductByKey } from "@/data/products";
 
 type SheetPayload = {
@@ -56,7 +57,7 @@ function toPayload(data: QuoteData | QuickQuoteData, secret: string): SheetPaylo
     country: data.country,
     product: productName,
     grade: data.grade || "",
-    quantity: data.quantity ? `${data.quantity} ${data.unit}` : "",
+    quantity: data.quantity ? (isQuantityRange(data.quantity) ? data.quantity : `${data.quantity} ${data.unit}`) : "",
     packing: data.packing || "",
     message: data.message || "",
     consent,

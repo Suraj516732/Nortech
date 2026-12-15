@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { PageHero } from "@/components/ui/PageHero";
 import { ButtonLink } from "@/components/ui/Button";
@@ -10,7 +11,7 @@ import { StatsSection } from "@/components/sections/home/StatsSection";
 import { LabEquipment } from "@/components/sections/quality/LabEquipment";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { qualityChecks } from "@/data/quality";
-import { certifications } from "@/data/certifications";
+import { certificationHref, certifications } from "@/data/certifications";
 import { quoteHref } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -111,7 +112,11 @@ export default function QualityPage() {
             <ul className="grid gap-3 sm:gap-3.5">
               {certifications.map((cert, i) => (
                 <Reveal as="li" key={cert.standard} index={i}>
-                  <article className="group relative overflow-hidden rounded-[16px] border border-white/[0.1] bg-gradient-to-br from-white/[0.08] to-white/[0.02] p-4 pl-5 transition-colors duration-300 hover:border-white/20 hover:from-white/[0.1] sm:rounded-card sm:p-5 sm:pl-6">
+                  <Link
+                    href={certificationHref(cert)}
+                    className="group relative block overflow-hidden rounded-[16px] border border-white/[0.1] bg-gradient-to-br from-white/[0.08] to-white/[0.02] p-4 pl-5 outline-none transition-colors duration-300 hover:border-white/20 hover:from-white/[0.1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:rounded-card sm:p-5 sm:pl-6"
+                    aria-label={`View ${cert.standard}:${cert.year} on About`}
+                  >
                     <span aria-hidden="true" className="absolute inset-y-4 left-0 w-[3px] rounded-full bg-scarlet sm:inset-y-5" />
                     <div className="flex items-start gap-3.5 sm:gap-5">
                       <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-charcoal shadow-[0_8px_24px_-12px_rgb(0_0_0/0.55)] sm:size-[58px]">
@@ -135,7 +140,7 @@ export default function QualityPage() {
                         </p>
                       </div>
                     </div>
-                  </article>
+                  </Link>
                 </Reveal>
               ))}
               <Reveal as="li" index={3}>

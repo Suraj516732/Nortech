@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Children, forwardRef, isValidElement, useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/ui/Icon";
+import { useScrollLock } from "@/hooks/useScrollLock";
 import { controlClasses } from "./fields";
 
 type Tone = "light" | "scarlet";
@@ -63,6 +64,8 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
   const [active, setActive] = useState(0);
   const [placement, setPlacement] = useState<Placement | null>(null);
   const [above, setAbove] = useState(false);
+
+  useScrollLock(open);
 
   const setNativeRef = useCallback(
     (node: HTMLSelectElement | null) => {

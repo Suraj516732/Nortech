@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { BrandElement } from "@/components/brand/BrandElement";
-import { certifications } from "@/data/certifications";
+import { certificationHref, certifications } from "@/data/certifications";
 import { DARK_IMAGE_BLUR } from "@/lib/image-blur";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -159,19 +160,23 @@ export function QualityMedia({ activeStep }: MediaProps) {
               return (
                 <motion.li
                   key={cert.standard}
-                  className="flex min-w-0 flex-col items-center gap-1.5 text-center sm:items-start sm:gap-2.5 sm:text-left"
+                  className="min-w-0"
                   initial={parallax ? { opacity: 0, y: 8 } : false}
                   animate={parallax ? (go ? { opacity: 1, y: 0 } : undefined) : undefined}
                   transition={{ duration: 0.45, ease: EASE, delay: 0.55 + i * 0.08 }}
                 >
-                  <span className="grid size-7 shrink-0 place-items-center rounded-[8px] bg-scarlet text-white sm:size-9 sm:rounded-[10px]">
-                    <CertIcon className="size-3.5 sm:size-5" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block font-display text-[10px] leading-tight font-medium tracking-tight text-white sm:text-[16px]">
+                  <Link
+                    href={certificationHref(cert)}
+                    className="flex flex-col items-center gap-1.5 text-center outline-none transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:items-start sm:gap-2.5 sm:text-left"
+                    aria-label={`View ${cert.standard}:${cert.year} on About`}
+                  >
+                    <span className="grid size-7 shrink-0 place-items-center rounded-[8px] bg-scarlet text-white sm:size-9 sm:rounded-[10px]">
+                      <CertIcon className="size-3.5 sm:size-5" />
+                    </span>
+                    <span className="block min-w-0 font-display text-[10px] leading-tight font-medium tracking-tight text-white sm:text-[16px]">
                       {cert.standard}:{cert.year}
                     </span>
-                  </span>
+                  </Link>
                 </motion.li>
               );
             })}

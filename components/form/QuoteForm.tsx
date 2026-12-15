@@ -2,13 +2,25 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useId, useState } from "react";
-import { useForm, useWatch } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { getProductByKey, packingOptions, productOptions } from "@/data/products";
 import { site } from "@/data/site";
-import { HONEYPOT_FIELD, MOQ_KG, quoteSchema, type QuoteData, type QuoteInput, type QuoteResponse } from "@/lib/quote-schema";
+import {
+  HONEYPOT_FIELD,
+  isQuantityRange,
+  MOQ_KG,
+  QUANTITY_RANGES,
+  quoteSchema,
+  type QuoteData,
+  type QuoteInput,
+  type QuoteResponse,
+} from "@/lib/quote-schema";
+
+const EXACT_QTY = "__exact__";
 import { ConsentCheckbox } from "./ConsentCheckbox";
+import { CountryCombobox } from "./CountryCombobox";
 import { describedBy, FieldShell, Honeypot, Input, Textarea } from "./fields";
 import { Select } from "./Select";
 
@@ -43,10 +55,12 @@ function defaults(product: QuoteInput["product"], intent: QuoteInput["intent"]):
 export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: QuoteFormProps) {
   const uid = useId();
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [exactQty, setExactQty] = useState(false);
   const {
     register,
     handleSubmit,
     setError,
+    setValue,
     reset,
     control,
     formState: { errors, isSubmitting },
@@ -58,9 +72,11 @@ export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: 
 
   const product = useWatch({ control, name: "product" });
   const intent = useWatch({ control, name: "intent" });
+  const quantity = useWatch({ control, name: "quantity" });
   const selected = getProductByKey(product);
   const grades = selected?.specs?.rows.map((row) => row.grade) ?? [];
   const id = (name: string) => `${uid}-${name}`;
+  const quantitySelectValue = exactQty ? EXACT_QTY : isQuantityRange(quantity) ? quantity : "";
 
   const onSubmit = async (data: QuoteData) => {
     setStatus({ kind: "idle" });
@@ -73,6 +89,7 @@ export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: 
       const result = (await response.json()) as QuoteResponse;
       if (result.ok) {
         setStatus({ kind: "success", message: result.message, devMode: result.devMode });
+        setExactQty(false);
         reset(defaults(data.product, data.intent));
         return;
       }
@@ -99,7 +116,15 @@ export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: 
         </span>
         <h3 className="mt-6 font-display text-h3 font-bold">{status.devMode ? "Request logged (dev mode)" : "Request sent"}</h3>
         <p className="mt-3 max-w-[52ch] text-lead text-charcoal/75">{status.message}</p>
-        <Button variant="outlineDark" className="mt-8" icon={null} onClick={() => setStatus({ kind: "idle" })}>
+        <Button
+          variant="outlineDark"
+          className="mt-8"
+          icon={null}
+          onClick={() => {
+            setExactQty(false);
+            setStatus({ kind: "idle" });
+          }}
+        >
           Send another request
         </Button>
       </div>
@@ -187,12 +212,20 @@ export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: 
           />
         </FieldShell>
         <FieldShell id={id("country")} label="Country" required error={errors.country?.message}>
-          <Input
-            id={id("country")}
-            autoComplete="country-name"
-            invalid={!!errors.country}
-            aria-describedby={describedBy(id("country"), undefined, errors.country?.message)}
-            {...register("country")}
+          <Controller
+            name="country"
+            control={control}
+            render={({ field }) => (
+              <CountryCombobox
+                id={id("country")}
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                invalid={!!errors.country}
+                aria-describedby={describedBy(id("country"), undefined, errors.country?.message)}
+                ref={field.ref}
+              />
+            )}
           />
         </FieldShell>
         <FieldShell id={id("product")} label="Product" required error={errors.product?.message}>
@@ -234,21 +267,63 @@ export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: 
           id={id("quantity")}
           label="Quantity"
           required={intent === "quote"}
-          hint={`Minimum order ${MOQ_KG} kg`}
+          hint={`Minimum order ${MOQ_KG} kg — pick a range, or enter an exact amount in kg or MT`}
           error={errors.quantity?.message}
         >
-          <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-[1fr_minmax(5.5rem,7.5rem)]">
-            <Input
-              id={id("quantity")}
-              inputMode="decimal"
-              invalid={!!errors.quantity}
+          <div className="grid gap-2">
+            <Select
+              key={exactQty ? "qty-exact" : `qty-${quantitySelectValue || "empty"}`}
+              id={id("quantity-mode")}
+              invalid={!!errors.quantity && !exactQty}
+              aria-label="Quantity range"
               aria-describedby={describedBy(id("quantity"), "hint", errors.quantity?.message)}
-              {...register("quantity")}
-            />
-            <Select aria-label="Quantity unit" {...register("unit")}>
-              <option value="kg">kg</option>
-              <option value="MT">MT</option>
+              value={quantitySelectValue}
+              onChange={(event) => {
+                const next = event.target.value;
+                if (next === EXACT_QTY) {
+                  setExactQty(true);
+                  setValue("quantity", "", { shouldValidate: false, shouldDirty: true });
+                  setValue("unit", "kg", { shouldDirty: true });
+                  return;
+                }
+                setExactQty(false);
+                setValue("quantity", next, { shouldValidate: true, shouldDirty: true, shouldTouch: true });
+                setValue("unit", "kg", { shouldDirty: true });
+              }}
+            >
+              <option value="" disabled>
+                Select quantity range
+              </option>
+              {QUANTITY_RANGES.map((range) => (
+                <option key={range.value} value={range.value}>
+                  {range.label}
+                </option>
+              ))}
+              <option value={EXACT_QTY}>Enter exact quantity</option>
             </Select>
+
+            {exactQty ? (
+              <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-[1fr_minmax(5.5rem,7.5rem)]">
+                <Input
+                  id={id("quantity")}
+                  inputMode="decimal"
+                  placeholder="e.g. 250"
+                  invalid={!!errors.quantity}
+                  aria-label="Exact quantity"
+                  aria-describedby={describedBy(id("quantity"), "hint", errors.quantity?.message)}
+                  {...register("quantity")}
+                />
+                <Select aria-label="Quantity unit" {...register("unit")}>
+                  <option value="kg">kg</option>
+                  <option value="MT">MT</option>
+                </Select>
+              </div>
+            ) : (
+              <>
+                <input type="hidden" {...register("quantity")} />
+                <input type="hidden" {...register("unit")} />
+              </>
+            )}
           </div>
         </FieldShell>
         <FieldShell id={id("packing")} label="Packing preference" error={errors.packing?.message}>

@@ -1,5 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { HONEYPOT_FIELD, quickQuoteSchema, quoteSchema, type QuoteResponse } from "@/lib/quote-schema";
+import {
+  HONEYPOT_FIELD,
+  isQuantityRange,
+  quickQuoteSchema,
+  quoteSchema,
+  type QuoteResponse,
+} from "@/lib/quote-schema";
 import { getProductByKey } from "@/data/products";
 import { appendQuoteToSheet } from "@/lib/google-sheets";
 
@@ -85,7 +91,10 @@ export async function POST(request: NextRequest) {
           ["Country", data.country],
           ["Product", productName],
           ["Grade", data.grade || "—"],
-          ["Quantity", data.quantity ? `${data.quantity} ${data.unit}` : "—"],
+          [
+            "Quantity",
+            data.quantity ? (isQuantityRange(data.quantity) ? data.quantity : `${data.quantity} ${data.unit}`) : "—",
+          ],
           ["Packing preference", data.packing || "—"],
           ["Message", data.message || "—"],
         ];

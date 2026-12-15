@@ -5,7 +5,7 @@ import { ButtonLink, buttonClasses } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { site } from "@/data/site";
 import { IsoSeal } from "@/components/ui/IsoSeal";
-import { certifications } from "@/data/certifications";
+import { certificationHref, certifications } from "@/data/certifications";
 import { DARK_IMAGE_BLUR } from "@/lib/image-blur";
 
 const facts: { icon: IconName; label: string; value: string }[] = [
@@ -134,17 +134,21 @@ export function AboutIntro() {
             {certifications.map((cert) => (
               <li
                 key={cert.standard}
-                className="flex flex-col items-center gap-2 px-1.5 text-center sm:gap-3 sm:px-3 lg:flex-row lg:gap-4 lg:px-7 lg:text-left xl:px-14"
+                className="flex flex-col items-center px-1.5 text-center sm:px-3 lg:px-7 lg:text-left xl:px-14"
               >
-                <span className="text-charcoal">
-                  <IsoSeal className="size-11 sm:size-[68px] lg:size-[76px]" />
-                </span>
-                <span>
+                <Link
+                  href={certificationHref(cert)}
+                  className="group flex flex-col items-center gap-2 rounded-control outline-none transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-scarlet sm:gap-3 lg:flex-row lg:gap-4"
+                  aria-label={`View ${cert.standard}:${cert.year} on About`}
+                >
+                  <span className="text-charcoal">
+                    <IsoSeal className="size-11 sm:size-[68px] lg:size-[76px]" />
+                  </span>
                   <span className="block font-display text-[12px] leading-tight font-semibold text-charcoal sm:text-[18px] sm:whitespace-nowrap lg:text-[20px]">
                     {cert.standard}
                     <span className="font-medium text-charcoal/55">:{cert.year}</span>
                   </span>
-                </span>
+                </Link>
               </li>
             ))}
           </ul>

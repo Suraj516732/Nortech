@@ -77,17 +77,17 @@ export default function AboutPage() {
 
       <AboutStory timeline={timeline} />
 
+      <CertificationsSection />
+      {showTeam ? <AboutTeam leaders={leadership} /> : null}
+
       <AboutPlant />
 
       <AboutPurpose />
 
       <AboutValues values={values} />
 
-      <CertificationsSection />
       <StatsSection />
       <TrustStrip />
-
-      {showTeam ? <AboutTeam leaders={leadership} /> : null}
 
       <CtaBand withForm={false} />
     </PageTransition>

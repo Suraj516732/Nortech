@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import type Lenis from "lenis";
 import { useLenis } from "lenis/react";
 import { glideTo } from "@/lib/glideTo";
+import { acquireScrollLock } from "@/lib/scrollLock";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { Logo } from "@/components/brand/Logo";
@@ -82,8 +83,7 @@ export function Header() {
   // Mobile menu: lock scroll, trap focus, close on Escape or when resized to desktop.
   useEffect(() => {
     if (!menuOpen) return;
-    lenis?.stop();
-    document.body.classList.add("is-locked");
+    const releaseScroll = acquireScrollLock(lenis);
     // Focus after the drawer starts sliding so the open doesn’t feel like a hard cut.
     const focusTimer = window.setTimeout(() => {
       menuRef.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus({ preventScroll: true });
@@ -111,8 +111,7 @@ export function Header() {
     mq.addEventListener("change", onChange);
     return () => {
       window.clearTimeout(focusTimer);
-      lenis?.start();
-      document.body.classList.remove("is-locked");
+      releaseScroll();
       document.removeEventListener("keydown", onKey);
       mq.removeEventListener("change", onChange);
     };
@@ -308,7 +307,7 @@ export function Header() {
   // Mobile drawer sits outside `transform-gpu` so `position: fixed` + slide stay viewport-true and don't hitch.
   return (
     <>
-      <div className="fixed inset-x-0 top-0 z-50 transform-gpu">
+      <div data-scroll-lock-compensate="" className="fixed inset-x-0 top-0 z-50 transform-gpu">
         <div
           aria-hidden={collapsed}
           inert={collapsed}

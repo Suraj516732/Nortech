@@ -116,6 +116,15 @@
   }
   body.is-locked {
     overflow: hidden;
+    /* Matches the scrollbar width set by acquireScrollLock — stops layout jump on dropdown/menu open. */
+    padding-right: var(--scrollbar-compensation, 0px);
+  }
+  body.is-locked [data-scroll-lock-compensate] {
+    padding-right: var(--scrollbar-compensation, 0px);
+  }
+  body.is-locked [data-scroll-lock-compensate="end"] {
+    padding-right: 0;
+    margin-right: var(--scrollbar-compensation, 0px);
   }
 }
 

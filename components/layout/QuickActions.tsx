@@ -7,7 +7,10 @@ import { site } from "@/data/site";
 /** Floating WhatsApp (all screens) + back-to-top (desktop only). */
 export function QuickActions() {
   return (
-    <div className="fixed right-2.5 bottom-[max(0.85rem,env(safe-area-inset-bottom,0px))] z-40 flex transform-gpu flex-col items-center gap-2 md:right-6 md:bottom-6 md:gap-3">
+    <div
+      data-scroll-lock-compensate="end"
+      className="fixed right-2.5 bottom-[max(0.85rem,env(safe-area-inset-bottom,0px))] z-40 flex transform-gpu flex-col items-center gap-2 md:right-6 md:bottom-6 md:gap-3"
+    >
       <BackToTop />
       <a
         href={site.contact.whatsappHref}

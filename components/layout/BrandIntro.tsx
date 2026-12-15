@@ -6,6 +6,7 @@ import { useLenis } from "lenis/react";
 import { BrandPattern } from "@/components/brand/BrandPattern";
 import { Logo } from "@/components/brand/Logo";
 import { BrandIntroProvider } from "@/components/layout/BrandIntroContext";
+import { acquireScrollLock } from "@/lib/scrollLock";
 
 export const BRAND_INTRO_KEY = "nortech-intro-seen";
 export const BRAND_BOOT_ID = "nortech-brand-boot";
@@ -82,8 +83,7 @@ export function BrandIntro({ children }: { children: React.ReactNode }) {
     // Mobile: keep hero under the curtains (no near-zero opacity) so LCP isn't delayed.
     setRevealHero(mobile);
     setPhase("show");
-    lenis?.stop();
-    document.body.classList.add("is-locked");
+    const releaseScroll = acquireScrollLock(lenis);
     window.scrollTo(0, 0);
     lenis?.scrollTo(0, { immediate: true, force: true });
 
@@ -97,10 +97,12 @@ export function BrandIntro({ children }: { children: React.ReactNode }) {
       setRevealHero(true);
     }, leaveAt);
 
+    let finished = false;
     const finish = () => {
+      if (finished) return;
+      finished = true;
       markSeen();
-      document.body.classList.remove("is-locked");
-      lenis?.start();
+      releaseScroll();
       setPhase("done");
       setRevealHero(true);
     };
@@ -112,6 +114,10 @@ export function BrandIntro({ children }: { children: React.ReactNode }) {
       window.clearTimeout(tLeave);
       window.clearTimeout(tDone);
       window.clearTimeout(tSafety);
+      if (!finished) {
+        finished = true;
+        releaseScroll();
+      }
     };
     // Intentional: run once on mount for cold-load only.
     // eslint-disable-next-line react-hooks/exhaustive-deps

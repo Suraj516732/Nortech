@@ -47,6 +47,7 @@ export function CookieConsent() {
       role="dialog"
       aria-label="Cookie preferences"
       aria-live="polite"
+      data-scroll-lock-compensate=""
       className="fixed inset-x-0 bottom-0 z-[90] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] md:p-6 md:pb-[max(1.5rem,env(safe-area-inset-bottom,0px))]"
     >
       <div className="on-dark mx-auto flex max-w-[920px] flex-col gap-4 rounded-[16px] border border-white/10 bg-charcoal p-4 text-white shadow-[0_28px_80px_-36px_rgb(20_20_20/0.85)] sm:gap-5 sm:rounded-[18px] sm:p-5 md:flex-row md:items-end md:justify-between md:gap-8 md:p-6">

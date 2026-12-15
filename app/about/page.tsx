@@ -53,7 +53,7 @@ export default function AboutPage() {
           </>
         }
         image={{
-          src: "/images/about/team-plant-hero-v2.webp",
+          src: "/images/about/team-plant-hero-v4.webp",
           alt: "NORTECH leadership with plant team on the shop floor",
         }}
         overlay="split"

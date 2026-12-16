@@ -190,11 +190,17 @@ export function Header() {
     window.setTimeout(() => glideTo(lenis, top), 0);
   };
 
-  /** 15-16px SemiBold, 2px scarlet underline that grows from the left. White 90% over the hero, charcoal on white. */
+  /** Pill marks the current page, like a filled tab. White fill over the hero; charcoal fill on the solid header. */
   const navLink =
-    "relative whitespace-nowrap py-3 text-[14px] font-semibold transition-colors duration-300 xl:text-[15px] 2xl:text-base after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:bg-scarlet after:transition-transform after:duration-300 hover:after:scale-x-100";
+    "relative inline-flex items-center whitespace-nowrap rounded-full px-3 py-1.5 text-[14px] font-semibold transition-[color,background-color] duration-300 xl:px-3.5 xl:text-[15px] 2xl:text-base";
   const navTone = (active: boolean) =>
-    solid ? (active ? "text-scarlet hover:text-scarlet" : "text-charcoal hover:text-scarlet") : "text-white/90 hover:text-white";
+    solid
+      ? active
+        ? "bg-charcoal text-white"
+        : "text-charcoal hover:bg-charcoal/[0.08] hover:text-charcoal"
+      : active
+        ? "bg-white text-charcoal"
+        : "text-white/90 hover:bg-white/12 hover:text-white";
 
   const chrome = (
     <header
@@ -237,9 +243,8 @@ export function Header() {
                     aria-expanded={megaOpen}
                     aria-controls={megaId}
                     onClick={toggleMega}
-                    className={`${navLink} inline-flex items-center gap-1.5 ${
-                      megaOpen || isActive(pathname, item.href) ? "after:scale-x-100" : "after:scale-x-0"
-                    } ${navTone(isActive(pathname, item.href))}`}
+                    aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                    className={`${navLink} gap-1.5 ${navTone(isActive(pathname, item.href))}`}
                   >
                     {item.label}
                     <Icon
@@ -255,9 +260,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                    className={`${navLink} ${isActive(pathname, item.href) ? "after:scale-x-100" : "after:scale-x-0"} ${navTone(
-                      isActive(pathname, item.href),
-                    )}`}
+                    className={`${navLink} ${navTone(isActive(pathname, item.href))}`}
                   >
                     {item.label}
                   </Link>
@@ -349,8 +352,8 @@ export function Header() {
                   href={item.href}
                   onClick={() => closeMenu(false)}
                   aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                  className={`flex items-center justify-between py-2.5 font-sans text-[15px] font-semibold tracking-[0.01em] ${
-                    isActive(pathname, item.href) ? "text-scarlet" : "text-black"
+                  className={`flex items-center justify-between rounded-full px-3 py-2.5 font-sans text-[15px] font-semibold tracking-[0.01em] ${
+                    isActive(pathname, item.href) ? "bg-charcoal text-white" : "text-black"
                   }`}
                 >
                   {item.label}
@@ -363,7 +366,10 @@ export function Header() {
                         <Link
                           href={productHref(product)}
                           onClick={() => closeMenu(false)}
-                          className="flex items-center gap-2.5 py-1.5 text-[13px] font-normal text-charcoal/85"
+                          aria-current={pathname === productHref(product) ? "page" : undefined}
+                          className={`flex items-center gap-2.5 rounded-full py-1.5 pr-3 text-[13px] font-normal ${
+                            pathname === productHref(product) ? "bg-charcoal/[0.08] font-semibold text-charcoal" : "text-charcoal/85"
+                          }`}
                         >
                           <span className="h-px w-3 bg-scarlet/70" aria-hidden="true" />
                           {product.name}
@@ -429,6 +435,7 @@ function HeaderLogo({ height, overHero, withDark }: { height: number; overHero: 
  * never flashes the header white over the hero. A transparent top padding bridges the gap so the hover never drops.
  */
 function MegaMenu({ id, open, onNavigate }: { id: string; open: boolean; onNavigate: () => void }) {
+  const pathname = usePathname();
   return (
     <div
       id={id}
@@ -443,7 +450,10 @@ function MegaMenu({ id, open, onNavigate }: { id: string; open: boolean; onNavig
             key={product.key}
             href={productHref(product)}
             onClick={onNavigate}
-            className="group/mega flex items-center gap-4 rounded-tile bg-white/[0.05] p-4 text-white transition-colors duration-300 hover:bg-white/[0.12] focus-visible:bg-white/[0.12] focus-visible:outline-white"
+            aria-current={pathname === productHref(product) ? "page" : undefined}
+            className={`group/mega flex items-center gap-4 rounded-tile p-4 text-white transition-colors duration-300 hover:bg-white/[0.12] focus-visible:bg-white/[0.12] focus-visible:outline-white ${
+              pathname === productHref(product) ? "bg-white/[0.16] ring-1 ring-white/25" : "bg-white/[0.05]"
+            }`}
           >
             <span className="grid h-20 w-16 shrink-0 place-items-center">
               <Image

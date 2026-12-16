@@ -74,6 +74,10 @@
 }
 
 @layer base {
+  :root {
+    /* Caption, logo row, and a little air under the logos. Matches TrustStrip on the home page. */
+    --home-trust-reserve: 229px;
+  }
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 104px;
@@ -134,6 +138,25 @@
     max-width: 1360px;
     margin-inline: auto;
     padding-inline: clamp(20px, 4vw, 48px);
+  }
+
+  /*
+   * Home hero fills the first screen, so the fold never slices the client logos.
+   * On a tall laptop there is room for the full trust strip under the hero, so the
+   * hero stops short by that strip's height and the logos land fully on screen.
+   */
+  .home-hero {
+    min-height: max(560px, 100svh);
+  }
+  @media (min-width: 640px) {
+    .home-hero {
+      min-height: max(640px, 100svh);
+    }
+  }
+  @media (min-width: 1024px) and (min-height: 980px) {
+    .home-hero {
+      min-height: calc(100svh - var(--home-trust-reserve));
+    }
   }
   @media (min-width: 120rem) {
     .container-x {

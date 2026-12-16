@@ -133,7 +133,7 @@ export function HeroSlider() {
     <motion.section
       aria-roledescription="carousel"
       aria-label="NORTECH highlights"
-      className="on-dark relative isolate flex min-h-[max(560px,min(100svh,880px))] flex-col overflow-x-clip overflow-y-hidden bg-charcoal text-white sm:min-h-[max(640px,min(100svh,880px))]"
+      className="home-hero on-dark relative isolate flex flex-col overflow-x-clip overflow-y-hidden bg-charcoal text-white"
       initial={false}
       animate={
         reduce || revealHero

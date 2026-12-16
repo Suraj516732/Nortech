@@ -17,13 +17,13 @@ const REPEATS = 2;
 /**
  * Clean client strip: a small caption and one row of drifting logos with faded edges.
  * It leaves the same space below as above. On the home page the About section that follows brings its own top padding,
- * so it passes `spaceBelow={false}`.
+ * so it passes `spaceBelow={false}` and the strip keeps only a short pad under the logos.
  */
 export function TrustStrip({ spaceBelow = true }: { spaceBelow?: boolean }) {
   return (
     <section
       aria-labelledby="trust-title"
-      className={`on-light relative z-10 bg-white pt-14 lg:pt-20 ${spaceBelow ? "pb-14 lg:pb-20" : "pb-0"}`}
+      className={`on-light relative z-10 bg-white pt-14 lg:pt-20 ${spaceBelow ? "pb-14 lg:pb-20" : "pb-4"}`}
     >
       <div className="container-x">
         <h2

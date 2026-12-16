@@ -122,7 +122,7 @@ export function HeroSlider() {
   return (
     <motion.section
       aria-roledescription="carousel"
-      aria-label="NORTECH products"
+      aria-label="NORTECH highlights"
       className="on-dark relative isolate flex min-h-[max(560px,min(100svh,880px))] flex-col overflow-x-clip overflow-y-hidden bg-charcoal text-white sm:min-h-[max(640px,min(100svh,880px))]"
       initial={false}
       animate={
@@ -170,17 +170,43 @@ export function HeroSlider() {
                 animate={{ scale: reduce || item.video || active ? 1 : 1.08 }}
                 transition={active && !item.video ? { duration: 8, ease: "easeOut" } : { duration: 0, delay: 0.9 }}
               >
-                <Image
-                  src={item.image}
-                  alt=""
-                  fill
-                  priority={i === 0}
-                  loading={i === 0 ? "eager" : "lazy"}
-                  placeholder="blur"
-                  sizes="100vw"
-                  className="object-cover"
-                  style={{ objectPosition: item.position }}
-                />
+                {item.mobileImage ? (
+                  <>
+                    {/* Art-directed stills: lazy loading keeps the hidden crop from downloading. */}
+                    <Image
+                      src={item.image}
+                      alt=""
+                      fill
+                      fetchPriority={i === 0 ? "high" : undefined}
+                      placeholder="blur"
+                      sizes="100vw"
+                      className="object-cover max-md:hidden"
+                      style={{ objectPosition: item.position }}
+                    />
+                    <Image
+                      src={item.mobileImage}
+                      alt=""
+                      fill
+                      fetchPriority={i === 0 ? "high" : undefined}
+                      placeholder="blur"
+                      sizes="100vw"
+                      className="object-cover md:hidden"
+                      style={{ objectPosition: item.mobilePosition ?? item.position }}
+                    />
+                  </>
+                ) : (
+                  <Image
+                    src={item.image}
+                    alt=""
+                    fill
+                    priority={i === 0}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    placeholder="blur"
+                    sizes="100vw"
+                    className="object-cover"
+                    style={{ objectPosition: item.position }}
+                  />
+                )}
                 {item.video && allowVideo ? (
                   <video
                     ref={(node) => {
@@ -234,12 +260,12 @@ export function HeroSlider() {
         style={{ background: "linear-gradient(to bottom, rgb(20 20 20 / 0.7) 0%, rgb(20 20 20 / 0) 100%)" }}
       />
 
-      {/* Brand pattern: 5% white, left half only, fading out toward the photo */}
+      {/* Brand pattern: faint white texture on the left, fading out toward the photo */}
       <div
         aria-hidden="true"
         className="absolute inset-y-0 left-0 -z-10 w-1/2 [mask-image:linear-gradient(90deg,#000_20%,transparent_100%)]"
       >
-        <BrandPattern tone="light" opacity={0.05} />
+        <BrandPattern tone="light" opacity={0.028} />
       </div>
 
       {/* Text */}
@@ -259,6 +285,7 @@ export function HeroSlider() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25, ease: EASE }}
             >
+              <p className="eyebrow mx-auto mb-4 justify-center text-white/75 sm:mb-5">{slide.eyebrow}</p>
               <h2 className="text-[clamp(32px,8.4vw,40px)] leading-[1.08] font-bold tracking-[-0.02em] text-white md:text-[length:clamp(40px,5.2vw,72px)] md:leading-[var(--text-h2--line-height)] md:tracking-[var(--text-h2--letter-spacing)]">
                 {revealHero || reduce ? <RevealWords text={slide.headline} /> : slide.headline}
               </h2>

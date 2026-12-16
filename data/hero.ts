@@ -1,11 +1,14 @@
 import type { StaticImageData } from "next/image";
+import exportImage from "@/public/images/hero/export-ship.webp";
+import exportMobileImage from "@/public/images/hero/export-ship-mobile.webp";
 import femoImage from "@/public/images/hero/femo.webp";
 import fesimgImage from "@/public/images/hero/fesimg.webp";
 import normeshImage from "@/public/images/hero/normesh.webp";
 import { getProductByKey, productHref, quoteHrefFor, type ProductKey } from "./products";
+import { quoteHref } from "./site";
 
 export type HeroSlide = {
-  key: ProductKey;
+  key: ProductKey | "company";
   /** Short label for the product tabs. */
   tab: string;
   eyebrow: string;
@@ -15,8 +18,12 @@ export type HeroSlide = {
   product: { name: string; audience: string; href: string };
   quoteHref: string;
   image: StaticImageData;
+  /** Still used below 768px, when the hero keeps a photo instead of video. */
+  mobileImage?: StaticImageData;
   /** object-position: biased right so the molten pour stays the focal point. */
   position: string;
+  /** Mobile crop for `mobileImage`. Falls back to `position`. */
+  mobilePosition?: string;
   /**
    * Optional muted looping background video (public path).
    * The still `image` is the poster and the reduced-motion fallback.
@@ -44,6 +51,21 @@ function slide(
 }
 
 export const heroSlides: HeroSlide[] = [
+  {
+    key: "company",
+    tab: "NORTECH",
+    eyebrow: "Ferro alloys exporter · Kanpur",
+    headline: "Exporting Ferro Alloys to the World.",
+    support:
+      "Made in Kanpur and supplied to steelmakers, foundries and engineering buyers in India and overseas.",
+    product: { name: "NORTECH", audience: "For steel and foundry buyers", href: "/products" },
+    quoteHref,
+    image: exportImage,
+    mobileImage: exportMobileImage,
+    position: "50% 58%",
+    mobilePosition: "55% 62%",
+    video: "/videos/hero-export.mp4",
+  },
   slide("femo", {
     tab: "Ferro Molybdenum",
     eyebrow: "Ferro molybdenum manufacturer · Kanpur",

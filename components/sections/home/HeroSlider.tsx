@@ -99,8 +99,10 @@ export function HeroSlider() {
   }, []);
 
   // Keep background videos in sync with the active slide and pause control (desktop only).
+  // mountedSlides is a dependency because a visited slide's <video> mounts one render later.
   useEffect(() => {
     if (!allowVideo) return;
+    const cleanups: Array<() => void> = [];
     slides.forEach((item, i) => {
       const video = videoRefs.current[item.key];
       if (!video) return;
@@ -112,12 +114,20 @@ export function HeroSlider() {
           video.play().catch(() => {});
         };
         if (video.readyState >= 2) tryPlay();
-        else video.addEventListener("loadeddata", tryPlay, { once: true });
+        else {
+          video.addEventListener("loadeddata", tryPlay);
+          video.addEventListener("canplay", tryPlay);
+          cleanups.push(() => {
+            video.removeEventListener("loadeddata", tryPlay);
+            video.removeEventListener("canplay", tryPlay);
+          });
+        }
       } else {
         video.pause();
       }
     });
-  }, [allowVideo, animated, userPaused, tabHidden, index, slides]);
+    return () => cleanups.forEach((fn) => fn());
+  }, [allowVideo, animated, userPaused, tabHidden, index, slides, mountedSlides]);
 
   return (
     <motion.section
@@ -216,9 +226,10 @@ export function HeroSlider() {
                     style={{ objectPosition: item.position }}
                     poster={item.image.src}
                     muted
+                    autoPlay={showVideo}
                     playsInline
                     loop
-                    preload="metadata"
+                    preload={active ? "auto" : "metadata"}
                     aria-hidden="true"
                   >
                     <source src={item.video} type="video/mp4" />

@@ -51,6 +51,17 @@ function slide(
 }
 
 export const heroSlides: HeroSlide[] = [
+  slide("femo", {
+    tab: "Ferro Molybdenum",
+    eyebrow: "Ferro molybdenum manufacturer · Kanpur",
+    headline: "Boost Your Steel’s Durability & Strength",
+    support:
+      "NORTECH is a ferro molybdenum manufacturer in Kanpur — top-grade FeMo for hardness, strength and reliability in extreme steel conditions.",
+    image: femoImage,
+    position: "72% 50%",
+    // Temporary AI hero loop; replace with real plant footage when the shoot lands.
+    video: "/videos/hero.mp4",
+  }),
   {
     key: "company",
     tab: "NORTECH",
@@ -63,20 +74,9 @@ export const heroSlides: HeroSlide[] = [
     image: exportImage,
     mobileImage: exportMobileImage,
     position: "50% 58%",
-    mobilePosition: "55% 62%",
+    mobilePosition: "50% 52%",
     video: "/videos/hero-export.mp4",
   },
-  slide("femo", {
-    tab: "Ferro Molybdenum",
-    eyebrow: "Ferro molybdenum manufacturer · Kanpur",
-    headline: "Boost Your Steel’s Durability & Strength",
-    support:
-      "NORTECH is a ferro molybdenum manufacturer in Kanpur — top-grade FeMo for hardness, strength and reliability in extreme steel conditions.",
-    image: femoImage,
-    position: "72% 50%",
-    // Temporary AI hero loop; replace with real plant footage when the shoot lands.
-    video: "/videos/hero.mp4",
-  }),
   slide("fesimg", {
     tab: "Ferro Silicon Magnesium",
     eyebrow: "Ferro Silicon Magnesium · For foundries",

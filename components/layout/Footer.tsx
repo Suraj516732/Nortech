@@ -17,7 +17,9 @@ function FooterHeading({ children }: { children: React.ReactNode }) {
   return <h2 className="text-[11px] font-sans font-semibold tracking-[0.14em] text-white/60 uppercase sm:text-label">{children}</h2>;
 }
 
-const linkClass = "text-[14px] text-white/85 transition-colors hover:text-white sm:text-[15px]";
+const linkClass =
+  "text-[14px] text-white/80 underline decoration-transparent underline-offset-[5px] transition-[color,text-decoration-color] duration-300 hover:text-white hover:decoration-white/55 focus-visible:text-white focus-visible:decoration-white/55 sm:text-[15px]";
+const contactLinkClass = `group flex items-center gap-2.5 ${linkClass}`;
 
 export function Footer() {
   return (
@@ -26,7 +28,7 @@ export function Footer() {
 
       <div className="container-x grid gap-10 pt-12 pb-9 md:gap-14 md:pt-16 md:pb-12 lg:grid-cols-[1fr_2fr] lg:gap-20 lg:pt-20">
         <div>
-          <Link href="/" aria-label="NORTECH Ferro Alloys, home" className="inline-block">
+          <Link href="/" aria-label="NORTECH Ferro Alloys, home" className="inline-block transition-opacity duration-300 hover:opacity-80 focus-visible:opacity-80">
             <span className="flex md:hidden">
               <Logo variant="primary" tone="onDarkAccent" height={52} />
             </span>
@@ -84,14 +86,14 @@ export function Footer() {
             <FooterHeading>Contact</FooterHeading>
             <ul className="mt-3.5 grid gap-2 sm:mt-5 sm:gap-3">
               <li>
-                <a href={site.contact.phoneHref} className={`flex items-center gap-2.5 ${linkClass}`}>
-                  <Icon name="phone" className="size-3.5 shrink-0 text-white/60 sm:size-4" />
+                <a href={site.contact.phoneHref} className={contactLinkClass}>
+                  <Icon name="phone" className="size-3.5 shrink-0 text-white/60 transition-colors duration-300 group-hover:text-white/85 sm:size-4" />
                   {site.contact.phone}
                 </a>
               </li>
               <li>
-                <a href={site.contact.emailHref} className={`flex items-center gap-2.5 ${linkClass}`}>
-                  <Icon name="mail" className="size-3.5 shrink-0 text-white/60 sm:size-4" />
+                <a href={site.contact.emailHref} className={contactLinkClass}>
+                  <Icon name="mail" className="size-3.5 shrink-0 text-white/60 transition-colors duration-300 group-hover:text-white/85 sm:size-4" />
                   {site.contact.email}
                 </a>
               </li>
@@ -100,9 +102,9 @@ export function Footer() {
                   href={site.contact.address.mapHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`flex items-start gap-2.5 ${linkClass}`}
+                  className={`${contactLinkClass} items-start`}
                 >
-                  <Icon name="pin" className="mt-0.5 size-3.5 shrink-0 text-white/60 sm:size-4" />
+                  <Icon name="pin" className="mt-0.5 size-3.5 shrink-0 text-white/60 transition-colors duration-300 group-hover:text-white/85 sm:size-4" />
                   <span>{site.contact.address.lines.join(", ")}</span>
                 </a>
               </li>
@@ -120,7 +122,10 @@ export function Footer() {
           <ul className="flex flex-wrap gap-x-4 gap-y-1.5 sm:gap-x-6 sm:gap-y-2">
             {footerLinks.legal.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="hover:text-white">
+                <Link
+                  href={link.href}
+                  className="underline decoration-transparent underline-offset-4 transition-[color,text-decoration-color] duration-300 hover:text-white hover:decoration-white/55 focus-visible:text-white focus-visible:decoration-white/55"
+                >
                   {link.label}
                 </Link>
               </li>

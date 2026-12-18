@@ -11,8 +11,9 @@ import { BlogCard } from "@/components/sections/BlogCard";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { formatDate, getPost, getPosts, type BlogBlock } from "@/lib/blog";
 import { productHref, products } from "@/data/products";
-import { quoteHref, site } from "@/data/site";
+import { quoteHref } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
+import { blogPostingSchema } from "@/lib/schema";
 
 export async function generateStaticParams() {
   const posts = await getPosts();
@@ -136,17 +137,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <CtaBand withForm={false} />
 
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: post.title,
-          description: post.excerpt,
-          datePublished: post.date,
-          image: new URL(post.image, site.url).toString(),
-          mainEntityOfPage: new URL(`/blog/${post.slug}`, site.url).toString(),
-          author: { "@type": "Organization", name: site.legalName },
-          publisher: { "@id": `${site.url}/#organization` },
-        }}
+        data={blogPostingSchema({
+          title: post.title,
+          excerpt: post.excerpt,
+          date: post.date,
+          image: post.image,
+          slug: post.slug,
+        })}
       />
     </PageTransition>
   );

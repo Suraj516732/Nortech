@@ -29,17 +29,29 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return {};
-  const symbol =
-    product.symbol && product.symbol !== "NORMESH" ? ` (${product.symbol})` : "";
+  const titleByKey: Record<string, string> = {
+    femo: "Ferro molybdenum (FeMo) manufacturer in Kanpur",
+    fesimg: "Ferro silicon magnesium manufacturer in India",
+    normesh: "NORMESH inoculants for foundries",
+  };
+  const descriptionByKey: Record<string, string> = {
+    femo: `${product.summary} Grades, packing and datasheet from NORTECH Ferro Alloys, Kanpur. MOQ ${site.moq.label}; typical lead time ${site.leadTime}.`,
+    fesimg: `Ferro silicon magnesium (FeSiMg) manufacturer in India — Nomag grades for ductile iron foundries. Packing, lead time and quote from NORTECH, Kanpur.`,
+    normesh: `NORMESH inoculants refine graphite and reduce white tendencies in cast iron. Grades, packing and datasheet from NORTECH Ferro Alloys, Kanpur.`,
+  };
   return pageMetadata({
-    title: `${product.name}${symbol} manufacturer in Kanpur`,
-    description: `${product.summary} Grades, packing and datasheet from NORTECH Ferro Alloys, Kanpur, India. MOQ ${site.moq.label}; typical lead time ${site.leadTime}.`,
+    title: titleByKey[product.key] ?? `${product.name} manufacturer`,
+    description: descriptionByKey[product.key] ?? product.summary,
     path: productHref(product),
     ownImage: true,
     keywords: [
-      `${product.name} manufacturer`,
+      product.key === "fesimg"
+        ? "ferro silicon magnesium manufacturer in India"
+        : product.key === "normesh"
+          ? "NORMESH inoculants"
+          : "ferro molybdenum manufacturer Kanpur",
       `${product.name} supplier India`,
-      `${product.shortName} Kanpur`,
+      product.shortName,
       "NORTECH Ferro Alloys",
     ],
   });

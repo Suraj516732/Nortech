@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
 import { useLenis } from "lenis/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -119,42 +118,40 @@ function FaqRow({ item, number, index, open, baseId, onToggle }: RowProps) {
             />
           </button>
         </h3>
-        <AnimatePresence initial={false}>
-          {open ? (
-            <motion.div
-              key="answer"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              onAnimationComplete={() => ScrollTrigger.refresh()}
-              className="overflow-hidden"
+        {/* Answer always stays in the HTML for AEO/crawlers; CSS grid collapses it when closed. */}
+        <div
+          className={`grid transition-[grid-template-rows] duration-300 ease-precise motion-reduce:transition-none ${
+            open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+          }`}
+          onTransitionEnd={() => ScrollTrigger.refresh()}
+        >
+          <div className="overflow-hidden">
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              aria-hidden={!open}
+              className="pr-4 pb-4 pl-11 sm:pr-5 sm:pb-7 sm:pl-[4.5rem]"
             >
-              <div
-                id={panelId}
-                role="region"
-                aria-labelledby={buttonId}
-                className="pr-4 pb-4 pl-11 sm:pr-5 sm:pb-7 sm:pl-[4.5rem]"
-              >
-                <p className="max-w-[62ch] text-[14px] leading-[1.6] text-charcoal/75 sm:text-[16px] sm:leading-[1.7] md:text-[17px]">{item.answer}</p>
-                {item.link ? (
-                  <Link
-                    href={item.link.href}
-                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="group/link mt-4 inline-flex items-center gap-2 font-semibold text-scarlet underline-offset-4 decoration-2 hover:underline"
-                  >
-                    {item.link.label}
-                    <Icon
-                      name="arrow-right"
-                      className="size-4 transition-transform duration-200 group-hover/link:translate-x-1"
-                      strokeWidth={1.8}
-                    />
-                  </Link>
-                ) : null}
-              </div>
-            </motion.div>
-          ) : null}
-        </AnimatePresence>
+              <p className="max-w-[62ch] text-[14px] leading-[1.6] text-charcoal/75 sm:text-[16px] sm:leading-[1.7] md:text-[17px]">{item.answer}</p>
+              {item.link ? (
+                <Link
+                  href={item.link.href}
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  tabIndex={open ? undefined : -1}
+                  className="group/link mt-4 inline-flex items-center gap-2 font-semibold text-scarlet underline-offset-4 decoration-2 hover:underline"
+                >
+                  {item.link.label}
+                  <Icon
+                    name="arrow-right"
+                    className="size-4 transition-transform duration-200 group-hover/link:translate-x-1"
+                    strokeWidth={1.8}
+                  />
+                </Link>
+              ) : null}
+            </div>
+          </div>
+        </div>
       </div>
     </li>
   );

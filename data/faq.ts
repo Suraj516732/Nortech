@@ -19,7 +19,8 @@ export type FaqItem = Faq & {
 
 /**
  * Home page FAQ.
- * First five items match the core NORTECH FAQ set (products, plant, lead time, MOQ, packing).
+ * Answers lead with a direct 1–2 sentence reply (AEO), then optional detail.
+ * Keep FAQPage schema text identical to the visible copy.
  */
 export const faqs: FaqItem[] = [
   {
@@ -27,7 +28,7 @@ export const faqs: FaqItem[] = [
     category: "products",
     question: "What products do you offer for the Steel & Alloys industry?",
     answer:
-      "We offer Ferro Molybdenum, Ferro Silicon Magnesium and NORMESH inoculants for steelmakers and foundries.",
+      "Ferro Molybdenum, Ferro Silicon Magnesium and NORMESH inoculants. FeMo serves steelmakers; FeSiMg and NORMESH serve foundries.",
     link: { label: "View products", href: "/products" },
   },
   {
@@ -35,7 +36,7 @@ export const faqs: FaqItem[] = [
     category: "shipping",
     question: "Where is the production unit situated?",
     answer:
-      "The production unit is located in Kanpur, Uttar Pradesh — C-38, Site 1, Panki Industrial Area, Kanpur – 208022.",
+      "In Kanpur, Uttar Pradesh — C-38, Site 1, Panki Industrial Area, Kanpur – 208022. That is NORTECH’s head office and manufacturing address.",
     link: { label: "Contact us", href: "/contact" },
   },
   {
@@ -43,14 +44,14 @@ export const faqs: FaqItem[] = [
     category: "ordering",
     question: "What is the lead time for delivery?",
     answer:
-      "Our team works to deliver every order on time. Delivery is usually 7–10 working days, depending on the location and order quantity.",
+      "Usually 7–10 working days. Exact timing depends on destination, grade and order quantity — confirm on your quote.",
     link: { label: "Request a quote", href: quoteHref },
   },
   {
     id: "moq",
     category: "ordering",
     question: "What is the minimum order quantity?",
-    answer: "Minimum order quantity is 100 kg.",
+    answer: "100 kg. Larger lots and export packing are available on request.",
     link: { label: "Request a quote", href: quoteHref },
   },
   {
@@ -58,7 +59,7 @@ export const faqs: FaqItem[] = [
     category: "shipping",
     question: "What are the packing standards that NORTECH uses?",
     answer:
-      "NORTECH offers three packing options — 50 kg gunny bags, 100 kg steel drums and 1 MT jumbo bags. Foundry products are also available in 25 kg bags.",
+      "50 kg gunny bags, 100 kg steel drums and 1 MT jumbo bags. Foundry products are also available in 25 kg bags.",
     link: { label: "See products and packing", href: "/products" },
   },
   {
@@ -66,7 +67,7 @@ export const faqs: FaqItem[] = [
     category: "products",
     question: "Are you a manufacturer or a trader?",
     answer:
-      "NORTECH is a ferro molybdenum manufacturer in Kanpur. We also manufacture ferro silicon magnesium and NORMESH inoculants — we make the material in our plant, we do not only trade it.",
+      "A manufacturer. NORTECH makes ferro molybdenum, ferro silicon magnesium and NORMESH inoculants in Kanpur — we do not only trade material.",
     link: { label: "Why buyers choose us", href: "/why-us" },
   },
   {
@@ -74,7 +75,7 @@ export const faqs: FaqItem[] = [
     category: "quality",
     question: "How do you check quality before dispatch?",
     answer:
-      "Chemistry, size and packing are verified against your order before a consignment leaves the plant. Packs are labelled with batch, lot, packing date and net weight.",
+      "Chemistry, size and packing are checked against your order before dispatch. Packs are labelled with batch, lot, packing date and net weight.",
     link: { label: "See our quality process", href: "/quality" },
   },
   {
@@ -82,7 +83,7 @@ export const faqs: FaqItem[] = [
     category: "products",
     question: "Who manufactures ferro molybdenum in Kanpur, India?",
     answer:
-      "NORTECH Ferro Alloys Pvt. Ltd. manufactures ferro molybdenum in Kanpur (Panki Industrial Area) since 1990, and also produces ferro silicon magnesium and NORMESH inoculants.",
+      "NORTECH Ferro Alloys Pvt. Ltd., at Panki Industrial Area, Kanpur, since 1990. We also produce FeSiMg and NORMESH inoculants.",
     link: { label: "Ferro molybdenum product page", href: "/products/ferro-molybdenum" },
   },
   {
@@ -90,7 +91,7 @@ export const faqs: FaqItem[] = [
     category: "shipping",
     question: "Do you export ferro alloys outside India?",
     answer:
-      "Yes. NORTECH supplies ferro alloys to buyers in India and worldwide. Share the destination port and grade in your enquiry so we can quote packing and lead time.",
+      "Yes — to buyers in India and worldwide. Share destination port and grade in your enquiry for packing and lead time.",
     link: { label: "Request a quote", href: quoteHref },
   },
   {
@@ -98,7 +99,7 @@ export const faqs: FaqItem[] = [
     category: "quality",
     question: "Which ISO certifications does NORTECH hold?",
     answer:
-      "NORTECH operates under ISO 9001:2015 (quality), ISO 14001:2015 (environment) and ISO 45001:2018 (occupational health and safety). Certificate copies are available on request.",
+      "ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018. Certificate copies are available on request with your enquiry.",
     link: { label: "Quality and certifications", href: "/quality" },
   },
 ];

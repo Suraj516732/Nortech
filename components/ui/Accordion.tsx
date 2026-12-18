@@ -94,14 +94,23 @@ function AccordionRow({
           />
         </button>
       </Heading>
-      <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!open}>
-        <p
-          className={`animate-fade-in max-w-[68ch] pb-7 pr-16 max-md:pb-5 max-md:pr-8 max-md:text-[15px] max-md:leading-[1.55] ${
-            tone === "light" ? "text-charcoal/75 max-md:text-charcoal/85" : "text-white/75"
-          }`}
-        >
-          {item.answer}
-        </p>
+      {/* Keep answers in the HTML for AEO; collapse with CSS instead of removing from the DOM. */}
+      <div
+        className={`grid transition-[grid-template-rows] duration-300 ease-precise motion-reduce:transition-none ${
+          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div id={panelId} role="region" aria-labelledby={buttonId} aria-hidden={!open}>
+            <p
+              className={`max-w-[68ch] pb-7 pr-16 max-md:pb-5 max-md:pr-8 max-md:text-[15px] max-md:leading-[1.55] ${
+                tone === "light" ? "text-charcoal/75 max-md:text-charcoal/85" : "text-white/75"
+              }`}
+            >
+              {item.answer}
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );

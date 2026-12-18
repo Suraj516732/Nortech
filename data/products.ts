@@ -210,31 +210,29 @@ export const products: Product[] = [
       {
         question: "How do you ensure the quality of ferro silicon magnesium?",
         answer:
-          "Every batch undergoes chemical composition testing, process monitoring and compliance checks against the ordered grade. Raw-material selection and continuous quality assurance keep the product reliable for demanding foundry applications.",
+          "Each batch is checked for chemistry against the ordered grade before release. Process monitoring and raw-material control keep Nomag grades consistent for foundry use.",
       },
       {
         question: "What industries typically use your ferro silicon magnesium?",
         answer:
-          "Casting units across automotive, construction, heavy machinery and industrial sectors that produce ductile cast iron.",
+          "Ductile iron foundries — especially automotive, construction, heavy machinery and industrial casting units.",
       },
       {
         question: "Do you supply ferro silicon magnesium internationally?",
         answer:
-          "Yes. We supply consistent, high-quality FeSiMg with logistics support for export orders. Tell us the destination port in your enquiry.",
+          "Yes. Share the destination port in your enquiry and we will quote packing and logistics for export.",
       },
       {
         question: "How quickly can you deliver to meet our production timelines?",
-        answer:
-          "We plan production for on-time delivery without compromising quality. Please allow a lead time of 7–10 days to keep operations smooth.",
+        answer: "Allow 7–10 days lead time. We plan production to hit that window without skipping grade checks.",
       },
       {
         question: "What packaging options do you offer?",
-        answer: "25 kg bags, 50 kg bags or 1 MT jumbo bags. Custom sizes and grades are available upon request.",
+        answer: "25 kg bags, 50 kg bags or 1 MT jumbo bags. Custom sizes and grades are available on request.",
       },
       {
         question: "Can grades be customised?",
-        answer:
-          "Yes. Nomag grades can be supplied with tailored Ca and TRE levels for the magnesium recovery your process needs.",
+        answer: "Yes. Nomag grades can be tailored for Ca and TRE levels to match the magnesium recovery you need.",
       },
     ],
     image: {
@@ -295,31 +293,29 @@ export const products: Product[] = [
       {
         question: "How do inoculants improve cast iron?",
         answer:
-          "Inoculants refine the structure of cast iron by improving graphite distribution, reducing embrittlement, and enhancing strength, toughness and machinability.",
+          "They refine graphite distribution and reduce embrittlement. That improves strength, toughness and machinability in the casting.",
       },
       {
         question: "Why choose NORMESH inoculants for your foundry?",
         answer:
-          "NORMESH is formulated specifically for grey cast iron to reduce white-iron tendencies, refine the structure and improve overall quality and consistency. Customisable grades are available to match your casting process.",
+          "NORMESH is made for grey cast iron — less white-iron tendency, finer structure, more consistent quality. Grades can be matched to your process.",
       },
       {
         question: "Can NORMESH be customised to my production requirements?",
-        answer:
-          "Yes. Different NORMESH grades can be supplied with tailored chemical compositions and specifications so you can match process requirements and product targets.",
+        answer: "Yes. Chemistry and grade can be tailored so the melt treatment fits your targets.",
       },
       {
         question: "How do inoculants help reduce defects in castings?",
         answer:
-          "By promoting effective graphitisation and refining the microstructure, they minimise brittle white iron and improve uniform graphite distribution. That reduces defects, improves mechanical properties and enhances machinability.",
+          "Better graphitisation and a finer microstructure cut brittle white iron and uneven graphite — fewer defects, better machinability.",
       },
       {
         question: "What grades of NORMESH are available?",
-        answer:
-          "NORMESH-S, NORMESH-C, NORMESH-B and NORMESH-Sr — each with defined Si, Ba, Sr, Zr, Re, Ca, Al and Fe balance so foundries can select the grade for their cast iron chemistry and process.",
+        answer: "NORMESH-S, NORMESH-C, NORMESH-B and NORMESH-Sr — each with defined Si and companion elements for different cast iron processes.",
       },
       {
         question: "What packaging options are available?",
-        answer: "25 kg bags, 50 kg bags or 1 MT jumbo bags. Custom sizes and special grades are available upon request.",
+        answer: "25 kg bags, 50 kg bags or 1 MT jumbo bags. Custom sizes and special grades on request.",
       },
     ],
     image: {

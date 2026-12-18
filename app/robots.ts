@@ -3,22 +3,31 @@ import { site } from "@/data/site";
 
 /**
  * Crawl rules for search + generative engines.
- * AI bots are allowed so GEO sources can cite NORTECH accurately from public pages and llms.txt.
+ * Sitemap always points at https://nofal.in even when this file is served from a preview host.
  */
 export default function robots(): MetadataRoute.Robots {
   const disallowApi = ["/api/"];
+  const aiAgents = [
+    "Googlebot",
+    "GPTBot",
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "Google-Extended",
+    "PerplexityBot",
+    "ClaudeBot",
+    "Anthropic-AI",
+  ];
 
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow: disallowApi },
-      { userAgent: "GPTBot", allow: "/", disallow: disallowApi },
-      { userAgent: "ChatGPT-User", allow: "/", disallow: disallowApi },
-      { userAgent: "Google-Extended", allow: "/", disallow: disallowApi },
-      { userAgent: "PerplexityBot", allow: "/", disallow: disallowApi },
-      { userAgent: "ClaudeBot", allow: "/", disallow: disallowApi },
-      { userAgent: "Anthropic-AI", allow: "/", disallow: disallowApi },
+      ...aiAgents.map((userAgent) => ({
+        userAgent,
+        allow: "/",
+        disallow: disallowApi,
+      })),
     ],
-    sitemap: new URL("/sitemap.xml", site.url).toString(),
+    sitemap: `${site.url}/sitemap.xml`,
     host: site.url,
   };
 }

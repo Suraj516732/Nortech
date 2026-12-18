@@ -5,8 +5,9 @@ import { site } from "@/data/site";
 const orgId = `${site.url}/#organization`;
 const websiteId = `${site.url}/#website`;
 
-/** Absolute URL helper for schema payloads. */
+/** Absolute URL helper for schema payloads (passes through already-absolute URLs). */
 export function absoluteUrl(path: string) {
+  if (/^https?:\/\//i.test(path)) return path;
   return new URL(path, site.url).toString();
 }
 
@@ -33,7 +34,8 @@ export function organizationSchema() {
     parentOrganization: { "@type": "Organization", name: site.parentGroup },
     email: site.contact.email,
     telephone: site.contact.phone.replace(/\s/g, ""),
-    sameAs: Object.values(site.social),
+    // Only confirmed profiles — placeholders must not enter Rich Results.
+    sameAs: [site.social.linkedin],
     knowsAbout: [
       "Ferro molybdenum",
       "Ferro silicon magnesium",
@@ -151,6 +153,31 @@ export function productSchema(product: Product) {
       seller: { "@id": orgId },
       itemCondition: "https://schema.org/NewCondition",
     },
+  };
+}
+
+/** Blog post schema — BlogPosting is preferred for article rich results. */
+export function blogPostingSchema(post: {
+  title: string;
+  excerpt: string;
+  date: string;
+  image: string;
+  slug: string;
+}) {
+  const url = absoluteUrl(`/blog/${post.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    dateModified: post.date,
+    image: absoluteUrl(post.image),
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    url,
+    author: { "@type": "Organization", name: site.legalName, "@id": orgId },
+    publisher: { "@id": orgId },
+    inLanguage: "en-IN",
   };
 }
 

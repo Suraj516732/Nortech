@@ -25,6 +25,9 @@ const manrope = Manrope({
 
 const defaultTitle = "Ferro Molybdenum Manufacturer | NORTECH Ferro Alloys, Kanpur";
 
+/** Vercel preview / branch deploys must not index; production on nofal.in may index. */
+const isVercelPreview = process.env.VERCEL_ENV === "preview";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: defaultTitle, template: "%s | NORTECH Ferro Alloys" },
@@ -41,11 +44,13 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: defaultTitle, description: site.description },
   formatDetection: { telephone: false },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
-  },
+  robots: isVercelPreview
+    ? { index: false, follow: false }
+    : {
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+      },
   keywords: [
     "ferro molybdenum manufacturer",
     "ferro molybdenum supplier India",

@@ -26,8 +26,12 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // LATER: 301 redirects from old WordPress URLs (nofal.in) go here, e.g.
-  // async redirects() { return [{ source: "/old-path/", destination: "/", permanent: true }]; },
+  // 301 redirects from old WordPress URLs — awaiting Suraj’s old URL list.
+  // async redirects() {
+  //   return [
+  //     { source: "/old-path/", destination: "/new-path", permanent: true },
+  //   ];
+  // },
 };
 
 export default nextConfig;

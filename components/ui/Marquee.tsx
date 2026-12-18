@@ -31,6 +31,8 @@ export function Marquee({
   const rootRef = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  /** Pause CSS animation until the strip is near the viewport — helps mobile INP/LCP. */
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
@@ -44,12 +46,28 @@ export function Marquee({
     return () => mq.removeEventListener("change", sync);
   }, []);
 
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "120px 0px", threshold: 0.01 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const playState = !inView || paused ? ("paused" as const) : ("running" as const);
+
   const style = {
     ...(duration ? { ["--marquee-duration" as string]: `${duration}s` } : null),
     ...(mobileDuration ? { ["--marquee-duration-sm" as string]: `${mobileDuration}s` } : null),
-    // Explicit running state so sticky mobile :hover/:focus cannot keep it paused after resume.
-    ...(isMobile ? { animationPlayState: paused ? ("paused" as const) : ("running" as const) } : null),
-    ...(!isMobile && paused ? { animationPlayState: "paused" as const } : null),
+    animationPlayState: playState,
   } as React.CSSProperties;
 
   const toggle = () => {

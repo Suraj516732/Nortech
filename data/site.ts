@@ -10,10 +10,16 @@ export const capacity = {
   annual: { display: "2,500–3,500", unit: "MT", label: "Per annum" },
 } as const;
 
+/**
+ * Public canonical origin for SEO / AEO / GEO (sitemap, schema, OG, llms.txt).
+ * Always nofal.in — even when the deploy host is *.vercel.app (previews are noindexed).
+ */
+export const CANONICAL_ORIGIN = "https://nofal.in" as const;
+
 export const site = {
   name: "NORTECH",
   legalName: "NORTECH Ferro Alloys Pvt. Ltd.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nofal.in",
+  url: CANONICAL_ORIGIN,
   tagline: "We Manufacture, Not Just Supply.",
   description:
     "NORTECH is a ferro molybdenum manufacturer in Kanpur, India — also producing ferro silicon magnesium and NORMESH inoculants for steelmakers and foundries. Since 1990.",

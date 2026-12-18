@@ -58,28 +58,65 @@ export default function QualityPage() {
             title="What we check, every time."
             titleClassName="text-[26px] leading-tight sm:text-h2"
           />
-          <ol className="mt-8 grid gap-3 sm:mt-12 sm:gap-5 lg:mt-14 lg:grid-cols-3 lg:gap-6">
+          {/* Mobile: quiet stacked cards */}
+          <ol className="mt-8 grid gap-3 sm:hidden">
             {qualityChecks.map((check, i) => (
               <Reveal as="li" key={check.title} index={i}>
-                <article className="flex h-full flex-col rounded-[14px] border border-charcoal/[0.06] bg-white p-5 shadow-[0_12px_32px_-28px_rgb(20_20_20/0.35)] sm:rounded-card sm:p-7 lg:p-8">
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="grid size-11 place-items-center rounded-[10px] bg-scarlet text-white sm:size-14 sm:rounded-tile">
-                      <Icon name={check.icon} className="size-5 sm:size-7" strokeWidth={1.4} />
+                <article className="rounded-[14px] border border-charcoal/[0.08] bg-white px-4 py-5">
+                  <div className="flex items-center gap-3">
+                    <span className="grid size-10 place-items-center rounded-[10px] bg-scarlet text-white">
+                      <Icon name={check.icon} className="size-5" strokeWidth={1.5} />
                     </span>
-                    <span className="font-display text-[36px] leading-none font-bold text-charcoal/[0.1] sm:text-[48px]">
+                    <p className="font-display text-[12px] font-bold tracking-[0.14em] text-scarlet uppercase">
                       {String(i + 1).padStart(2, "0")}
-                    </span>
+                    </p>
                   </div>
-                  <h3 className="mt-5 font-display text-[18px] leading-snug font-bold tracking-[-0.02em] sm:mt-7 sm:text-h4">
+                  <span aria-hidden="true" className="mt-4 block h-0.5 w-9 bg-scarlet" />
+                  <h3 className="mt-4 font-display text-[18px] leading-snug font-bold tracking-[-0.02em] text-charcoal">
                     {check.title}
                   </h3>
-                  <p className="mt-2.5 max-w-[36ch] text-[13px] leading-[1.5] text-charcoal/70 sm:mt-3 sm:text-[15px] sm:text-charcoal/75">
-                    {check.text}
-                  </p>
+                  <p className="mt-2 text-[13px] leading-[1.55] text-charcoal/70">{check.text}</p>
                 </article>
               </Reveal>
             ))}
           </ol>
+
+          {/* Desktop: editorial columns — same language as Why us / home reasons */}
+          <div className="mt-14 hidden sm:block">
+            <div
+              aria-hidden="true"
+              className="h-px w-full bg-[linear-gradient(90deg,transparent_0%,rgb(162_26_26/0.35)_12%,rgb(162_26_26/0.35)_88%,transparent_100%)]"
+            />
+            <ol className="relative grid sm:grid-cols-2 lg:grid-cols-3">
+              {qualityChecks.map((check, i) => (
+                <Reveal as="li" key={check.title} index={i} className="group relative px-0 py-10 sm:px-8 lg:px-10 lg:py-12 lg:first:pl-0 lg:last:pr-0">
+                  {i < qualityChecks.length - 1 ? (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-10 right-0 bottom-10 hidden w-px bg-[linear-gradient(180deg,transparent_0%,rgb(162_26_26/0.35)_22%,rgb(162_26_26/0.35)_78%,transparent_100%)] lg:block"
+                    />
+                  ) : null}
+                  <div className="flex items-center gap-3.5">
+                    <span className="grid size-11 place-items-center rounded-[12px] border border-charcoal/15 bg-white text-charcoal transition-[background-color,border-color,color] duration-300 ease-precise group-hover:border-scarlet group-hover:bg-scarlet group-hover:text-white lg:size-12">
+                      <Icon name={check.icon} className="size-5 lg:size-6" strokeWidth={1.5} />
+                    </span>
+                    <p className="font-display text-[12px] font-bold tracking-[0.14em] text-scarlet uppercase">
+                      {String(i + 1).padStart(2, "0")}
+                    </p>
+                  </div>
+                  <span aria-hidden="true" className="mt-5 block h-0.5 w-11 origin-left bg-scarlet transition-transform duration-300 ease-precise group-hover:scale-x-125" />
+                  <h3 className="mt-5 max-w-[18ch] font-display text-[22px] leading-tight font-bold tracking-[-0.02em] text-charcoal transition-colors duration-300 group-hover:text-scarlet lg:text-[24px]">
+                    {check.title}
+                  </h3>
+                  <p className="mt-3 max-w-[34ch] text-[15px] leading-[1.6] text-charcoal/70">{check.text}</p>
+                </Reveal>
+              ))}
+            </ol>
+            <div
+              aria-hidden="true"
+              className="h-px w-full bg-[linear-gradient(90deg,transparent_0%,rgb(162_26_26/0.35)_12%,rgb(162_26_26/0.35)_88%,transparent_100%)]"
+            />
+          </div>
         </div>
       </section>
 

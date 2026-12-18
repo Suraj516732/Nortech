@@ -5,14 +5,16 @@ import { Reveal } from "@/components/ui/Reveal";
 import { ProductCard } from "@/components/sections/ProductCard";
 import { PackingSection } from "@/components/sections/PackingSection";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { products } from "@/data/products";
 import { quoteHref } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
+import { productCollectionSchema } from "@/lib/schema";
 
 export const metadata = pageMetadata({
-  title: "Products: ferro molybdenum, FeSiMg and NORMESH inoculants",
+  title: "Ferro molybdenum, FeSiMg & NORMESH inoculants",
   description:
-    "Ferro molybdenum for steelmakers. Ferro silicon magnesium and NORMESH inoculants for foundries. Grades, packing and datasheets from NORTECH, Kanpur.",
+    "Buy ferro molybdenum for steelmakers, plus ferro silicon magnesium and NORMESH inoculants for foundries. Grades, packing and datasheets from NORTECH, Kanpur.",
   path: "/products",
 });
 
@@ -82,6 +84,7 @@ export default function ProductsPage() {
 
       <PackingSection />
       <CtaBand />
+      <JsonLd data={productCollectionSchema()} />
     </PageTransition>
   );
 }

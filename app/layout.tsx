@@ -5,7 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { QuickActions } from "@/components/layout/QuickActions";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { certifications } from "@/data/certifications";
+import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -41,55 +41,26 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: defaultTitle, description: site.description },
   formatDetection: { telephone: false },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  keywords: [
+    "ferro molybdenum manufacturer",
+    "ferro molybdenum supplier India",
+    "FeMo manufacturer Kanpur",
+    "ferro silicon magnesium",
+    "NORMESH inoculants",
+    "ferro alloys manufacturer",
+    "NORTECH Ferro Alloys",
+  ],
 };
 
 export const viewport: Viewport = {
   themeColor: "#141414",
   width: "device-width",
   initialScale: 1,
-};
-
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": `${site.url}/#organization`,
-  name: site.legalName,
-  alternateName: site.name,
-  url: site.url,
-  logo: `${site.url}/brand/logo-primary.svg`,
-  description: site.description,
-  slogan: site.tagline,
-  foundingDate: String(site.foundedYear),
-  parentOrganization: { "@type": "Organization", name: site.parentGroup },
-  email: site.contact.email,
-  telephone: site.contact.phone.replace(/\s/g, ""),
-  sameAs: [site.social.linkedin],
-  hasCredential: certifications.map((cert) => ({
-    "@type": "EducationalOccupationalCredential",
-    name: `${cert.standard}:${cert.year}`,
-    credentialCategory: cert.scope,
-  })),
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: site.contact.address.street,
-    addressLocality: site.contact.address.locality,
-    addressRegion: site.contact.address.region,
-    postalCode: site.contact.address.postalCode,
-    addressCountry: site.contact.address.country,
-  },
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "sales",
-    telephone: site.contact.phone.replace(/\s/g, ""),
-    email: site.contact.email,
-    availableLanguage: ["English", "Hindi"],
-    hoursAvailable: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      opens: "10:00",
-      closes: "19:00",
-    },
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -99,7 +70,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
-        <JsonLd data={organizationJsonLd} />
+        <JsonLd data={organizationSchema()} />
+        <JsonLd data={websiteSchema()} />
       </head>
       <body>
         {/* Cold-load cover: DOM node (not an <html> attr) so hydration cannot strip it and leave a stuck black screen. */}

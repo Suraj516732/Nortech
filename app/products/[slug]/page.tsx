@@ -19,6 +19,7 @@ import { datasheetHref, getProduct, productHref, products, quoteHrefFor } from "
 import { capitaliseAudience, featureIcon } from "@/lib/product-ui";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
+import { productSchema } from "@/lib/schema";
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -28,11 +29,19 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return {};
+  const symbol =
+    product.symbol && product.symbol !== "NORMESH" ? ` (${product.symbol})` : "";
   return pageMetadata({
-    title: `${product.name}${product.symbol && product.symbol !== "NORMESH" ? ` (${product.symbol})` : ""} manufacturer`,
-    description: `${product.summary} Grades, packing and datasheet from NORTECH Ferro Alloys, Kanpur, India.`,
+    title: `${product.name}${symbol} manufacturer in Kanpur`,
+    description: `${product.summary} Grades, packing and datasheet from NORTECH Ferro Alloys, Kanpur, India. MOQ ${site.moq.label}; typical lead time ${site.leadTime}.`,
     path: productHref(product),
     ownImage: true,
+    keywords: [
+      `${product.name} manufacturer`,
+      `${product.name} supplier India`,
+      `${product.shortName} Kanpur`,
+      "NORTECH Ferro Alloys",
+    ],
   });
 }
 
@@ -312,28 +321,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         <CtaBand lead={`Tell us the ${product.symbol ?? product.name} grade, size and quantity you need. We manufacture to your order.`} />
       </div>
 
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Product",
-          name: product.name,
-          description: product.summary,
-          category: "Ferro alloys",
-          image: new URL(product.image.bag, site.url).toString(),
-          url: new URL(productHref(product), site.url).toString(),
-          brand: { "@type": "Brand", name: product.key === "normesh" ? "NORMESH" : "NORTECH" },
-          manufacturer: { "@id": `${site.url}/#organization` },
-          ...(product.specs
-            ? {
-                additionalProperty: product.specs.rows.map((row) => ({
-                  "@type": "PropertyValue",
-                  name: row.grade,
-                  value: row.values.map((value, i) => `${product.specs!.columns[i]} ${value}`).join(", "),
-                })),
-              }
-            : {}),
-        }}
-      />
+      <JsonLd data={productSchema(product)} />
     </PageTransition>
   );
 }

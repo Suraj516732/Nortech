@@ -13,9 +13,10 @@ import { quoteHref, site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Why NORTECH",
+  title: "Why buy from a ferro molybdenum manufacturer",
+  keywords: ["ferro molybdenum manufacturer vs trader", "buy FeMo from manufacturer India"],
   description:
-    "Why steelmakers and foundries buy from NORTECH: we manufacture in Kanpur, check every order, and keep you in direct contact with the plant team.",
+    "Why steelmakers and foundries buy from NORTECH: we manufacture in Kanpur, check every order against grade and size, and keep you in direct contact with the plant team.",
   path: "/why-us",
 });
 

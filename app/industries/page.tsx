@@ -11,8 +11,10 @@ import { quoteHref } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Industries we serve",
-  description: "Ferro alloys for steel, iron, foundries, automotive and engineering. Which NORTECH product fits each industry.",
+  title: "Ferro alloys for steel, foundry & engineering",
+  keywords: ["ferro molybdenum for steel", "FeSiMg for foundries", "NORMESH inoculants industries"],
+  description:
+    "NORTECH ferro alloys for steel plants, iron and foundries, automotive and heavy engineering — which product fits each industry, from FeMo to NORMESH.",
   path: "/industries",
 });
 

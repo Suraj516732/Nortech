@@ -14,7 +14,8 @@ import { leadership, quoteHref, site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "About us",
+  title: "About NORTECH — ferro molybdenum manufacturer since 1990",
+  keywords: ["NORTECH Ferro Alloys", "ferro molybdenum manufacturer Kanpur", "S.P. Group"],
   description:
     "Founded in 1990 under the S.P. Group in Kanpur, NORTECH is a ferro molybdenum manufacturer — also producing FeSiMg and NORMESH inoculants for steel, iron, automotive and engineering industries worldwide.",
   path: "/about",

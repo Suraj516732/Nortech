@@ -77,4 +77,28 @@ export const faqs: FaqItem[] = [
       "Chemistry, size and packing are verified against your order before a consignment leaves the plant. Packs are labelled with batch, lot, packing date and net weight.",
     link: { label: "See our quality process", href: "/quality" },
   },
+  {
+    id: "femo-manufacturer-india",
+    category: "products",
+    question: "Who manufactures ferro molybdenum in Kanpur, India?",
+    answer:
+      "NORTECH Ferro Alloys Pvt. Ltd. manufactures ferro molybdenum in Kanpur (Panki Industrial Area) since 1990, and also produces ferro silicon magnesium and NORMESH inoculants.",
+    link: { label: "Ferro molybdenum product page", href: "/products/ferro-molybdenum" },
+  },
+  {
+    id: "export",
+    category: "shipping",
+    question: "Do you export ferro alloys outside India?",
+    answer:
+      "Yes. NORTECH supplies ferro alloys to buyers in India and worldwide. Share the destination port and grade in your enquiry so we can quote packing and lead time.",
+    link: { label: "Request a quote", href: quoteHref },
+  },
+  {
+    id: "iso",
+    category: "quality",
+    question: "Which ISO certifications does NORTECH hold?",
+    answer:
+      "NORTECH operates under ISO 9001:2015 (quality), ISO 14001:2015 (environment) and ISO 45001:2018 (occupational health and safety). Certificate copies are available on request.",
+    link: { label: "Quality and certifications", href: "/quality" },
+  },
 ];

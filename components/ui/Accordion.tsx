@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { useLenis } from "lenis/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Icon } from "./Icon";
@@ -70,7 +69,7 @@ function AccordionRow({
   }, [index]);
 
   return (
-    <div ref={rowRef} className={`border-b ${border} will-change-transform`}>
+    <div ref={rowRef} className={`border-b ${border}`}>
       <Heading className="m-0 font-sans">
         <button
           id={buttonId}
@@ -122,7 +121,6 @@ export function Accordion({ items, tone = "light", headingLevel = "h3" }: Accord
   const baseId = useId();
   const Heading = headingLevel;
   const border = tone === "light" ? "border-charcoal/12" : "border-white/15";
-  useLenis(() => ScrollTrigger.update());
 
   return (
     <div className={`border-t ${border}`}>

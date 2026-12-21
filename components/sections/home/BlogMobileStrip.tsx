@@ -9,8 +9,10 @@ type BlogMobileStripProps = {
 };
 
 /**
- * Mobile insights strip: CSS marquee keeps drifting slowly on its own (mouse cannot yank it).
+ * Mobile insights strip: CSS-like drift on its own (mouse cannot yank it).
  * Finger swipe temporarily takes over; after release, autoplay resumes.
+ * The loop only runs on small screens while the strip is on screen, and it
+ * measures width on resize instead of every animation frame.
  */
 export function BlogMobileStrip({ posts }: BlogMobileStripProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -26,20 +28,34 @@ export function BlogMobileStrip({ posts }: BlogMobileStripProps) {
     const track = trackRef.current;
     if (!root || !track) return;
 
+    const mobile = window.matchMedia("(max-width: 767px)");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let raf = 0;
     let last = performance.now();
+    let loopWidth = 0;
+    let inView = false;
     const SPEED = 32; // px/sec — steady, slow
 
+    const measure = () => {
+      loopWidth = track.scrollWidth / 2;
+    };
+
     const apply = () => {
-      const loopWidth = track.scrollWidth / 2;
       if (loopWidth > 1) {
         offsetRef.current = ((offsetRef.current % loopWidth) + loopWidth) % loopWidth;
       }
       track.style.transform = `translate3d(${-offsetRef.current}px,0,0)`;
     };
 
+    const stop = () => {
+      if (!raf) return;
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
     const tick = (now: number) => {
+      raf = 0;
+      if (!inView || !mobile.matches) return;
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       if (!draggingRef.current && !reduceMotion.matches) {
@@ -48,7 +64,37 @@ export function BlogMobileStrip({ posts }: BlogMobileStripProps) {
       }
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
+
+    const start = () => {
+      if (raf || !inView || !mobile.matches) return;
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
+    };
+
+    measure();
+    apply();
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView) start();
+        else stop();
+      },
+      { rootMargin: "80px" },
+    );
+    observer.observe(root);
+
+    const resize = new ResizeObserver(() => {
+      measure();
+      apply();
+    });
+    resize.observe(track);
+
+    const onMedia = () => {
+      if (mobile.matches && inView) start();
+      else stop();
+    };
+    mobile.addEventListener("change", onMedia);
 
     const onTouchStart = (event: TouchEvent) => {
       if (resumeTimer.current) clearTimeout(resumeTimer.current);
@@ -77,7 +123,10 @@ export function BlogMobileStrip({ posts }: BlogMobileStripProps) {
     root.addEventListener("touchcancel", onTouchEnd);
 
     return () => {
-      cancelAnimationFrame(raf);
+      stop();
+      observer.disconnect();
+      resize.disconnect();
+      mobile.removeEventListener("change", onMedia);
       if (resumeTimer.current) clearTimeout(resumeTimer.current);
       root.removeEventListener("touchstart", onTouchStart);
       root.removeEventListener("touchmove", onTouchMove);

@@ -102,24 +102,14 @@ export function GlobalReachMap() {
     let last = 0;
     let frame = 0;
 
-    // Plays every time the map comes into view: once it has scrolled completely out, it resets and is ready to fly again
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        last = 0;
-        if (entry.intersectionRatio === 0) {
-          visible = false;
-          if (elapsed > 0 || finished) {
-            elapsed = 0;
-            finished = false;
-            render(0);
-          }
-          return;
-        }
-        visible = entry.intersectionRatio >= 0.4;
-      },
-      { threshold: [0, 0.4] },
-    );
+    const stopLoop = () => {
+      if (!frame) return;
+      cancelAnimationFrame(frame);
+      frame = 0;
+    };
+
     const tick = (now: number) => {
+      frame = 0;
       const dt = last ? Math.min(64, now - last) : 0;
       last = now;
       if (visible && !finished) {
@@ -132,15 +122,39 @@ export function GlobalReachMap() {
           render(elapsed);
         }
       }
+      if (visible && !finished) frame = requestAnimationFrame(tick);
+    };
+
+    const startLoop = () => {
+      if (frame || !visible || finished) return;
+      last = 0;
       frame = requestAnimationFrame(tick);
     };
 
+    // Plays every time the map comes into view: once it has scrolled completely out, it resets and is ready to fly again
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio === 0) {
+          visible = false;
+          stopLoop();
+          if (elapsed > 0 || finished) {
+            elapsed = 0;
+            finished = false;
+            render(0);
+          }
+          return;
+        }
+        visible = entry.intersectionRatio >= 0.4;
+        if (visible) startLoop();
+      },
+      { threshold: [0, 0.4] },
+    );
+
     observer.observe(root);
-    frame = requestAnimationFrame(tick);
 
     return () => {
       observer.disconnect();
-      cancelAnimationFrame(frame);
+      stopLoop();
     };
   }, [reduce]);
 

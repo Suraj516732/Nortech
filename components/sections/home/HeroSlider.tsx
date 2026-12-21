@@ -62,9 +62,11 @@ export function HeroSlider() {
   const [hovered, setHovered] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
+  const [heroVisible, setHeroVisible] = useState(true);
   const reduce = usePrefersReducedMotion();
   const allowVideo = useAllowHeroVideo();
   const { active: introActive, revealHero } = useBrandIntro();
+  const sectionRef = useRef<HTMLElement>(null);
   const touchX = useRef<number | null>(null);
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
   const [mountedSlides, setMountedSlides] = useState(() => new Set([0]));
@@ -98,6 +100,15 @@ export function HeroSlider() {
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
+  // Pause the hero loop once it has scrolled off screen, so decoding does not compete with page scroll.
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setHeroVisible(entry.isIntersecting), { threshold: 0.08 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   // Keep background videos in sync with the active slide and pause control (desktop only).
   // mountedSlides is a dependency because a visited slide's <video> mounts one render later.
   useEffect(() => {
@@ -106,7 +117,7 @@ export function HeroSlider() {
     slides.forEach((item, i) => {
       const video = videoRefs.current[item.key];
       if (!video) return;
-      const shouldPlay = animated && !userPaused && !tabHidden && i === index;
+      const shouldPlay = animated && !userPaused && !tabHidden && heroVisible && i === index;
       if (shouldPlay) {
         // Browsers may reject play() until enough data is buffered.
         const tryPlay = () => {
@@ -127,10 +138,11 @@ export function HeroSlider() {
       }
     });
     return () => cleanups.forEach((fn) => fn());
-  }, [allowVideo, animated, userPaused, tabHidden, index, slides, mountedSlides]);
+  }, [allowVideo, animated, userPaused, tabHidden, heroVisible, index, slides, mountedSlides]);
 
   return (
     <motion.section
+      ref={sectionRef}
       aria-roledescription="carousel"
       aria-label="NORTECH highlights"
       className="home-hero on-dark relative isolate flex flex-col overflow-x-clip overflow-y-hidden bg-charcoal text-white"

@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useLenis } from "lenis/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -81,7 +80,7 @@ function FaqRow({ item, number, index, open, baseId, onToggle }: RowProps) {
   }, [index]);
 
   return (
-    <li ref={rowRef} className="border-b border-charcoal/10 will-change-transform">
+    <li ref={rowRef} className="border-b border-charcoal/10">
       <div className={`relative rounded-tile transition-colors duration-200 ${open ? "bg-tint" : "hover:bg-tint"}`}>
         <span
           aria-hidden="true"
@@ -159,8 +158,6 @@ function FaqRow({ item, number, index, open, baseId, onToggle }: RowProps) {
 
 export function FaqExplorer({ items }: { items: FaqItem[] }) {
   const uid = useId();
-  // Update ScrollTrigger on every Lenis frame so GSAP and the smooth scroll share one clock (no one-frame lag).
-  useLenis(() => ScrollTrigger.update());
   const [category, setCategory] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);

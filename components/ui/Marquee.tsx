@@ -31,6 +31,7 @@ export function Marquee({
   const rootRef = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [inView, setInView] = useState(true);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
@@ -44,12 +45,21 @@ export function Marquee({
     return () => mq.removeEventListener("change", sync);
   }, []);
 
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { rootMargin: "80px" });
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
+
+  const holdStill = paused || !inView;
   const style = {
     ...(duration ? { ["--marquee-duration" as string]: `${duration}s` } : null),
     ...(mobileDuration ? { ["--marquee-duration-sm" as string]: `${mobileDuration}s` } : null),
     // Explicit running state so sticky mobile :hover/:focus cannot keep it paused after resume.
-    ...(isMobile ? { animationPlayState: paused ? ("paused" as const) : ("running" as const) } : null),
-    ...(!isMobile && paused ? { animationPlayState: "paused" as const } : null),
+    ...(isMobile ? { animationPlayState: holdStill ? ("paused" as const) : ("running" as const) } : null),
+    ...(!isMobile && holdStill ? { animationPlayState: "paused" as const } : null),
   } as React.CSSProperties;
 
   const toggle = () => {
@@ -81,7 +91,7 @@ export function Marquee({
             : `${label}. Tap to pause.`
           : label
       }
-      data-marquee-paused={paused ? "true" : "false"}
+      data-marquee-paused={holdStill ? "true" : "false"}
       onClick={toggle}
     >
       <div className="animate-marquee flex w-max motion-reduce:w-full" style={style}>

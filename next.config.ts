@@ -5,13 +5,10 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   images: {
-    // WebP only — AVIF first-hit encode on Vercel is slow and leaves dark empty cards.
-    formats: ["image/webp"],
+    // Site photos are already compressed WebP (largest ~160 KB). Skipping `/_next/image`
+    // serves those originals directly so cards do not sit on the dark blur placeholder.
+    unoptimized: true,
     qualities: [65, 70, 75],
-    minimumCacheTTL: 60 * 60 * 24 * 30,
-    // Tighter mobile-first breakpoints so phones don’t pull desktop-width files.
-    deviceSizes: [480, 640, 750, 828, 1080, 1280, 1600],
-    imageSizes: [64, 96, 128, 256, 384],
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" }],
   },
   async headers() {
@@ -23,6 +20,14 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
+      },
+      {
+        source: "/images/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        source: "/team/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
     ];
   },

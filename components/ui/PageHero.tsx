@@ -56,7 +56,7 @@ export function PageHero({
             alt={image.alt}
             fill
             priority
-            quality={88}
+            quality={75}
             sizes="100vw"
             placeholder="blur"
             blurDataURL={DARK_IMAGE_BLUR}
@@ -81,7 +81,7 @@ export function PageHero({
               alt={image.alt}
               fill
               priority
-              quality={88}
+              quality={75}
               sizes="100vw"
               placeholder="blur"
               blurDataURL={DARK_IMAGE_BLUR}

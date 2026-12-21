@@ -35,6 +35,7 @@ function FeatureTile({ product }: { product: Product }) {
         fill
         sizes="(min-width: 1024px) 45vw, 100vw"
         quality={65}
+        priority
         placeholder="blur"
         blurDataURL={DARK_IMAGE_BLUR}
         className="object-cover object-center transition-transform duration-700 ease-precise group-hover:scale-[1.04]"
@@ -67,6 +68,7 @@ function SideTile({ product }: { product: Product }) {
         fill
         sizes="(min-width: 1024px) 22vw, 100vw"
         quality={65}
+        priority
         placeholder="blur"
         blurDataURL={DARK_IMAGE_BLUR}
         className="object-cover object-center transition-transform duration-700 ease-precise group-hover:scale-[1.04]"
@@ -97,8 +99,8 @@ export function ProductsBento() {
           alt=""
           fill
           sizes="100vw"
-          quality={60}
-          loading="lazy"
+          quality={65}
+          loading="eager"
           className="object-cover opacity-30"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal/80 to-charcoal" />

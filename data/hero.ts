@@ -1,14 +1,11 @@
 import type { StaticImageData } from "next/image";
-import exportImage from "@/public/images/hero/export-ship.webp";
-import exportMobileImage from "@/public/images/hero/export-ship-mobile.webp";
 import femoImage from "@/public/images/hero/femo.webp";
 import fesimgImage from "@/public/images/hero/fesimg.webp";
 import normeshImage from "@/public/images/hero/normesh.webp";
 import { getProductByKey, productHref, quoteHrefFor, type ProductKey } from "./products";
-import { quoteHref } from "./site";
 
 export type HeroSlide = {
-  key: ProductKey | "company";
+  key: ProductKey;
   /** Short label for the product tabs. */
   tab: string;
   eyebrow: string;
@@ -62,21 +59,6 @@ export const heroSlides: HeroSlide[] = [
     // Temporary AI hero loop; replace with real plant footage when the shoot lands.
     video: "/videos/hero.mp4",
   }),
-  {
-    key: "company",
-    tab: "NORTECH",
-    eyebrow: "Ferro alloys exporter · Kanpur",
-    headline: "Exporting Ferro Alloys to the World.",
-    support:
-      "Made in Kanpur and supplied to steelmakers, foundries and engineering buyers in India and overseas.",
-    product: { name: "NORTECH", audience: "For steel and foundry buyers", href: "/products" },
-    quoteHref,
-    image: exportImage,
-    mobileImage: exportMobileImage,
-    position: "50% 58%",
-    mobilePosition: "50% 52%",
-    video: "/videos/hero-export.mp4",
-  },
   slide("fesimg", {
     tab: "Ferro Silicon Magnesium",
     eyebrow: "Ferro Silicon Magnesium · For foundries",

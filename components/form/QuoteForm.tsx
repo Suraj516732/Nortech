@@ -27,12 +27,23 @@ import { Select } from "./Select";
 type QuoteFormProps = {
   initialProduct?: QuoteInput["product"];
   initialIntent?: QuoteInput["intent"];
+  initialSafetyDatasheet?: boolean;
 };
 
 type Status = { kind: "idle" } | { kind: "success"; message: string; devMode?: boolean } | { kind: "error"; message: string };
 
-function defaults(product: QuoteInput["product"], intent: QuoteInput["intent"]): QuoteInput {
+function defaults(
+  product: QuoteInput["product"],
+  intent: QuoteInput["intent"],
+  safetyDatasheet = false,
+): QuoteInput {
   const name = getProductByKey(product)?.name;
+  const datasheetMessage =
+    intent === "datasheet" && name
+      ? safetyDatasheet
+        ? `Please send the Safety Datasheet for ${name}.`
+        : `Please send the technical datasheet for ${name}.`
+      : "";
   return {
     variant: "full",
     intent,
@@ -46,13 +57,17 @@ function defaults(product: QuoteInput["product"], intent: QuoteInput["intent"]):
     quantity: "",
     unit: "kg",
     packing: "No preference",
-    message: intent === "datasheet" && name ? `Please send the technical datasheet for ${name}.` : "",
+    message: datasheetMessage,
     consent: false,
     [HONEYPOT_FIELD]: "",
   };
 }
 
-export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: QuoteFormProps) {
+export function QuoteForm({
+  initialProduct = "femo",
+  initialIntent = "quote",
+  initialSafetyDatasheet = false,
+}: QuoteFormProps) {
   const uid = useId();
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [exactQty, setExactQty] = useState(false);
@@ -66,7 +81,7 @@ export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: 
     formState: { errors, isSubmitting },
   } = useForm<QuoteInput, unknown, QuoteData>({
     resolver: zodResolver(quoteSchema),
-    defaultValues: defaults(initialProduct, initialIntent),
+    defaultValues: defaults(initialProduct, initialIntent, initialSafetyDatasheet),
     mode: "onTouched",
   });
 
@@ -354,7 +369,13 @@ export function QuoteForm({ initialProduct = "femo", initialIntent = "quote" }: 
         <ConsentCheckbox id={id("consent")} registration={register("consent")} error={errors.consent?.message} />
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <Button type="submit" size="lg" disabled={isSubmitting} aria-disabled={isSubmitting}>
-            {isSubmitting ? "Sending…" : intent === "datasheet" ? "Request datasheet" : "Send quote request"}
+            {isSubmitting
+              ? "Sending…"
+              : intent === "datasheet"
+                ? initialSafetyDatasheet
+                  ? "Request Safety Datasheet"
+                  : "Request datasheet"
+                : "Send quote request"}
           </Button>
           <p className="max-w-[40ch] text-sm text-charcoal/70">We use your details only to answer this request.</p>
         </div>

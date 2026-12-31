@@ -351,6 +351,10 @@ export function datasheetHref(product: Product): string {
   return `/contact?product=${product.key}&intent=datasheet#quote`;
 }
 
+export function safetyDatasheetHref(product: Product): string {
+  return `/contact?product=${product.key}&intent=datasheet&doc=safety#quote`;
+}
+
 export function quoteHrefFor(product: Product): string {
   return `/contact?product=${product.key}#quote`;
 }

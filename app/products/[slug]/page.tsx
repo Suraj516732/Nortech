@@ -15,7 +15,7 @@ import { ProductPackApps } from "@/components/sections/product/ProductPackApps";
 import { ProductSpecs } from "@/components/sections/product/ProductSpecs";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { faqJsonLd } from "@/components/sections/home/FaqSection";
-import { datasheetHref, getProduct, productHref, products, quoteHrefFor } from "@/data/products";
+import { datasheetHref, getProduct, productHref, products, quoteHrefFor, safetyDatasheetHref } from "@/data/products";
 import { capitaliseAudience, featureIcon } from "@/lib/product-ui";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
@@ -100,6 +100,15 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </ButtonLink>
         <ButtonLink href={datasheetHref(product)} variant="outlineLight" size="lg" icon="download">
           Download datasheet
+        </ButtonLink>
+        <ButtonLink
+          href={safetyDatasheetHref(product)}
+          variant="outlineLight"
+          size="lg"
+          icon="download"
+          className="max-md:basis-full"
+        >
+          Download Safety Datasheet
         </ButtonLink>
       </PageHero>
 
@@ -211,9 +220,14 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                 <dd className="font-semibold">{site.moq.label}</dd>
               </div>
             </dl>
-            <ButtonLink href={datasheetHref(product)} variant="outlineDark" icon="download" className="mt-6 w-full md:mt-8">
-              Download datasheet
-            </ButtonLink>
+            <div className="mt-6 grid gap-3 md:mt-8">
+              <ButtonLink href={datasheetHref(product)} variant="outlineDark" icon="download" className="w-full">
+                Download datasheet
+              </ButtonLink>
+              <ButtonLink href={safetyDatasheetHref(product)} variant="outlineDark" icon="download" className="w-full">
+                Download Safety Datasheet
+              </ButtonLink>
+            </div>
           </aside>
         </div>
       </section>
@@ -271,9 +285,12 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
               title="Grades and chemistry."
               lead={product.specs ? "Typical composition by grade. Ask for the full datasheet with sizing." : undefined}
             />
-            <Reveal className="shrink-0 max-md:hidden lg:pb-3">
+            <Reveal className="flex shrink-0 flex-wrap gap-3 max-md:hidden lg:pb-3">
               <ButtonLink href={datasheetHref(product)} icon="download">
                 Download datasheet
+              </ButtonLink>
+              <ButtonLink href={safetyDatasheetHref(product)} variant="outlineDark" icon="download">
+                Download Safety Datasheet
               </ButtonLink>
             </Reveal>
           </div>

@@ -18,11 +18,12 @@ export function GlobalReachSection() {
       <BrandPattern tone="dark" opacity={0.035} className="-z-10" />
       <div className="container-x">
         <Reveal>
-          <p className="eyebrow text-charcoal/70">Global supply</p>
+          <p className="eyebrow text-charcoal/70">Global value chain</p>
         </Reveal>
         <Reveal index={1}>
           <h2 id="reach-title" className="mt-5 max-w-[18ch] text-h2 font-bold">
-            Global value chain
+            Manufactured in India.
+            <span className="block text-scarlet">Trusted worldwide.</span>
           </h2>
         </Reveal>
         <Reveal index={2}>

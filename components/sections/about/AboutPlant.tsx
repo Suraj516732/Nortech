@@ -12,13 +12,13 @@ export function AboutPlant() {
         <SectionHeading
           id="plant-title"
           eyebrow="Our plant"
-          title="Furnace, lab, testing and packing."
-          lead="From the furnace floor to lab checks, testing and packing — how material moves through the plant."
+          title="Furnace, lab and packing."
+          lead="From the furnace floor to lab checks and packing — how material moves through the plant."
           titleClassName="text-[clamp(24px,6.2vw,56px)] leading-[1.08] tracking-[-0.015em] sm:text-h2"
           leadClassName="text-[15px] leading-[1.5] sm:text-lead"
         />
 
-        <ul className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:mt-14 lg:grid-cols-4 lg:gap-6">
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:mt-14 lg:grid-cols-3 lg:gap-6">
           {plantSlots.map((slot, i) => (
             <Reveal as="li" key={slot.id} index={i % 4}>
               <figure className="flex h-full flex-col overflow-hidden rounded-[14px] border border-charcoal/[0.08] bg-white sm:rounded-card">
@@ -28,7 +28,7 @@ export function AboutPlant() {
                       src={slot.image}
                       alt={slot.alt ?? `${slot.label} at the NORTECH plant`}
                       fill
-                      sizes="(min-width: 1024px) 22vw, 50vw"
+                      sizes="(min-width: 1024px) 30vw, 50vw"
                       quality={65}
                       placeholder="blur"
                       blurDataURL={DARK_IMAGE_BLUR}

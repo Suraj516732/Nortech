@@ -35,7 +35,7 @@ export function certificationHref(cert?: Pick<Certification, "standard">) {
 }
 
 /** Contact fallback used until the certificate PDF is dropped into `/public/certificates/`. */
-export const CERTIFICATE_REQUEST_HREF = "/contact?intent=quote#quote";
+export const CERTIFICATE_REQUEST_HREF = "/quote?intent=quote#quote";
 
 /** PDF path when the file is published; otherwise the enquiry form, same as datasheet downloads. */
 export function certificateDownloadHref(cert: Pick<Certification, "pdf">) {

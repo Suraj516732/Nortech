@@ -105,7 +105,7 @@ export const mainNav: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-export const quoteHref = "/contact#quote";
+export const quoteHref = "/quote#quote";
 
 export type Stat =
   | { type?: "counter"; value: number; suffix: string; label: string }
@@ -132,6 +132,9 @@ export type Leader = {
   role: string;
   photo?: string;
   linkedin?: string;
+  /** Personal email and phone — add only when supplied. */
+  email?: string;
+  phone?: string;
 };
 
 /**

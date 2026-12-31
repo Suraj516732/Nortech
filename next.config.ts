@@ -31,6 +31,14 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      // Old quote and datasheet links used /contact with query params.
+      { source: "/contact", has: [{ type: "query", key: "product" }], destination: "/quote", permanent: false },
+      { source: "/contact", has: [{ type: "query", key: "intent" }], destination: "/quote", permanent: false },
+      { source: "/contact", has: [{ type: "query", key: "doc" }], destination: "/quote", permanent: false },
+    ];
+  },
   // 301 redirects from old WordPress URLs — awaiting Suraj’s old URL list.
   // async redirects() {
   //   return [

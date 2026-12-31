@@ -158,7 +158,7 @@ export function productSchema(product: Product) {
       : {}),
     offers: {
       "@type": "Offer",
-      url: absoluteUrl(`/contact?product=${product.key}#quote`),
+      url: absoluteUrl(`/quote?product=${product.key}#quote`),
       availability: "https://schema.org/InStock",
       businessFunction: "https://schema.org/Sell",
       priceCurrency: "INR",

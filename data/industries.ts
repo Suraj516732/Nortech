@@ -30,7 +30,7 @@ export const industries: Industry[] = [
   {
     id: "steel",
     number: "01",
-    title: "Steel",
+    title: "Stainless steel",
     description:
       "Ferro Molybdenum for alloy and heat-resistant steels that need strength, hardenability and corrosion resistance.",
     products: [femo],

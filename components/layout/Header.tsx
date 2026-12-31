@@ -179,15 +179,9 @@ export function Header() {
     glideTo(lenis, 0, { continuous: true });
   };
 
-  /** If this page has the scarlet quote band with the form, glide down to it; otherwise follow the link to the Contact page. */
-  const onQuoteClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    const band = document.getElementById("quote-band");
-    if (!band) return;
-    event.preventDefault();
+  /** Navbar Enquiry always opens the full quote page. */
+  const onQuoteClick = () => {
     setMenuOpen(false);
-    const top = band.getBoundingClientRect().top + window.scrollY - 80;
-    // Deferred: Lenis resets any running scroll on clicks of links to another route (stopInertiaOnNavigate), which runs after this handler
-    window.setTimeout(() => glideTo(lenis, top), 0);
   };
 
   /** Pill marks the current page, like a filled tab. White fill over the hero; charcoal fill on the solid header. */
@@ -280,7 +274,7 @@ export function Header() {
               }`}
               onClick={onQuoteClick}
             >
-              Get a Quote
+              Enquiry
             </ButtonLink>
           </span>
           <button
@@ -390,7 +384,7 @@ export function Header() {
                 onQuoteClick(event);
               }}
             >
-              Get a Quote
+              Enquiry
             </ButtonLink>
             <a href={site.contact.phoneHref} className="inline-flex items-center gap-2.5 py-1.5 text-[14px] font-medium text-charcoal">
               <Icon name="phone" className="size-4 text-scarlet" />

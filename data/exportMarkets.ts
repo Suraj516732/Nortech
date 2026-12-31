@@ -20,6 +20,7 @@ export type MarketLabelSide = "above" | "below" | "left" | "right";
 export const EXPORT_MARKETS: { name: string; x: number; y: number; label: MarketLabelSide }[] = [
   { name: "Germany", x: 505, y: 296, label: "above" },
   { name: "United States", x: 144, y: 306, label: "above" },
+  { name: "Mexico", x: 187, y: 394, label: "right" },
   { name: "Peru", x: 264, y: 489, label: "right" },
   { name: "South Africa", x: 550, y: 562, label: "below" },
   { name: "UAE", x: 627, y: 394, label: "below" },

@@ -73,7 +73,7 @@ export const products: Product[] = [
       "An iron–molybdenum alloy that raises the strength, hardenability and corrosion resistance of steel while keeping it weldable.",
     description: [
       "Ferro Molybdenum is an alloy of iron and molybdenum. It strengthens steel and improves corrosion resistance and weldability, and is widely used where durable, heat-resistant materials are required for demanding conditions and critical applications.",
-      "We manufacture Ferro Molybdenum by thermite reduction in Kanpur, crush and size it to your order, and supply steel plants in India and abroad.",
+      "We manufacture Ferro Molybdenum by thermite reduction in Kanpur, crush and size it to order, and supply steel plants in India and abroad.",
       "As a Ferro Molybdenum manufacturer and supplier, we focus on consistent chemistry, reliable delivery, and precise sizing.",
     ],
     features: [
@@ -353,15 +353,15 @@ export function productHref(product: Product): string {
 }
 
 export function datasheetHref(product: Product): string {
-  return `/contact?product=${product.key}&intent=datasheet#quote`;
+  return `/quote?product=${product.key}&intent=datasheet#quote`;
 }
 
 export function safetyDatasheetHref(product: Product): string {
-  return `/contact?product=${product.key}&intent=datasheet&doc=safety#quote`;
+  return `/quote?product=${product.key}&intent=datasheet&doc=safety#quote`;
 }
 
 export function quoteHrefFor(product: Product): string {
-  return `/contact?product=${product.key}#quote`;
+  return `/quote?product=${product.key}#quote`;
 }
 
 export const packingOptions = [

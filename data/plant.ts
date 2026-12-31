@@ -4,7 +4,7 @@
  */
 
 export type PlantSlot = {
-  id: "furnace" | "lab" | "testing" | "packing";
+  id: "furnace" | "lab" | "packing";
   label: string;
   /** Short caption — only what we can say without inventing plant details. */
   hint: string;
@@ -26,13 +26,6 @@ export const plantSlots: PlantSlot[] = [
     hint: "Samples checked before release",
     image: "/images/plant/lab.webp",
     alt: "Lab technician inspecting a ferroalloy sample at a workbench",
-  },
-  {
-    id: "testing",
-    label: "Testing",
-    hint: "Grade and size verification",
-    image: "/images/plant/testing.webp",
-    alt: "Worker inspecting alloy lumps on a tray with testing equipment nearby",
   },
   {
     id: "packing",

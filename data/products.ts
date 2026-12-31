@@ -72,20 +72,20 @@ export const products: Product[] = [
     description: [
       "Ferro Molybdenum is an alloy of iron and molybdenum. It strengthens steel and improves corrosion resistance and weldability, and is widely used where durable, heat-resistant materials are required for demanding conditions and critical applications.",
       "We manufacture Ferro Molybdenum by thermite reduction in Kanpur, crush and size it to your order, and supply steel plants in India and abroad.",
-      "As a Ferro Molybdenum manufacturer and supplier, we focus on consistent chemistry, strength, corrosion resistance and weldability so the alloy performs reliably across construction, automotive, aerospace and energy steel applications.",
+      "As a Ferro Molybdenum manufacturer and supplier, we focus on consistent chemistry, reliable delivery, and precise sizing.",
     ],
     features: [
       {
-        title: "Hardening agent effectiveness",
-        text: "Strengthens steel for enhanced toughness and durability in demanding applications.",
+        title: "Molybdenum addition",
+        text: "An iron–molybdenum alloy used to add molybdenum to steel.",
       },
       {
-        title: "Superior corrosion resistance",
-        text: "Protects steel from rust and chemical damage in harsh environments.",
+        title: "Grade chemistry",
+        text: "Molybdenum content and impurity limits define the grade. Chemistry is checked against the ordered specification.",
       },
       {
-        title: "High melting temperature",
-        text: "Maintains steel integrity under extreme heat for demanding industrial processes.",
+        title: "Sized lumps",
+        text: "Crushed and screened to the size range needed for furnace or ladle addition.",
       },
     ],
     applications: ["Alloy and heat-resistant steels", "Automotive steel", "Aerospace applications", "Energy and power equipment", "Heavy engineering", "Construction"],
@@ -109,7 +109,7 @@ export const products: Product[] = [
       {
         question: "What makes your Ferro Molybdenum stand out?",
         answer:
-          "It is manufactured with high precision for exceptional consistency, superior hardness and improved corrosion resistance — suited to demanding, high-performance industrial applications.",
+          "It is manufactured to the ordered grade, with consistent chemistry, reliable delivery, and precise sizing.",
       },
       {
         question: "How do you ensure the quality of your Ferro Molybdenum?",

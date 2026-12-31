@@ -40,7 +40,7 @@ export function Footer() {
             {site.tagline}
           </p>
           <p className="mt-2 max-w-[28ch] text-[13px] leading-snug text-white/70 sm:mt-3 sm:text-[14px]">
-            Ferro molybdenum manufacturer in Kanpur since {site.foundedYear}.
+            Ferro Molybdenum manufacturer in Kanpur since {site.foundedYear}.
           </p>
           <SocialLinks className="mt-5 sm:mt-8" />
         </div>

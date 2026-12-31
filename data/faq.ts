@@ -67,7 +67,7 @@ export const faqs: FaqItem[] = [
     category: "products",
     question: "Are you a manufacturer or a trader?",
     answer:
-      "A manufacturer. NORTECH makes ferro molybdenum, ferro silicon magnesium and NORMESH inoculants in Kanpur — we do not only trade material.",
+      "A manufacturer. NORTECH makes Ferro Molybdenum, ferro silicon magnesium and NORMESH inoculants in Kanpur — we do not only trade material.",
     link: { label: "More about NORTECH", href: "/about" },
   },
   {
@@ -81,10 +81,10 @@ export const faqs: FaqItem[] = [
   {
     id: "femo-manufacturer-india",
     category: "products",
-    question: "Who manufactures ferro molybdenum in Kanpur, India?",
+    question: "Who manufactures Ferro Molybdenum in Kanpur, India?",
     answer:
       "NORTECH Ferro Alloys Pvt. Ltd., at Panki Industrial Area, Kanpur, since 1990. We also produce FeSiMg and NORMESH inoculants.",
-    link: { label: "Ferro molybdenum product page", href: "/products/ferro-molybdenum" },
+    link: { label: "Ferro Molybdenum product page", href: "/products/ferro-molybdenum" },
   },
   {
     id: "export",

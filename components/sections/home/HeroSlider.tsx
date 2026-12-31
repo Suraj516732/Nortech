@@ -175,7 +175,7 @@ export function HeroSlider() {
       }}
     >
       <h1 className="sr-only">
-        NORTECH Ferro Alloys — ferro molybdenum manufacturer in Kanpur since 1990. Also FeSiMg and NORMESH inoculants.
+        NORTECH Ferro Alloys — Ferro Molybdenum manufacturer in Kanpur since 1990. Also FeSiMg and NORMESH inoculants.
       </h1>
 
       {/* Media: crossfade 800ms. Only visited slides mount — first paint is slide 0 only. */}

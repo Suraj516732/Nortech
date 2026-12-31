@@ -17,7 +17,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Quality checks & ISO certifications",
-  keywords: ["ferro alloy quality control", "ISO 9001 ferro molybdenum", "Kanpur ferro alloy lab"],
+  keywords: ["ferro alloy quality control", "ISO 9001 Ferro Molybdenum", "Kanpur ferro alloy lab"],
   description:
     "Chemistry, size and packing checked on every NORTECH consignment before dispatch. ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018 certified systems in Kanpur.",
   path: "/quality",

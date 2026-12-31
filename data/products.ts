@@ -66,13 +66,13 @@ export const products: Product[] = [
     audience: "For steelmakers",
     headline: "Boost Your Steel’s Durability & Strength",
     headlineLine:
-      "Ferro molybdenum that adds hardness, strength and corrosion resistance to steel built for extreme conditions.",
+      "Ferro Molybdenum that adds hardness, strength and corrosion resistance to steel built for extreme conditions.",
     summary:
       "An iron–molybdenum alloy that raises the strength, hardenability and corrosion resistance of steel while keeping it weldable.",
     description: [
-      "Ferro molybdenum is an alloy of iron and molybdenum. It strengthens steel and improves corrosion resistance and weldability, and is widely used where durable, heat-resistant materials are required for demanding conditions and critical applications.",
-      "We manufacture ferro molybdenum by thermite reduction in Kanpur, crush and size it to your order, and supply steel plants in India and abroad.",
-      "As a ferro molybdenum manufacturer and supplier, we focus on consistent chemistry, strength, corrosion resistance and weldability so the alloy performs reliably across construction, automotive, aerospace and energy steel applications.",
+      "Ferro Molybdenum is an alloy of iron and molybdenum. It strengthens steel and improves corrosion resistance and weldability, and is widely used where durable, heat-resistant materials are required for demanding conditions and critical applications.",
+      "We manufacture Ferro Molybdenum by thermite reduction in Kanpur, crush and size it to your order, and supply steel plants in India and abroad.",
+      "As a Ferro Molybdenum manufacturer and supplier, we focus on consistent chemistry, strength, corrosion resistance and weldability so the alloy performs reliably across construction, automotive, aerospace and energy steel applications.",
     ],
     features: [
       {
@@ -102,37 +102,37 @@ export const products: Product[] = [
     },
     faqs: [
       {
-        question: "How does ferro molybdenum improve the quality of steel?",
+        question: "How does Ferro Molybdenum improve the quality of steel?",
         answer:
-          "Ferro molybdenum enhances steel by adding hardness, toughness and corrosion resistance while preserving weldability. It strengthens steel without compromising flexibility, making it suitable for harsh environments and critical industrial applications.",
+          "Ferro Molybdenum enhances steel by adding hardness, toughness and corrosion resistance while preserving weldability. It strengthens steel without compromising flexibility, making it suitable for harsh environments and critical industrial applications.",
       },
       {
-        question: "What makes your ferro molybdenum stand out?",
+        question: "What makes your Ferro Molybdenum stand out?",
         answer:
           "It is manufactured with high precision for exceptional consistency, superior hardness and improved corrosion resistance — suited to demanding, high-performance industrial applications.",
       },
       {
-        question: "How do you ensure the quality of your ferro molybdenum?",
+        question: "How do you ensure the quality of your Ferro Molybdenum?",
         answer:
-          "We run quality checks at every stage of production so ferro molybdenum consistently meets industry standards before any consignment is released.",
+          "We run quality checks at every stage of production so Ferro Molybdenum consistently meets industry standards before any consignment is released.",
       },
       {
-        question: "What industries benefit most from ferro molybdenum?",
+        question: "What industries benefit most from Ferro Molybdenum?",
         answer:
-          "Steel, automotive, aerospace and energy industries use ferro molybdenum where strength, hardness and corrosion resistance are critical in high-performance alloys.",
+          "Steel, automotive, aerospace and energy industries use Ferro Molybdenum where strength, hardness and corrosion resistance are critical in high-performance alloys.",
       },
       {
-        question: "Why choose an Indian ferro molybdenum manufacturer?",
+        question: "Why choose an Indian Ferro Molybdenum manufacturer?",
         answer:
           "Indian manufacturers offer strong cost efficiency, consistent quality assurance and reliable access to high-purity alloys tailored for steel, aerospace, automotive and foundry-grade applications.",
       },
       {
-        question: "What certifications should a ferro molybdenum manufacturer have?",
+        question: "What certifications should a Ferro Molybdenum manufacturer have?",
         answer:
           "A reliable manufacturer should hold ISO certifications, meet BIS and ASTM standards, and follow rigorous quality checks to ensure global compliance.",
       },
       {
-        question: "Why choose NORTECH as your ferro molybdenum supplier?",
+        question: "Why choose NORTECH as your Ferro Molybdenum supplier?",
         answer:
           "We focus on quality, timely delivery, competitive pricing and strong technical support for manufacturers that need bulk ferro alloys.",
       },
@@ -141,11 +141,11 @@ export const products: Product[] = [
         answer: "Yes. Grade and size can be adjusted to your requirement. Share your target chemistry in the quote form.",
       },
       {
-        question: "How is ferro molybdenum packed?",
+        question: "How is Ferro Molybdenum packed?",
         answer: "In 100 kg steel drums, 1 MT jumbo PP bags or 50 kg gunny bags. Sizes can be customised to suit buyer requirements.",
       },
       {
-        question: "Do you support bulk export of ferro molybdenum?",
+        question: "Do you support bulk export of Ferro Molybdenum?",
         answer:
           "Yes. We handle bulk export orders worldwide with consistent product quality, on-time deliveries and packing to the ordered grade. Tell us the destination port in your enquiry.",
       },
@@ -154,8 +154,8 @@ export const products: Product[] = [
       hero: "/images/hero/femo.webp",
       bag: "/images/products/bag-femo-v2.webp",
       material: "/images/products/material-femo.webp",
-      alt: "NORTECH ferro molybdenum industrial bag with scarlet product band",
-      materialAlt: "Close-up of ferro molybdenum alloy chunks with metallic iridescence",
+      alt: "NORTECH Ferro Molybdenum industrial bag with scarlet product band",
+      materialAlt: "Close-up of Ferro Molybdenum alloy chunks with metallic iridescence",
     },
   },
   {

@@ -15,7 +15,7 @@ type CtaBandProps = {
 /** The one large scarlet area on any page (guideline billboard, page 26). */
 export function CtaBand({
   withForm = true,
-  lead = "NORTECH is a ferro molybdenum manufacturer in Kanpur. Tell us the product, grade and quantity you need.",
+  lead = "NORTECH is a Ferro Molybdenum manufacturer in Kanpur. Tell us the product, grade and quantity you need.",
 }: CtaBandProps) {
   return (
     <section

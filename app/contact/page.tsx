@@ -11,9 +11,9 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Request a ferro alloy quote — Kanpur plant",
-  keywords: ["ferro molybdenum quote", "FeMo supplier contact India", "NORTECH Kanpur contact"],
+  keywords: ["Ferro Molybdenum quote", "FeMo supplier contact India", "NORTECH Kanpur contact"],
   description:
-    "Request a quote or datasheet for ferro molybdenum, FeSiMg or NORMESH. Call +91 96211 70133 or write to contact@nofal.in — NORTECH plant, Panki Industrial Area, Kanpur.",
+    "Request a quote or datasheet for Ferro Molybdenum, FeSiMg or NORMESH. Call +91 96211 70133 or write to contact@nofal.in — NORTECH plant, Panki Industrial Area, Kanpur.",
   path: "/contact",
 });
 

@@ -72,7 +72,7 @@ export function AboutValues({ values }: AboutValuesProps) {
               <div className="absolute top-1/2 left-1/2 z-[1] h-[90%] max-md:h-[92%] w-auto aspect-[370/537] -translate-x-1/2 -translate-y-1/2 md:h-[85%]">
                 <Image
                   src="/images/products/bag-femo-v2.webp"
-                  alt="NORTECH ferro molybdenum product bag"
+                  alt="NORTECH Ferro Molybdenum product bag"
                   fill
                   sizes="(min-width: 1024px) 32vw, 70vw"
                   className="object-contain object-center drop-shadow-[0_28px_36px_rgb(0_0_0/0.55)]"

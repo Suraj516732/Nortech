@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   const product = getProduct(slug);
   if (!product) return {};
   const titleByKey: Record<string, string> = {
-    femo: "Ferro molybdenum (FeMo) manufacturer in Kanpur",
+    femo: "Ferro Molybdenum (FeMo) manufacturer in Kanpur",
     fesimg: "Ferro silicon magnesium manufacturer in India",
     normesh: "NORMESH inoculants for foundries",
   };
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
         ? "ferro silicon magnesium manufacturer in India"
         : product.key === "normesh"
           ? "NORMESH inoculants"
-          : "ferro molybdenum manufacturer Kanpur",
+          : "Ferro Molybdenum manufacturer Kanpur",
       `${product.name} supplier India`,
       product.shortName,
       "NORTECH Ferro Alloys",

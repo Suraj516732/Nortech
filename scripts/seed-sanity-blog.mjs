@@ -113,7 +113,7 @@ const posts = [
       { type: "h2", text: "Why it matters for alloy buyers" },
       {
         type: "p",
-        text: "Decarbonisation and CBAM compliance are changing how European steelmakers choose suppliers. Consistent chemistry, documented quality and reliable delivery are becoming as important as price. These are the conversations NORTECH has with steelmakers who buy ferro molybdenum from India.",
+        text: "Decarbonisation and CBAM compliance are changing how European steelmakers choose suppliers. Consistent chemistry, documented quality and reliable delivery are becoming as important as price. These are the conversations NORTECH has with steelmakers who buy Ferro Molybdenum from India.",
       },
     ],
   },
@@ -190,7 +190,7 @@ const posts = [
       { type: "h2", text: "Why green steel needs responsible ferro alloys" },
       {
         type: "p",
-        text: "Ferro molybdenum, ferro silicon magnesium and inoculants are essential to high-performance steel and cast iron. As steelmakers measure the footprint of every input, alloy producers are expected to use energy efficiently, reduce material loss and document their quality.",
+        text: "Ferro Molybdenum, ferro silicon magnesium and inoculants are essential to high-performance steel and cast iron. As steelmakers measure the footprint of every input, alloy producers are expected to use energy efficiently, reduce material loss and document their quality.",
       },
       { type: "h2", text: "India’s position" },
       {

@@ -12,9 +12,9 @@ import { pageMetadata } from "@/lib/seo";
 import { productCollectionSchema } from "@/lib/schema";
 
 export const metadata = pageMetadata({
-  title: "Ferro molybdenum, FeSiMg & NORMESH inoculants",
+  title: "Ferro Molybdenum, FeSiMg & NORMESH inoculants",
   description:
-    "Buy ferro molybdenum for steelmakers, plus ferro silicon magnesium and NORMESH inoculants for foundries. Grades, packing and datasheets from NORTECH, Kanpur.",
+    "Buy Ferro Molybdenum for steelmakers, plus ferro silicon magnesium and NORMESH inoculants for foundries. Grades, packing and datasheets from NORTECH, Kanpur.",
   path: "/products",
 });
 
@@ -23,7 +23,7 @@ const paths = [
     key: "steel",
     eyebrow: "For steelmakers",
     title: "Steel path",
-    text: "Ferro molybdenum to raise strength, hardenability and corrosion resistance in alloy and heat-resistant steels.",
+    text: "Ferro Molybdenum to raise strength, hardenability and corrosion resistance in alloy and heat-resistant steels.",
   },
   {
     key: "foundry",

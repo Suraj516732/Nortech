@@ -52,13 +52,13 @@ export const whyContrast = [
 
 /** Tall credentials panel (home Global Reach + hidden /why-us). Punchy rank lines — NORTECH products only. */
 export const whyCredentials = {
-  lead: `NORTECH is a ferro molybdenum manufacturer with plants in Kanpur, Delhi, Mumbai, Ahmedabad and Agra — producing about ${capacity.monthly.display} ${capacity.monthly.unit} per month (${capacity.annual.display} ${capacity.annual.unit} per year) for steelmakers and foundries at home and overseas.`,
+  lead: `NORTECH is a Ferro Molybdenum manufacturer with plants in Kanpur, Delhi, Mumbai, Ahmedabad and Agra — producing about ${capacity.monthly.display} ${capacity.monthly.unit} per month (${capacity.annual.display} ${capacity.annual.unit} per year) for steelmakers and foundries at home and overseas.`,
   claims: [
     {
       icon: "steel" as const,
       rank: "1",
       title: "World's no. 1",
-      text: "Ferro molybdenum manufacturer for steelmakers.",
+      text: "Ferro Molybdenum manufacturer for steelmakers.",
     },
     {
       icon: "foundries" as const,

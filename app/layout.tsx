@@ -52,8 +52,8 @@ export const metadata: Metadata = {
         googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
       },
   keywords: [
-    "ferro molybdenum manufacturer",
-    "ferro molybdenum supplier India",
+    "Ferro Molybdenum manufacturer",
+    "Ferro Molybdenum supplier India",
     "FeMo manufacturer Kanpur",
     "ferro silicon magnesium",
     "NORMESH inoculants",

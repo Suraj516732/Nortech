@@ -12,6 +12,37 @@ import { sanityClient, sanityConfigured, sanityFetch } from "@/lib/sanity";
 export type { BlogBlock, BlogPost };
 export { formatDate, staticPosts };
 
+/** Keep the product name as Ferro Molybdenum even if a CMS post uses sentence case. */
+function recaseFerroMolybdenum(text: string) {
+  return text.replace(/(?<![\w-])[Ff]erro [Mm]olybdenum/g, "Ferro Molybdenum");
+}
+
+function recaseBlogBlock(block: BlogBlock): BlogBlock {
+  if (block.type === "p" || block.type === "h2") {
+    return { ...block, text: recaseFerroMolybdenum(block.text) };
+  }
+  if (block.type === "ul") {
+    return { ...block, items: block.items.map(recaseFerroMolybdenum) };
+  }
+  return {
+    ...block,
+    items: block.items.map((item) => ({
+      title: recaseFerroMolybdenum(item.title),
+      text: recaseFerroMolybdenum(item.text),
+    })),
+  };
+}
+
+function recasePost(post: BlogPost): BlogPost {
+  return {
+    ...post,
+    title: recaseFerroMolybdenum(post.title),
+    excerpt: recaseFerroMolybdenum(post.excerpt),
+    imageAlt: recaseFerroMolybdenum(post.imageAlt),
+    body: post.body.map(recaseBlogBlock),
+  };
+}
+
 type SanityBodyBlock =
   | { _type: "paragraph"; text: string }
   | { _type: "heading"; text: string }
@@ -94,11 +125,11 @@ function mapPost(doc: SanityPost): BlogPost | null {
 
 /** All published posts: Sanity when configured, otherwise the static seed in data/blog.ts. */
 export async function getPosts(): Promise<BlogPost[]> {
-  if (!sanityConfigured) return staticPosts;
+  if (!sanityConfigured) return staticPosts.map(recasePost);
   const docs = await sanityFetch<SanityPost[]>(POSTS_QUERY);
-  if (!docs?.length) return staticPosts;
+  if (!docs?.length) return staticPosts.map(recasePost);
   const mapped = docs.map(mapPost).filter((post): post is BlogPost => Boolean(post));
-  return mapped.length ? mapped : staticPosts;
+  return (mapped.length ? mapped : staticPosts).map(recasePost);
 }
 
 /** One post by slug. Prefers Sanity, then the static seed. */
@@ -106,7 +137,8 @@ export async function getPost(slug: string): Promise<BlogPost | undefined> {
   if (sanityConfigured) {
     const doc = await sanityFetch<SanityPost>(POST_QUERY, { slug });
     const mapped = doc ? mapPost(doc) : null;
-    if (mapped) return mapped;
+    if (mapped) return recasePost(mapped);
   }
-  return getStaticPost(slug);
+  const fallback = getStaticPost(slug);
+  return fallback ? recasePost(fallback) : undefined;
 }

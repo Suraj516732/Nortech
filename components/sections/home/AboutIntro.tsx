@@ -38,7 +38,7 @@ export function AboutIntro() {
             </Reveal>
             <Reveal index={1}>
               <h2 id="about-title" className="mt-4 text-h2 font-bold sm:mt-5">
-                Ferro molybdenum
+                Ferro Molybdenum
                 <br />
                 manufacturer
                 <span className="mt-2 block text-[1.28em] leading-[1.02] tracking-[-0.02em] text-scarlet sm:mt-3 sm:text-[1.7em] sm:leading-[1]">
@@ -48,7 +48,7 @@ export function AboutIntro() {
             </Reveal>
             <Reveal index={2}>
               <p className="mt-5 max-w-[46ch] text-[16px] leading-[1.55] text-charcoal/80 sm:mt-7 sm:text-[18px] sm:leading-[1.6] md:text-[20px]">
-                Founded in {site.foundedYear} under the {site.parentGroup}. NORTECH is a ferro molybdenum manufacturer —
+                Founded in {site.foundedYear} under the {site.parentGroup}. NORTECH is a Ferro Molybdenum manufacturer —
                 also producing FeSiMg and NORMESH inoculants for steel, iron, automotive and engineering, shipped worldwide.
               </p>
             </Reveal>

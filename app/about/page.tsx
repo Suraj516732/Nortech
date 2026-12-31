@@ -14,10 +14,10 @@ import { leadership, quoteHref, site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "About NORTECH — ferro molybdenum manufacturer since 1990",
-  keywords: ["NORTECH Ferro Alloys", "ferro molybdenum manufacturer Kanpur", "S.P. Group"],
+  title: "About NORTECH — Ferro Molybdenum manufacturer since 1990",
+  keywords: ["NORTECH Ferro Alloys", "Ferro Molybdenum manufacturer Kanpur", "S.P. Group"],
   description:
-    "Founded in 1990 under the S.P. Group in Kanpur, NORTECH is a ferro molybdenum manufacturer — also producing FeSiMg and NORMESH inoculants for steel, iron, automotive and engineering industries worldwide.",
+    "Founded in 1990 under the S.P. Group in Kanpur, NORTECH is a Ferro Molybdenum manufacturer — also producing FeSiMg and NORMESH inoculants for steel, iron, automotive and engineering industries worldwide.",
   path: "/about",
 });
 
@@ -30,8 +30,8 @@ const values = [
 
 const timeline = [
   { year: String(site.foundedYear), text: `NORTECH Ferro Alloys founded under the ${site.parentGroup}, headquartered in Kanpur.` },
-  { year: "30+ years", text: "Ferro molybdenum manufacturer serving the iron and steel industry." },
-  { year: "Today", text: "Ferro molybdenum manufacturer — also FeSiMg and NORMESH inoculants, supplied in India and worldwide." },
+  { year: "30+ years", text: "Ferro Molybdenum manufacturer serving the iron and steel industry." },
+  { year: "Today", text: "Ferro Molybdenum manufacturer — also FeSiMg and NORMESH inoculants, supplied in India and worldwide." },
 ];
 
 export default function AboutPage() {
@@ -45,10 +45,10 @@ export default function AboutPage() {
         lead={
           <>
             <span className="md:hidden">
-              Ferro molybdenum manufacturer in Kanpur since {site.foundedYear}.
+              Ferro Molybdenum manufacturer in Kanpur since {site.foundedYear}.
             </span>
             <span className="max-md:hidden">
-              Founded in {site.foundedYear} under the {site.parentGroup}. NORTECH is a ferro molybdenum manufacturer
+              Founded in {site.foundedYear} under the {site.parentGroup}. NORTECH is a Ferro Molybdenum manufacturer
               in Kanpur — also FeSiMg and NORMESH for steel, iron, automotive and engineering, in India and worldwide.
             </span>
           </>

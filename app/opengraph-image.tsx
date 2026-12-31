@@ -1,6 +1,6 @@
 import { ogContentType, ogImage, ogSize } from "@/lib/og";
 
-export const alt = "NORTECH Ferro Alloys: ferro molybdenum, FeSiMg and NORMESH inoculants, manufactured in Kanpur since 1990";
+export const alt = "NORTECH Ferro Alloys: Ferro Molybdenum, FeSiMg and NORMESH inoculants, manufactured in Kanpur since 1990";
 export const size = ogSize;
 export const contentType = ogContentType;
 

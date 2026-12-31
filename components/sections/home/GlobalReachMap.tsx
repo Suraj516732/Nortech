@@ -8,6 +8,13 @@ import { EXPORT_MARKETS, HUB, MAP_H, MAP_W } from "@/data/exportMarkets";
 const N = EXPORT_MARKETS.length;
 const pct = (value: number, total: number) => `${((value / total) * 100).toFixed(2)}%`;
 
+const LABEL_SIDE_CLASS = {
+  above: "bottom-[calc(50%+8px)] left-1/2 -translate-x-1/2 sm:bottom-[calc(50%+12px)]",
+  below: "top-[calc(50%+8px)] left-1/2 -translate-x-1/2 sm:top-[calc(50%+12px)]",
+  left: "right-[calc(50%+8px)] top-1/2 -translate-y-1/2 sm:right-[calc(50%+12px)]",
+  right: "left-[calc(50%+8px)] top-1/2 -translate-y-1/2 sm:left-[calc(50%+12px)]",
+} as const;
+
 /** Curved line from the hub to a market, bowing upward. */
 function arc(to: { x: number; y: number }) {
   const mx = (HUB.x + to.x) / 2;
@@ -41,6 +48,7 @@ export function GlobalReachMap() {
   const maskRefs = useRef<(SVGPathElement | null)[]>([]);
   const dotRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const ringRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const labelRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const arrowRefs = useRef<(SVGGElement | null)[]>([]);
 
   useEffect(() => {
@@ -67,6 +75,11 @@ export function GlobalReachMap() {
 
         const dot = dotRefs.current[i];
         if (dot) dot.style.transform = `scale(${dotScale})`;
+        const label = labelRefs.current[i];
+        if (label) {
+          label.style.opacity = String(dotScale > 0.15 ? 1 : 0);
+          label.style.transform = `scale(${Math.max(dotScale, 0)})`;
+        }
         const ring = ringRefs.current[i];
         if (ring) {
           ring.style.opacity = String(landed && since < RING ? 0.7 * (1 - ringT) : 0);
@@ -241,6 +254,17 @@ export function GlobalReachMap() {
             className="relative block size-1.5 rounded-full border border-white bg-scarlet sm:size-2.5 sm:border-2"
             style={{ transform: "scale(0)" }}
           />
+          <span className={`absolute ${LABEL_SIDE_CLASS[market.label]}`}>
+            <span
+              ref={(el) => {
+                labelRefs.current[index] = el;
+              }}
+              className="block origin-center rounded-full bg-charcoal px-1.5 py-0.5 text-[9px] leading-none font-semibold whitespace-nowrap text-white sm:px-2.5 sm:py-1 sm:text-[12px]"
+              style={{ opacity: 0, transform: "scale(0)" }}
+            >
+              {market.name}
+            </span>
+          </span>
         </span>
       ))}
 

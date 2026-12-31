@@ -8,21 +8,25 @@ export const MAP_H = 666;
 /** Primary hub — export arcs still fly from Kanpur. */
 export const HUB = { x: 708, y: 392 }; // Kanpur, India
 
-/** NORTECH manufacturing units — listed under the map (pins stay Kanpur-only to keep India readable). */
-export const PLANT_CITIES = ["Kanpur", "Delhi", "Mumbai", "Ahmedabad", "Agra"] as const;
+/** Corporate and branch office cities — listed under the map (pins stay Kanpur-only to keep India readable). */
+export const PLANT_CITIES = ["Kanpur", "Delhi", "Ahmedabad", "Agra"] as const;
+
+export type MarketLabelSide = "above" | "below" | "left" | "right";
 
 /**
  * Export destination pins (viewBox coords).
+ * `label` keeps neighbouring country names from sitting on top of each other.
  */
-export const EXPORT_MARKETS: { name: string; x: number; y: number }[] = [
-  { name: "Germany", x: 505, y: 296 },
-  { name: "United States", x: 144, y: 306 },
-  { name: "Brazil", x: 323, y: 505 },
-  { name: "South Africa", x: 550, y: 562 },
-  { name: "UAE", x: 627, y: 394 },
-  { name: "Saudi Arabia", x: 602, y: 392 },
-  { name: "Turkey", x: 574, y: 345 },
-  { name: "Vietnam", x: 775, y: 415 },
-  { name: "Japan", x: 854, y: 357 },
-  { name: "Indonesia", x: 810, y: 470 },
+export const EXPORT_MARKETS: { name: string; x: number; y: number; label: MarketLabelSide }[] = [
+  { name: "Germany", x: 505, y: 296, label: "above" },
+  { name: "United States", x: 144, y: 306, label: "above" },
+  { name: "Peru", x: 264, y: 489, label: "right" },
+  { name: "South Africa", x: 550, y: 562, label: "below" },
+  { name: "UAE", x: 627, y: 394, label: "below" },
+  { name: "Saudi Arabia", x: 602, y: 392, label: "left" },
+  { name: "Turkey", x: 574, y: 345, label: "above" },
+  { name: "China", x: 767, y: 348, label: "above" },
+  { name: "Vietnam", x: 775, y: 415, label: "right" },
+  { name: "Japan", x: 854, y: 357, label: "above" },
+  { name: "Indonesia", x: 810, y: 470, label: "below" },
 ];

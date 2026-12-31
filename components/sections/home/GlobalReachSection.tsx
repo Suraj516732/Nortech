@@ -22,8 +22,7 @@ export function GlobalReachSection() {
         </Reveal>
         <Reveal index={1}>
           <h2 id="reach-title" className="mt-5 max-w-[18ch] text-h2 font-bold">
-            Manufactured in India.
-            <span className="block text-scarlet">Trusted worldwide.</span>
+            Global value chain
           </h2>
         </Reveal>
         <Reveal index={2}>
@@ -40,7 +39,7 @@ export function GlobalReachSection() {
 
             <div className="mt-6 border-t border-charcoal/10 pt-5 text-center sm:mt-8 sm:pt-6">
               <p className="text-[11px] font-semibold tracking-[0.14em] text-scarlet uppercase sm:text-[12px]">
-                Manufacturing units
+                Corporate and branch offices
               </p>
               <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-1 gap-y-2 sm:mt-3.5 sm:gap-x-0">
                 {PLANT_CITIES.map((city, i) => (

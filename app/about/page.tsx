@@ -66,14 +66,6 @@ export default function AboutPage() {
         >
           Request a Quote
         </ButtonLink>
-        <ButtonLink
-          href="/why-us"
-          variant="outlineLight"
-          icon={null}
-          className="max-md:!h-10 max-md:!px-4 max-md:!text-[13px] !h-11 !px-5 !text-[14px] sm:!h-12 sm:!px-6 sm:!text-[15px]"
-        >
-          Why NORTECH
-        </ButtonLink>
       </PageHero>
 
       <AboutStory timeline={timeline} />

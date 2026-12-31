@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
-import { ButtonLink, buttonClasses } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { capacity, site } from "@/data/site";
 import { IsoSeal } from "@/components/ui/IsoSeal";
@@ -83,16 +83,6 @@ export function AboutIntro() {
               <ButtonLink href="/about" size="lg" className="h-12! w-full px-7 sm:h-[52px]! sm:w-auto">
                 More about NORTECH
               </ButtonLink>
-              <Link
-                href="/why-us"
-                className={buttonClasses(
-                  "outlineDark",
-                  "lg",
-                  "h-12! w-full justify-center border-charcoal/25! px-7 hover:border-charcoal! sm:h-[52px]! sm:w-auto",
-                )}
-              >
-                Why buyers choose us
-              </Link>
             </Reveal>
           </div>
 

@@ -84,7 +84,6 @@ export type NavItem = {
 
 export const mainNav: NavItem[] = [
   { label: "About", href: "/about" },
-  { label: "Why us", href: "/why-us" },
   { label: "Products", href: "/products", mega: true },
   { label: "Quality", href: "/quality" },
   { label: "Industries", href: "/industries" },
@@ -161,7 +160,6 @@ export const leadership: Leader[] = [
 export const footerLinks = {
   company: [
     { label: "About", href: "/about" },
-    { label: "Why us", href: "/why-us" },
     { label: "Quality", href: "/quality" },
     { label: "Industries", href: "/industries" },
     { label: "Blog", href: "/blog" },

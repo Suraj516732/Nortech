@@ -68,7 +68,7 @@ export const faqs: FaqItem[] = [
     question: "Are you a manufacturer or a trader?",
     answer:
       "A manufacturer. NORTECH makes ferro molybdenum, ferro silicon magnesium and NORMESH inoculants in Kanpur — we do not only trade material.",
-    link: { label: "Why buyers choose us", href: "/why-us" },
+    link: { label: "More about NORTECH", href: "/about" },
   },
   {
     id: "quality-checks",

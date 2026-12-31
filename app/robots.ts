@@ -6,7 +6,7 @@ import { site } from "@/data/site";
  * Sitemap always points at https://nofal.in even when this file is served from a preview host.
  */
 export default function robots(): MetadataRoute.Robots {
-  const disallowApi = ["/api/"];
+  const disallowApi = ["/api/", "/why-us"];
   const aiAgents = [
     "Googlebot",
     "GPTBot",

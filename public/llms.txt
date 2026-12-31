@@ -33,7 +33,6 @@ NORTECH manufactures noble ferro alloys — we make the material in our plant; w
 - [Home](https://nofal.in/): Company overview, products, quality, industries, FAQ and quote path
 - [Products](https://nofal.in/products): Steel path (FeMo) and foundry path (FeSiMg, NORMESH)
 - [Quality](https://nofal.in/quality): Chemistry, size and packing checks; lab instruments; ISO systems
-- [Why NORTECH](https://nofal.in/why-us): Why buyers choose a manufacturer over a trader
 - [About](https://nofal.in/about): Company story, plant and team
 - [Industries](https://nofal.in/industries): Steel, iron, foundries, automotive and engineering
 - [Blog](https://nofal.in/blog): Market and practice notes

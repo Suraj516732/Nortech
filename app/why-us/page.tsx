@@ -12,13 +12,17 @@ import { certifications } from "@/data/certifications";
 import { quoteHref, site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({
-  title: "Why buy from a ferro molybdenum manufacturer",
-  keywords: ["ferro molybdenum manufacturer vs trader", "buy FeMo from manufacturer India"],
-  description:
-    "Why steelmakers and foundries buy from NORTECH: we manufacture in Kanpur, check every order against grade and size, and keep you in direct contact with the plant team.",
-  path: "/why-us",
-});
+export const metadata = {
+  ...pageMetadata({
+    title: "Why buy from a ferro molybdenum manufacturer",
+    keywords: ["ferro molybdenum manufacturer vs trader", "buy FeMo from manufacturer India"],
+    description:
+      "Why steelmakers and foundries buy from NORTECH: we manufacture in Kanpur, check every order against grade and size, and keep you in direct contact with the plant team.",
+    path: "/why-us",
+  }),
+  // Hidden from nav, footer and sitemap after director review. Direct URL still works.
+  robots: { index: false, follow: false },
+};
 
 const proofs = [
   { value: `Since ${site.foundedYear}`, label: "Manufacturing in Kanpur" },

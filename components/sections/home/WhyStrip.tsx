@@ -62,8 +62,8 @@ export function WhyStrip() {
             animate={reduce || inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
             transition={{ duration: 0.65, ease: EASE, delay: reduce ? 0 : 0.18 }}
           >
-            <ButtonLink href="/why-us" variant="outlineDark" className="h-[52px]! px-7">
-              Why buyers choose us
+            <ButtonLink href="/about" variant="outlineDark" className="h-[52px]! px-7">
+              More about NORTECH
             </ButtonLink>
           </motion.div>
         </div>
@@ -142,8 +142,8 @@ export function WhyStrip() {
           animate={reduce || inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
           transition={{ duration: 0.55, ease: EASE, delay: reduce ? 0 : 0.45 }}
         >
-          <Link href="/why-us" className="font-semibold text-scarlet underline-offset-4 hover:underline">
-            Read why NORTECH →
+          <Link href="/about" className="font-semibold text-scarlet underline-offset-4 hover:underline">
+            More about NORTECH →
           </Link>
         </motion.div>
       </div>

@@ -10,14 +10,16 @@ type MarqueeProps = {
   duration?: number;
   /** Optional slower/faster loop on small screens only. */
   mobileDuration?: number;
-  /** Pause while hovered/focused. Default true (client logos). Blog strip turns this off. */
+  /** Pause while hovered/focused. Default true. */
   pauseOnHover?: boolean;
+  /** Mobile tap-to-pause. Default true. */
+  pauseOnTap?: boolean;
 };
 
 /**
  * Infinite horizontal marquee (CSS transform only). Content is rendered twice for a seamless loop;
  * the copy is hidden from assistive tech. Edges fade so nothing is cut abruptly.
- * Mobile: tap once to pause, tap again to run. Desktop: optional hover pause.
+ * Mobile: optional tap once to pause, tap again to run. Desktop: optional hover pause.
  * Reduced motion: no animation, a static row that wraps.
  */
 export function Marquee({
@@ -27,6 +29,7 @@ export function Marquee({
   duration,
   mobileDuration,
   pauseOnHover = true,
+  pauseOnTap = true,
 }: MarqueeProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
@@ -62,8 +65,10 @@ export function Marquee({
     ...(!isMobile && holdStill ? { animationPlayState: "paused" as const } : null),
   } as React.CSSProperties;
 
+  const canTapPause = isMobile && pauseOnTap;
+
   const toggle = () => {
-    if (!isMobile) return;
+    if (!canTapPause) return;
     setPaused((value) => {
       const next = !value;
       // Clear sticky focus/hover from the tap so CSS pause rules never fight resume.
@@ -81,18 +86,18 @@ export function Marquee({
     <div
       ref={rootRef}
       className={`${pauseOnHover && !isMobile ? "pause-on-hover" : ""} relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_40px,#000_calc(100%-40px),transparent)] md:[mask-image:linear-gradient(90deg,transparent,#000_80px,#000_calc(100%-80px),transparent)] motion-reduce:[mask-image:none] ${
-        isMobile ? "cursor-pointer select-none" : ""
+        canTapPause ? "cursor-pointer select-none" : ""
       } ${className}`}
       role="region"
       aria-label={
-        isMobile
+        canTapPause
           ? paused
             ? `${label}. Paused. Tap to run.`
             : `${label}. Tap to pause.`
           : label
       }
       data-marquee-paused={holdStill ? "true" : "false"}
-      onClick={toggle}
+      onClick={canTapPause ? toggle : undefined}
     >
       <div className="animate-marquee flex w-max motion-reduce:w-full" style={style}>
         <ul className="flex shrink-0 items-center motion-reduce:flex-wrap motion-reduce:justify-start">{children}</ul>

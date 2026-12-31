@@ -41,6 +41,8 @@ export type Product = {
   applications: string[];
   packing?: string[];
   packingNote?: string;
+  /** Lump size ranges in millimetres, as discussed for the FeMo datasheet. */
+  sizes?: string[];
   /** Typical lead time when published on nofal.in (e.g. FeSiMg 7–10 days). */
   leadTime?: string;
   specs?: SpecTable;
@@ -91,13 +93,15 @@ export const products: Product[] = [
     applications: ["Alloy and heat-resistant steels", "Automotive steel", "Aerospace applications", "Energy and power equipment", "Heavy engineering", "Construction"],
     packing: ["100 kg steel drums", "1 MT jumbo PP bags", "50 kg gunny bags"],
     packingNote: "Sizes can be customised to suit buyer requirements.",
+    sizes: ["0–1 mm", "1–10 mm", "10–50 mm", "10–70 mm", "20–100 mm"],
     specs: {
       columns: ["Mo", "Si", "C", "Cu", "S", "P"],
       rows: [
         { grade: "Grade 1", values: ["60–65%", "2% max", "0.1% max", "0.5% max", "0.05% max", "0.05% max"] },
         { grade: "Grade 2", values: ["65–70%", "1.5% max", "0.1% max", "0.5% max", "0.05% max", "0.05% max"] },
+        { grade: "Grade 3", values: ["70–75%", "On request", "On request", "On request", "On request", "On request"] },
       ],
-      note: "Specification can be customised as per the ordered grade.",
+      note: "Specification can be customised as per the ordered grade. Impurity limits for Grade 3 are confirmed on the order.",
       gaugeColumn: "Mo",
     },
     faqs: [
@@ -138,7 +142,8 @@ export const products: Product[] = [
       },
       {
         question: "Can the specification be customised?",
-        answer: "Yes. Grade and size can be adjusted to your requirement. Share your target chemistry in the quote form.",
+        answer:
+          "Yes. Grade and size can be adjusted to your requirement. Standard size ranges are 0–1 mm, 1–10 mm, 10–50 mm, 10–70 mm and 20–100 mm. Share your target chemistry in the quote form.",
       },
       {
         question: "How is Ferro Molybdenum packed?",

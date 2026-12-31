@@ -148,16 +148,22 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             <h2 className="font-display text-h4 font-bold">At a glance</h2>
             {/* Mobile glance layout */}
             <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 md:hidden">
-              <div className="grid gap-1 border-b border-charcoal/10 pb-4">
+              <div className="col-span-2 grid gap-1 border-b border-charcoal/10 pb-4">
                 <dt className="text-label font-semibold tracking-[0.14em] text-charcoal/70 uppercase">For</dt>
                 <dd className="text-[14px] font-semibold">{audienceLabel}</dd>
               </div>
-              <div className="grid gap-1 border-b border-charcoal/10 pb-4">
+              <div className="col-span-2 grid gap-1 border-b border-charcoal/10 pb-4">
                 <dt className="text-label font-semibold tracking-[0.14em] text-charcoal/70 uppercase">Grades</dt>
                 <dd className="text-[14px] font-semibold">
                   {product.specs ? product.specs.rows.map((row) => row.grade).join(", ") : "On request"}
                 </dd>
               </div>
+              {product.sizes ? (
+                <div className="col-span-2 grid gap-1 border-b border-charcoal/10 pb-4">
+                  <dt className="text-label font-semibold tracking-[0.14em] text-charcoal/70 uppercase">Sizes</dt>
+                  <dd className="text-[14px] font-semibold">{product.sizes.join(", ")}</dd>
+                </div>
+              ) : null}
               <div className="col-span-2 grid gap-1 border-b border-charcoal/10 pb-4">
                 <dt className="text-label font-semibold tracking-[0.14em] text-charcoal/70 uppercase">Packing</dt>
                 <dd className="text-[14px] font-semibold">
@@ -195,6 +201,12 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                   {product.specs ? product.specs.rows.map((row) => row.grade).join(", ") : "On request"}
                 </dd>
               </div>
+              {product.sizes ? (
+                <div className="grid gap-1 border-b border-charcoal/10 pb-5">
+                  <dt className="text-label font-semibold tracking-[0.14em] text-charcoal/70 uppercase">Sizes</dt>
+                  <dd className="font-semibold">{product.sizes.join(", ")}</dd>
+                </div>
+              ) : null}
               <div className="grid gap-1 border-b border-charcoal/10 pb-5">
                 <dt className="text-label font-semibold tracking-[0.14em] text-charcoal/70 uppercase">Packing</dt>
                 <dd className="font-semibold">
@@ -282,8 +294,14 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             <SectionHeading
               id="specs-title"
               eyebrow="Specifications"
-              title="Grades and chemistry."
-              lead={product.specs ? "Typical composition by grade. Ask for the full datasheet with sizing." : undefined}
+              title={product.sizes ? "Grades, chemistry and sizing." : "Grades and chemistry."}
+              lead={
+                product.specs
+                  ? product.sizes
+                    ? "Typical composition by grade, with available size ranges."
+                    : "Typical composition by grade. Ask for the full datasheet with sizing."
+                  : undefined
+              }
             />
             <Reveal className="flex shrink-0 flex-wrap gap-3 max-md:hidden lg:pb-3">
               <ButtonLink href={datasheetHref(product)} icon="download">
@@ -305,6 +323,22 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                 </p>
               </div>
             )}
+            {product.sizes ? (
+              <div className="mt-8 rounded-card border border-charcoal/10 bg-tint p-5 md:mt-10 md:p-8">
+                <p className="text-label font-semibold tracking-[0.14em] text-charcoal/70 uppercase">Sizing</p>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {product.sizes.map((size) => (
+                    <li
+                      key={size}
+                      className="rounded-control border border-charcoal/10 bg-white px-4 py-2.5 text-[14px] font-semibold tabular-nums text-charcoal"
+                    >
+                      {size}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-sm text-charcoal/70">Size can be customised as per the ordered grade.</p>
+              </div>
+            ) : null}
           </Reveal>
         </div>
       </section>

@@ -107,15 +107,6 @@ export function AboutTeam({ leaders }: AboutTeamProps) {
                       {leader.name}
                     </p>
                     <p className="mt-0.5 text-[12px] text-charcoal/75 md:mt-1 md:text-[16px]">{leader.role}</p>
-                    {leader.responsibility ? (
-                      <p className="mt-2 text-[13px] leading-snug text-charcoal/65 max-md:hidden md:text-[14px]">
-                        {leader.responsibility}
-                      </p>
-                    ) : (
-                      <p className="mt-2 border border-dashed border-charcoal/15 px-2 py-1.5 text-[12px] leading-snug text-charcoal/40 max-md:hidden md:text-[13px]">
-                        Responsibility — to confirm
-                      </p>
-                    )}
                     {leader.email ? (
                       <a
                         href={`mailto:${leader.email}`}

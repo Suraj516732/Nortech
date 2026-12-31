@@ -116,8 +116,6 @@ export const stats: Stat[] = [
 export type Leader = {
   name: string;
   role: string;
-  /** One-line what they cover for buyers — only set when confirmed. */
-  responsibility?: string;
   /** Direct email — only set when confirmed (do not invent). */
   email?: string;
   photo?: string;
@@ -127,7 +125,7 @@ export type Leader = {
 /**
  * Shown as a "Talk to our team" block only when every leader has a photo in /public/team.
  * Add `photo: "/team/<file>.jpg"` once approved portraits exist.
- * `responsibility` and `email` stay empty until NORTECH confirms — UI shows marked placeholders.
+ * `email` stays empty until NORTECH confirms — UI shows a marked placeholder.
  */
 export const leadership: Leader[] = [
   {

@@ -73,26 +73,58 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
     <PageTransition>
       <PageHero
         productLayout
+        asideWide={product.key === "femo"}
         eyebrow={`${product.audience} · ${product.symbol ?? product.name}`}
         title={product.name}
         lead={product.summary}
         crumbs={[{ label: "Products", href: "/products" }, { label: product.name }]}
         aside={
-          <div className="relative mx-auto flex w-full max-w-[min(100%,420px)] items-end justify-center max-md:h-[240px] max-md:max-w-none md:aspect-[3/4]">
-            <Image
-              src={product.image.bag}
-              alt={product.image.alt}
-              width={370}
-              height={537}
-              priority
-              sizes="(min-width: 1024px) 420px, 70vw"
-              className="relative h-full max-h-[240px] w-auto object-contain drop-shadow-[0_28px_40px_rgb(0_0_0/0.45)] md:h-[92%] md:max-h-none"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-[2%] left-1/2 h-3 w-[58%] -translate-x-1/2 rounded-[100%] bg-black/45 blur-md md:h-4"
-            />
-          </div>
+          product.key === "femo" ? (
+            <div className="relative mx-auto flex w-full max-w-[min(100%,520px)] items-end justify-center max-md:h-[250px] max-md:max-w-none md:aspect-[5/4]">
+              <Image
+                src="/images/products/jumbo-femo.webp"
+                alt="NORTECH Ferro Molybdenum 1 ton jumbo bag with scarlet product band"
+                width={587}
+                height={802}
+                priority
+                sizes="(min-width: 1024px) 260px, 46vw"
+                className="relative z-10 h-full max-h-[250px] w-auto object-contain object-bottom drop-shadow-[0_28px_40px_rgb(0_0_0/0.45)] md:h-[94%] md:max-h-none"
+              />
+              <Image
+                src="/images/products/drum-femo.webp"
+                alt="NORTECH branded steel drum for Ferro Molybdenum"
+                width={469}
+                height={713}
+                priority
+                sizes="(min-width: 1024px) 200px, 38vw"
+                className="relative z-0 -ml-3 h-[86%] max-h-[220px] w-auto object-contain object-bottom drop-shadow-[0_24px_36px_rgb(0_0_0/0.5)] md:-ml-5 md:h-[82%] md:max-h-none"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-[2%] left-[28%] h-3 w-[34%] -translate-x-1/2 rounded-[100%] bg-black/45 blur-md md:h-4"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-[16%] bottom-[2%] h-3 w-[28%] rounded-[100%] bg-black/45 blur-md md:h-4"
+              />
+            </div>
+          ) : (
+            <div className="relative mx-auto flex w-full max-w-[min(100%,420px)] items-end justify-center max-md:h-[240px] max-md:max-w-none md:aspect-[3/4]">
+              <Image
+                src={product.image.bag}
+                alt={product.image.alt}
+                width={370}
+                height={537}
+                priority
+                sizes="(min-width: 1024px) 420px, 70vw"
+                className="relative h-full max-h-[240px] w-auto object-contain drop-shadow-[0_28px_40px_rgb(0_0_0/0.45)] md:h-[92%] md:max-h-none"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-[2%] left-1/2 h-3 w-[58%] -translate-x-1/2 rounded-[100%] bg-black/45 blur-md md:h-4"
+              />
+            </div>
+          )
         }
       >
         <ButtonLink href={quoteHrefFor(product)} size="lg">

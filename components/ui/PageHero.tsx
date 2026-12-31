@@ -18,6 +18,8 @@ type PageHeroProps = {
   aside?: React.ReactNode;
   /** Extra classes on the H1 (e.g. wider max-width so a long title can sit on two lines). */
   titleClassName?: string;
+  /** Wider pack-shot column, used when FeMo shows jumbo bag + drum. */
+  asideWide?: boolean;
   /**
    * Photo scrim. `split` keeps the left dark for copy and opens the right
    * so people / plant detail stay visible (About team hero).
@@ -43,6 +45,7 @@ export function PageHero({
   titleClassName = "",
   overlay = "default",
   productLayout = false,
+  asideWide = false,
 }: PageHeroProps) {
   const trail = [{ label: "Home", href: "/" }, ...crumbs];
   const split = overlay === "split";
@@ -200,7 +203,9 @@ export function PageHero({
             <div
               className={
                 productLayout
-                  ? "relative mx-auto mt-10 hidden w-full max-w-[min(100%,360px)] md:block lg:hidden"
+                  ? `relative mx-auto mt-10 hidden w-full md:block lg:hidden ${
+                      asideWide ? "max-w-[min(100%,520px)]" : "max-w-[min(100%,360px)]"
+                    }`
                   : "relative mx-auto mt-10 w-full max-w-[min(100%,320px)] sm:max-w-[360px] lg:hidden"
               }
             >

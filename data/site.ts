@@ -116,8 +116,6 @@ export const stats: Stat[] = [
 export type Leader = {
   name: string;
   role: string;
-  /** Direct email — only set when confirmed (do not invent). */
-  email?: string;
   photo?: string;
   linkedin?: string;
 };
@@ -125,7 +123,6 @@ export type Leader = {
 /**
  * Shown as a "Talk to our team" block only when every leader has a photo in /public/team.
  * Add `photo: "/team/<file>.jpg"` once approved portraits exist.
- * `email` stays empty until NORTECH confirms — UI shows a marked placeholder.
  */
 export const leadership: Leader[] = [
   {

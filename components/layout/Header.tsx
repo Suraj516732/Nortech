@@ -379,10 +379,7 @@ export function Header() {
             <ButtonLink
               href={quoteHref}
               className="h-11! w-full"
-              onClick={(event) => {
-                closeMenu(false);
-                onQuoteClick(event);
-              }}
+              onClick={onQuoteClick}
             >
               Enquiry
             </ButtonLink>

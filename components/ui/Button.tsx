@@ -54,9 +54,15 @@ export function ButtonLink({
   ...rest
 }: ButtonLinkProps) {
   const classes = buttonClasses(variant, size, className);
-  if (external || href.startsWith("tel:") || href.startsWith("mailto:") || href.startsWith("http")) {
+  const fileDownload = href.endsWith(".pdf") || href.startsWith("/certificates/");
+  if (external || fileDownload || href.startsWith("tel:") || href.startsWith("mailto:") || href.startsWith("http")) {
     return (
-      <a href={href} className={classes} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} {...rest}>
+      <a
+        href={href}
+        className={classes}
+        {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        {...rest}
+      >
         <span>{children}</span>
         {icon ? <Arrow icon={icon} /> : null}
       </a>

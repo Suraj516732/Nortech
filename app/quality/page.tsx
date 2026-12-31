@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { PageHero } from "@/components/ui/PageHero";
 import { ButtonLink } from "@/components/ui/Button";
@@ -11,7 +10,11 @@ import { StatsSection } from "@/components/sections/home/StatsSection";
 import { LabEquipment } from "@/components/sections/quality/LabEquipment";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { qualityChecks } from "@/data/quality";
-import { certificationHref, certifications } from "@/data/certifications";
+import {
+  certificateDownloadHref,
+  certificateDownloadName,
+  certifications,
+} from "@/data/certifications";
 import { quoteHref } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -130,7 +133,7 @@ export default function QualityPage() {
             tone="dark"
             eyebrow="Certifications"
             title="Certified systems behind every order."
-            lead="Copies of our certificates are available on request with your enquiry."
+            lead="Download copies of our ISO certificates."
             titleClassName="text-[26px] leading-tight sm:text-h2"
             leadClassName="text-[14px] leading-[1.5] sm:text-lead"
           />
@@ -148,48 +151,48 @@ export default function QualityPage() {
             </Reveal>
 
             <ul className="grid gap-3 sm:gap-3.5">
-              {certifications.map((cert, i) => (
-                <Reveal as="li" key={cert.standard} index={i}>
-                  <Link
-                    href={certificationHref(cert)}
-                    className="group relative block overflow-hidden rounded-[16px] border border-white/[0.1] bg-gradient-to-br from-white/[0.08] to-white/[0.02] p-4 pl-5 outline-none transition-colors duration-300 hover:border-white/20 hover:from-white/[0.1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:rounded-card sm:p-5 sm:pl-6"
-                    aria-label={`View ${cert.standard}:${cert.year} on About`}
-                  >
-                    <span aria-hidden="true" className="absolute inset-y-4 left-0 w-[3px] rounded-full bg-scarlet sm:inset-y-5" />
-                    <div className="flex items-start gap-3.5 sm:gap-5">
-                      <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-charcoal shadow-[0_8px_24px_-12px_rgb(0_0_0/0.55)] sm:size-[58px]">
-                        <IsoSeal className="size-10 sm:size-12" />
-                      </span>
-                      <div className="min-w-0 flex-1 pt-0.5">
-                        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                          <span className="font-mono text-[11px] font-semibold tracking-[0.08em] text-scarlet/90 sm:text-[12px]">
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
-                          <h3 className="font-display text-[18px] leading-none font-bold tracking-[-0.02em] text-white sm:text-[22px]">
-                            {cert.standard}
-                            <span className="text-white/45">:{cert.year}</span>
-                          </h3>
+              {certifications.map((cert, i) => {
+                const downloadHref = certificateDownloadHref(cert);
+                const downloadName = certificateDownloadName(cert);
+                return (
+                  <Reveal as="li" key={cert.standard} index={i}>
+                    <article className="group relative overflow-hidden rounded-[16px] border border-white/[0.1] bg-gradient-to-br from-white/[0.08] to-white/[0.02] p-4 pl-5 sm:rounded-card sm:p-5 sm:pl-6">
+                      <span aria-hidden="true" className="absolute inset-y-4 left-0 w-[3px] rounded-full bg-scarlet sm:inset-y-5" />
+                      <div className="flex items-start gap-3.5 sm:gap-5">
+                        <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-charcoal shadow-[0_8px_24px_-12px_rgb(0_0_0/0.55)] sm:size-[58px]">
+                          <IsoSeal className="size-10 sm:size-12" />
+                        </span>
+                        <div className="min-w-0 flex-1 pt-0.5">
+                          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                            <span className="font-mono text-[11px] font-semibold tracking-[0.08em] text-scarlet/90 sm:text-[12px]">
+                              {String(i + 1).padStart(2, "0")}
+                            </span>
+                            <h3 className="font-display text-[18px] leading-none font-bold tracking-[-0.02em] text-white sm:text-[22px]">
+                              {cert.standard}
+                              <span className="text-white/45">:{cert.year}</span>
+                            </h3>
+                          </div>
+                          <p className="mt-1.5 text-[12px] font-medium tracking-[0.04em] text-white/55 uppercase sm:mt-2 sm:text-[13px]">
+                            {cert.scope}
+                          </p>
+                          <p className="mt-2.5 max-w-[48ch] text-[13px] leading-snug text-white/72 sm:mt-3 sm:text-[15px] sm:leading-normal">
+                            {certDetail[cert.standard]}
+                          </p>
+                          <ButtonLink
+                            href={downloadHref}
+                            variant="outlineLight"
+                            icon="download"
+                            download={downloadName}
+                            className="mt-3 !h-10 !px-4 !text-[13px] sm:mt-4 sm:!h-11 sm:!px-5 sm:!text-[14px]"
+                          >
+                            Download certificate
+                          </ButtonLink>
                         </div>
-                        <p className="mt-1.5 text-[12px] font-medium tracking-[0.04em] text-white/55 uppercase sm:mt-2 sm:text-[13px]">
-                          {cert.scope}
-                        </p>
-                        <p className="mt-2.5 max-w-[48ch] text-[13px] leading-snug text-white/72 sm:mt-3 sm:text-[15px] sm:leading-normal">
-                          {certDetail[cert.standard]}
-                        </p>
                       </div>
-                    </div>
-                  </Link>
-                </Reveal>
-              ))}
-              <Reveal as="li" index={3}>
-                <ButtonLink
-                  href="/contact?intent=quote#quote"
-                  variant="outlineLight"
-                  className="mt-1 !h-10 !px-4 !text-[13px] sm:mt-2 sm:!h-12 sm:!px-6 sm:!text-[15px]"
-                >
-                  Request certificate copies
-                </ButtonLink>
-              </Reveal>
+                    </article>
+                  </Reveal>
+                );
+              })}
             </ul>
           </div>
         </div>

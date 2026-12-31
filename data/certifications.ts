@@ -34,6 +34,19 @@ export function certificationHref(cert?: Pick<Certification, "standard">) {
   return `/about#${certificationId(cert.standard)}`;
 }
 
+/** Contact fallback used until the certificate PDF is dropped into `/public/certificates/`. */
+export const CERTIFICATE_REQUEST_HREF = "/contact?intent=quote#quote";
+
+/** PDF path when the file is published; otherwise the enquiry form, same as datasheet downloads. */
+export function certificateDownloadHref(cert: Pick<Certification, "pdf">) {
+  return cert.pdf ?? CERTIFICATE_REQUEST_HREF;
+}
+
+export function certificateDownloadName(cert: Pick<Certification, "pdf" | "standard" | "year">) {
+  if (!cert.pdf) return undefined;
+  return cert.pdf.split("/").pop() ?? `${certificationId(cert.standard)}-${cert.year}.pdf`;
+}
+
 /** Listed on the current nofal.in header and in the brand guidelines website mockup. */
 export const certifications: Certification[] = [
   {

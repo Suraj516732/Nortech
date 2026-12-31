@@ -8,7 +8,7 @@ function pick<T extends readonly string[]>(values: T, value: string | null, fall
   return value && (values as readonly string[]).includes(value) ? (value as T[number]) : fallback;
 }
 
-/** Reads ?product= and ?intent= so "Request datasheet" and product CTAs open the form preselected. */
+/** Reads ?product= and ?intent= so "Download datasheet" and product CTAs open the form preselected. */
 export function QuoteFormFromParams() {
   const params = useSearchParams();
   const product = pick(PRODUCT_VALUES, params.get("product"), "femo") as QuoteInput["product"];

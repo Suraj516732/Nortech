@@ -99,7 +99,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           Request a Quote
         </ButtonLink>
         <ButtonLink href={datasheetHref(product)} variant="outlineLight" size="lg" icon="download">
-          Request datasheet
+          Download datasheet
         </ButtonLink>
       </PageHero>
 
@@ -212,7 +212,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
               </div>
             </dl>
             <ButtonLink href={datasheetHref(product)} variant="outlineDark" icon="download" className="mt-6 w-full md:mt-8">
-              Request datasheet
+              Download datasheet
             </ButtonLink>
           </aside>
         </div>
@@ -273,7 +273,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             />
             <Reveal className="shrink-0 max-md:hidden lg:pb-3">
               <ButtonLink href={datasheetHref(product)} icon="download">
-                Request datasheet
+                Download datasheet
               </ButtonLink>
             </Reveal>
           </div>

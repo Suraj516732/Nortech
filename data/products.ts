@@ -1,7 +1,7 @@
 /**
  * Product catalogue. Specs, packing, grades and FAQs sourced from the current
  * nofal.in product pages (FeMo, FeSiMg, NORMESH). Spec tables only render when
- * values exist; otherwise the page offers "Request datasheet".
+ * values exist; otherwise the page offers "Download datasheet".
  * See /docs/content-todo.md for confirmation status.
  */
 

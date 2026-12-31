@@ -61,7 +61,7 @@ export function ProductCard({ product, tone = "light" }: { product: Product; ton
             }`}
           >
             <Icon name="download" className="size-4" />
-            Request datasheet
+            Download datasheet
           </Link>
         </div>
       </div>

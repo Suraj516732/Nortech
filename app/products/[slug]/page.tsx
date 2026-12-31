@@ -31,12 +31,12 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   if (!product) return {};
   const titleByKey: Record<string, string> = {
     femo: "Ferro Molybdenum (FeMo) manufacturer in Kanpur",
-    fesimg: "Ferro silicon magnesium manufacturer in India",
+    fesimg: "Ferro Silicon Magnesium manufacturer in India",
     normesh: "NORMESH inoculants for foundries",
   };
   const descriptionByKey: Record<string, string> = {
     femo: `${product.summary} Grades, packing and datasheet from NORTECH Ferro Alloys, Kanpur. MOQ ${site.moq.label}; typical lead time ${site.leadTime}.`,
-    fesimg: `Ferro silicon magnesium (FeSiMg) manufacturer in India — Nomag grades for ductile iron foundries. Packing, lead time and quote from NORTECH, Kanpur.`,
+    fesimg: `Ferro Silicon Magnesium (FeSiMg) manufacturer in India — Nomag grades for ductile iron foundries. Packing, lead time and quote from NORTECH, Kanpur.`,
     normesh: `NORMESH inoculants refine graphite and reduce white tendencies in cast iron. Grades, packing and datasheet from NORTECH Ferro Alloys, Kanpur.`,
   };
   return pageMetadata({
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
     ownImage: true,
     keywords: [
       product.key === "fesimg"
-        ? "ferro silicon magnesium manufacturer in India"
+        ? "Ferro Silicon Magnesium manufacturer in India"
         : product.key === "normesh"
           ? "NORMESH inoculants"
           : "Ferro Molybdenum manufacturer Kanpur",

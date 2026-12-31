@@ -171,7 +171,7 @@ export const products: Product[] = [
     summary:
       "A magnesium-bearing nodulariser that promotes nodular graphite, the basis of strong, machinable ductile iron.",
     description: [
-      "Ferro silicon magnesium (FeSiMg) is essential for producing high-grade ductile cast iron. It enhances strength, toughness, machinability and corrosion resistance by promoting a refined nodular graphite structure — suited to automotive components, construction materials and heavy machinery.",
+      "Ferro Silicon Magnesium (FeSiMg) is essential for producing high-grade ductile cast iron. It enhances strength, toughness, machinability and corrosion resistance by promoting a refined nodular graphite structure — suited to automotive components, construction materials and heavy machinery.",
       "Our Nomag grades are made with controlled calcium and rare-earth (TRE) levels for optimal magnesium recovery, with customised grades and sizes available to meet specific foundry needs.",
       "Premium-quality nodulisers from controlled manufacturing keep batch consistency high. Custom grades and sizes support automotive, heavy machinery and construction foundries that need reliable magnesium recovery.",
     ],
@@ -208,17 +208,17 @@ export const products: Product[] = [
     },
     faqs: [
       {
-        question: "How do you ensure the quality of ferro silicon magnesium?",
+        question: "How do you ensure the quality of Ferro Silicon Magnesium?",
         answer:
           "Each batch is checked for chemistry against the ordered grade before release. Process monitoring and raw-material control keep Nomag grades consistent for foundry use.",
       },
       {
-        question: "What industries typically use your ferro silicon magnesium?",
+        question: "What industries typically use your Ferro Silicon Magnesium?",
         answer:
           "Ductile iron foundries — especially automotive, construction, heavy machinery and industrial casting units.",
       },
       {
-        question: "Do you supply ferro silicon magnesium internationally?",
+        question: "Do you supply Ferro Silicon Magnesium internationally?",
         answer:
           "Yes. Share the destination port in your enquiry and we will quote packing and logistics for export.",
       },
@@ -239,8 +239,8 @@ export const products: Product[] = [
       hero: "/images/hero/fesimg.webp",
       bag: "/images/products/bag-fesimg-v2.webp",
       material: "/images/products/material-fesimg.webp",
-      alt: "NORTECH ferro silicon magnesium bag with scarlet product band",
-      materialAlt: "Close-up of crushed ferro silicon magnesium granules on a dark background",
+      alt: "NORTECH Ferro Silicon Magnesium bag with scarlet product band",
+      materialAlt: "Close-up of crushed Ferro Silicon Magnesium granules on a dark background",
     },
   },
   {

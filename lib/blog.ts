@@ -12,23 +12,25 @@ import { sanityClient, sanityConfigured, sanityFetch } from "@/lib/sanity";
 export type { BlogBlock, BlogPost };
 export { formatDate, staticPosts };
 
-/** Keep the product name as Ferro Molybdenum even if a CMS post uses sentence case. */
-function recaseFerroMolybdenum(text: string) {
-  return text.replace(/(?<![\w-])[Ff]erro [Mm]olybdenum/g, "Ferro Molybdenum");
+/** Keep product names in title case even if a CMS post uses sentence case. */
+function recaseProductNames(text: string) {
+  return text
+    .replace(/(?<![\w-])[Ff]erro [Mm]olybdenum/g, "Ferro Molybdenum")
+    .replace(/(?<![\w-])[Ff]erro [Ss]ilicon [Mm]agnesium/g, "Ferro Silicon Magnesium");
 }
 
 function recaseBlogBlock(block: BlogBlock): BlogBlock {
   if (block.type === "p" || block.type === "h2") {
-    return { ...block, text: recaseFerroMolybdenum(block.text) };
+    return { ...block, text: recaseProductNames(block.text) };
   }
   if (block.type === "ul") {
-    return { ...block, items: block.items.map(recaseFerroMolybdenum) };
+    return { ...block, items: block.items.map(recaseProductNames) };
   }
   return {
     ...block,
     items: block.items.map((item) => ({
-      title: recaseFerroMolybdenum(item.title),
-      text: recaseFerroMolybdenum(item.text),
+      title: recaseProductNames(item.title),
+      text: recaseProductNames(item.text),
     })),
   };
 }
@@ -36,9 +38,9 @@ function recaseBlogBlock(block: BlogBlock): BlogBlock {
 function recasePost(post: BlogPost): BlogPost {
   return {
     ...post,
-    title: recaseFerroMolybdenum(post.title),
-    excerpt: recaseFerroMolybdenum(post.excerpt),
-    imageAlt: recaseFerroMolybdenum(post.imageAlt),
+    title: recaseProductNames(post.title),
+    excerpt: recaseProductNames(post.excerpt),
+    imageAlt: recaseProductNames(post.imageAlt),
     body: post.body.map(recaseBlogBlock),
   };
 }

@@ -22,7 +22,7 @@ export const site = {
   url: CANONICAL_ORIGIN,
   tagline: "We Manufacture, Not Just Supply.",
   description:
-    "NORTECH is a Ferro Molybdenum manufacturer in Kanpur, India — also producing ferro silicon magnesium and NORMESH inoculants for steelmakers and foundries. Since 1990.",
+    "NORTECH is a Ferro Molybdenum manufacturer in Kanpur, India — also producing Ferro Silicon Magnesium and NORMESH inoculants for steelmakers and foundries. Since 1990.",
   foundedYear: 1990,
   parentGroup: "S.P. Group",
   summary:

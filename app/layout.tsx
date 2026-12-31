@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     "Ferro Molybdenum manufacturer",
     "Ferro Molybdenum supplier India",
     "FeMo manufacturer Kanpur",
-    "ferro silicon magnesium",
+    "Ferro Silicon Magnesium",
     "NORMESH inoculants",
     "ferro alloys manufacturer",
     "NORTECH Ferro Alloys",

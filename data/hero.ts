@@ -64,7 +64,7 @@ export const heroSlides: HeroSlide[] = [
     eyebrow: "Ferro Silicon Magnesium · For foundries",
     headline: "Achieve Superior Toughness in Your Casting",
     support:
-      "Ferro silicon magnesium that improves cast iron quality with enhanced durability, strength and stability for industrial use.",
+      "Ferro Silicon Magnesium that improves cast iron quality with enhanced durability, strength and stability for industrial use.",
     image: fesimgImage,
     position: "78% 50%",
   }),

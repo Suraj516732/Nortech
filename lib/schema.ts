@@ -38,7 +38,7 @@ export function organizationSchema() {
     sameAs: [site.social.linkedin],
     knowsAbout: [
       "Ferro Molybdenum",
-      "Ferro silicon magnesium",
+      "Ferro Silicon Magnesium",
       "NORMESH inoculants",
       "Noble ferro alloys",
       "Ductile iron nodularisers",
@@ -189,7 +189,7 @@ export function productCollectionSchema() {
     "@id": `${absoluteUrl("/products")}#collection`,
     name: "NORTECH ferro alloy products",
     description:
-      "Ferro Molybdenum for steelmakers, ferro silicon magnesium and NORMESH inoculants for foundries — manufactured in Kanpur.",
+      "Ferro Molybdenum for steelmakers, Ferro Silicon Magnesium and NORMESH inoculants for foundries — manufactured in Kanpur.",
     url: absoluteUrl("/products"),
     isPartOf: { "@id": websiteId },
     about: { "@id": orgId },

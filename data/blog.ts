@@ -145,7 +145,7 @@ export const posts: BlogPost[] = [
       { type: "h2", text: "Why green steel needs responsible ferro alloys" },
       {
         type: "p",
-        text: "Ferro Molybdenum, ferro silicon magnesium and inoculants are essential to high-performance steel and cast iron. As steelmakers measure the footprint of every input, alloy producers are expected to use energy efficiently, reduce material loss and document their quality.",
+        text: "Ferro Molybdenum, Ferro Silicon Magnesium and inoculants are essential to high-performance steel and cast iron. As steelmakers measure the footprint of every input, alloy producers are expected to use energy efficiently, reduce material loss and document their quality.",
       },
       { type: "h2", text: "India’s position" },
       {

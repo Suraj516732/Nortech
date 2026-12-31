@@ -41,7 +41,7 @@ function defaults(
   const datasheetMessage =
     intent === "datasheet" && name
       ? safetyDatasheet
-        ? `Please send the Safety Datasheet for ${name}.`
+        ? `Please send the MSDS for ${name}.`
         : `Please send the technical datasheet for ${name}.`
       : "";
   return {
@@ -373,7 +373,7 @@ export function QuoteForm({
               ? "Sending…"
               : intent === "datasheet"
                 ? initialSafetyDatasheet
-                  ? "Request Safety Datasheet"
+                  ? "Request MSDS"
                   : "Request datasheet"
                 : "Send quote request"}
           </Button>

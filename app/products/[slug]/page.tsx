@@ -108,7 +108,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           icon="download"
           className="max-md:basis-full"
         >
-          Download Safety Datasheet
+          Download MSDS
         </ButtonLink>
       </PageHero>
 
@@ -225,7 +225,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                 Download datasheet
               </ButtonLink>
               <ButtonLink href={safetyDatasheetHref(product)} variant="outlineDark" icon="download" className="w-full">
-                Download Safety Datasheet
+                Download MSDS
               </ButtonLink>
             </div>
           </aside>
@@ -290,7 +290,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                 Download datasheet
               </ButtonLink>
               <ButtonLink href={safetyDatasheetHref(product)} variant="outlineDark" icon="download">
-                Download Safety Datasheet
+                Download MSDS
               </ButtonLink>
             </Reveal>
           </div>

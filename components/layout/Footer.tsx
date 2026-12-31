@@ -97,17 +97,22 @@ export function Footer() {
                   {site.contact.email}
                 </a>
               </li>
-              <li>
-                <a
-                  href={site.contact.address.mapHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${contactLinkClass} items-start`}
-                >
-                  <Icon name="pin" className="mt-0.5 size-3.5 shrink-0 text-white/60 transition-colors duration-300 group-hover:text-white/85 sm:size-4" />
-                  <span>{site.contact.address.lines.join(", ")}</span>
-                </a>
-              </li>
+              {[site.contact.address, site.contact.regionalOffice].map((office) => (
+                <li key={office.label}>
+                  <a
+                    href={office.mapHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${contactLinkClass} items-start`}
+                  >
+                    <Icon name="pin" className="mt-0.5 size-3.5 shrink-0 text-white/60 transition-colors duration-300 group-hover:text-white/85 sm:size-4" />
+                    <span>
+                      <span className="block text-[11px] font-semibold tracking-[0.12em] text-white/55 uppercase">{office.label}</span>
+                      {office.lines.join(", ")}
+                    </span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

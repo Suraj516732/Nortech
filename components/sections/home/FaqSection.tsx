@@ -87,21 +87,23 @@ export function FaqSection() {
                       </a>
                     </li>
                   ))}
-                  <li className="min-w-0">
-                    <div className="flex min-w-0 items-start gap-3 rounded-tile border border-white/10 bg-white/[0.03] p-3 sm:items-center sm:gap-4 sm:p-4">
-                      <span className="grid size-9 shrink-0 place-items-center rounded-tile bg-white/10 sm:size-11">
-                        <Icon name="pin" className="size-4 sm:size-5" />
-                      </span>
-                      <span className="min-w-0 flex-1 overflow-hidden">
-                        <span className="block text-[10px] font-semibold tracking-[0.12em] text-white/60 uppercase sm:text-[12px] sm:tracking-[0.14em]">
-                          Head office
+                  {[site.contact.address, site.contact.regionalOffice].map((office) => (
+                    <li key={office.label} className="min-w-0">
+                      <div className="flex min-w-0 items-start gap-3 rounded-tile border border-white/10 bg-white/[0.03] p-3 sm:items-center sm:gap-4 sm:p-4">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-tile bg-white/10 sm:size-11">
+                          <Icon name="pin" className="size-4 sm:size-5" />
                         </span>
-                        <span className="mt-0.5 block text-[13px] leading-snug font-semibold sm:mt-0 sm:text-base sm:leading-normal">
-                          {site.contact.address.lines.join(", ")}
+                        <span className="min-w-0 flex-1 overflow-hidden">
+                          <span className="block text-[10px] font-semibold tracking-[0.12em] text-white/60 uppercase sm:text-[12px] sm:tracking-[0.14em]">
+                            {office.label}
+                          </span>
+                          <span className="mt-0.5 block text-[13px] leading-snug font-semibold sm:mt-0 sm:text-base sm:leading-normal">
+                            {office.lines.join(", ")}
+                          </span>
                         </span>
-                      </span>
-                    </div>
-                  </li>
+                      </div>
+                    </li>
+                  ))}
                 </ul>
 
                 <ButtonLink href={quoteHref} className="mt-5 h-11! w-full text-[14px] sm:mt-8 sm:h-14! sm:text-base">

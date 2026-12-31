@@ -11,7 +11,7 @@ Gaps and assumptions in the rebuilt site. Nothing below is shown on the site as 
 | Packing options (FeMo 100 kg drums / 1 MT jumbo / 50 kg gunny; foundry 25 kg / 50 kg / 1 MT) | Product pages, quote form packing select | From nofal.in. Confirm. |
 | Lead time "7–10 working days" | FAQ, packing section | From nofal.in. Confirm it is still accurate for export orders. |
 | WhatsApp number | Floating button, contact page | Uses +91 96211 70133. Confirm it is WhatsApp-enabled. |
-| Delhi office (214 Antriksh Bhawan, 22 Kasturba Gandhi Marg) | Not shown | Appears on the old site. Only the Kanpur head office is shown. Confirm if Delhi should be added. |
+| Delhi office (214 Antriksh Bhawan, 22 Kasturba Gandhi Marg) | Contact, footer, FAQ contact card | Added from nofal.in as Regional office. Confirm the address is still current. |
 | Ferro vanadium | Not shown | Old FAQ mentions it. Not listed as a product. Confirm. |
 | Other client logos (Arora, L&T, JMPI, Amar Udyog, Viraj, MTC) | Not shown | Only the four approved clients are used. Confirm permission before adding more. |
 | Certificate copies | Quality page offers "Request certificate copies" | Add PDF copies to `public/certificates/` if they should be downloadable. |

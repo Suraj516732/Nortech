@@ -51,6 +51,20 @@ export const site = {
       mapEmbedSrc:
         "https://maps.google.com/maps?q=C-38%2C+Site+1%2C+Panki+Industrial+Area%2C+Kanpur+208022&z=15&output=embed",
     },
+    /** From the current nofal.in contact page (listed there as Regional Office). */
+    regionalOffice: {
+      label: "Regional office",
+      lines: ["214, Antriksh Bhawan, 22 Kasturba Gandhi Marg", "New Delhi, India – 110001"],
+      street: "214, Antriksh Bhawan, 22 Kasturba Gandhi Marg",
+      locality: "New Delhi",
+      region: "Delhi",
+      postalCode: "110001",
+      country: "IN",
+      mapHref:
+        "https://www.google.com/maps/search/?api=1&query=214%2C+Antriksh+Bhawan%2C+22+Kasturba+Gandhi+Marg%2C+New+Delhi+110001",
+      mapEmbedSrc:
+        "https://maps.google.com/maps?q=214%2C+Antriksh+Bhawan%2C+22+Kasturba+Gandhi+Marg%2C+New+Delhi+110001&z=15&output=embed",
+    },
     hours: [
       { days: "Monday – Saturday", time: "10 am – 7 pm" },
       { days: "Sunday", time: "Closed" },

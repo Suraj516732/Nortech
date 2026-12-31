@@ -62,6 +62,18 @@ export function organizationSchema() {
       postalCode: site.contact.address.postalCode,
       addressCountry: site.contact.address.country,
     },
+    location: [site.contact.address, site.contact.regionalOffice].map((office) => ({
+      "@type": "Place",
+      name: `${site.legalName} — ${office.label}`,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: office.street,
+        addressLocality: office.locality,
+        addressRegion: office.region,
+        postalCode: office.postalCode,
+        addressCountry: office.country,
+      },
+    })),
     contactPoint: [
       {
         "@type": "ContactPoint",
